@@ -1,6 +1,6 @@
 // Overview page: chapters and cards are built from the catalog.
 import { CHAPTERS, ITEMS } from './catalog.js';
-import { copyText, toggleTheme, pageURL } from './kit.js';
+import { copyText, toggleTheme, pageURL, feedbackURL } from './kit.js';
 
 const toc = document.getElementById('toc');
 const host = document.getElementById('chapters');
@@ -33,3 +33,4 @@ for (const ch of CHAPTERS) {
 const swap = () => document.querySelectorAll('img[data-slug]').forEach((img) => { img.src = `thumbs/${img.dataset.slug}-${theme()}.jpg`; });
 window.addEventListener('themechange', swap);
 document.getElementById('themeBtn').onclick = toggleTheme;
+document.getElementById('fbBtn').onclick = () => window.open(feedbackURL('overview', location.href), '_blank', 'noopener');

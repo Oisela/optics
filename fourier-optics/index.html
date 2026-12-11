@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier optics and the diffraction limit · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A 4f system: object, lens, one focal length of space on each side, a second lens, image. Halfway between the lenses lies the Fourier plane. There the first lens has sorted the light by direction, and every point stands for one spatial frequency of the object. Coarse structures land near the axis, fine ones far out.</p>
+    <p>The three pictures below show the object, the light in the Fourier plane, and the image that the second lens builds from whatever got through. An aperture in the Fourier plane decides which frequencies take part.</p>
+    <p>This is how a microscope loses detail. Its lens only accepts light up to a certain angle. Anything finer than about one wavelength is diffracted to angles outside that cone, or does not propagate at all.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="obj=target&filt=low&r=40">Three gratings</button> All three stripe patterns are resolved.</li>
+      <li><button data-set="obj=target&filt=low&r=24">Close the aperture</button> The finest stripes turn into a grey band. Their first diffraction orders no longer pass.</li>
+      <li><button data-set="obj=target&filt=low&r=6">Close it further</button> Now only the coarse outline is left.</li>
+      <li><button data-set="obj=grid&filt=sv&r=3">Mesh with a slit</button> A slit keeps only one row of spots. The mesh turns into stripes: the lines of the other direction have vanished from the image.</li>
+      <li><button data-set="obj=letter&filt=high&r=5">Edges only</button> Blocking the centre removes the smooth parts. Only the edges remain bright.</li>
+      <li><button data-set="obj=letter&filt=low&r=64">Open</button> With everything passing, the image is the object turned upside down.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>A thin lens multiplies the field by $e^{-i\frac{k}{2f}(x^2+y^2)}$. With the object in the front focal plane, the field in the back focal plane is its Fourier transform:</p>
+    <div class="formula">$$E(x,y,2f)=-i\,\frac{e^{i2kf}}{\lambda f}\iint E(x',y',0)\,e^{-i\frac{k}{f}(xx'+yy')}\,dx'\,dy',\qquad \nu_x=\frac{x}{\lambda f},\quad \sin\theta_x=\frac{x}{f}$$</div>
+    <p>A second lens transforms once more. Two Fourier transforms in a row give back the object, flipped: $E_\text{image}(x,y)\propto E_\text{object}(-x,-y)$ for $f_1=f_2$.</p>
+    <p>Only plane waves with $k_x^2+k_y^2\le k^2$ propagate, and an optical system with numerical aperture $\text{NA}=n\sin\alpha$ accepts even fewer:</p>
+    <div class="formula">$$k_{x,y}\le\frac{2\pi}{\lambda_0}\,\text{NA},\qquad \Delta x_\text{min}\approx\frac{\lambda_0}{\text{NA}}$$</div>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

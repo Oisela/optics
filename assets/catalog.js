@@ -5,6 +5,7 @@
 export const SITE = {
   title: 'Optics, animated',
   short: 'Optics animations',
+  repo: 'Oisela/optics', // feedback opens an issue here
 };
 
 export const CHAPTERS = [
@@ -40,7 +41,7 @@ export const ITEMS = [
   { slug: 'abcd-4f', ch: 3, sec: '3.4', title: 'ABCD matrices and the 4f system', blurb: 'Trace rays through lenses with 2×2 matrices and see why B = 0 means imaging.', ready: true },
 
   { slug: 'slit-diffraction', ch: 4, sec: '4.4', title: 'Huygens wavelets and diffraction', blurb: 'Build the field behind slits from wavelets and walk the screen from the Fresnel to the Fraunhofer regime.', ready: true },
-  { slug: 'fourier-optics', ch: 4, sec: '4.3', title: 'Fourier optics and the diffraction limit', blurb: 'A lens shows the spatial frequencies of an object. Cut some away and the image loses detail.', ready: false },
+  { slug: 'fourier-optics', ch: 4, sec: '4.3', title: 'Fourier optics and the diffraction limit', blurb: 'A lens shows the spatial frequencies of an object. Cut some away and the image loses detail.', ready: true },
   { slug: 'gaussian-beam', ch: 4, sec: '4.6.1', title: 'Gaussian beam', blurb: 'Waist, Rayleigh range, curved wavefronts and the Gouy phase of a focused laser beam.', ready: false },
   { slug: 'beam-modes', ch: 4, sec: '4.6.2 to 4.6.4', title: 'Hermite-, Laguerre-Gauss and Bessel beams', blurb: 'The families of beam shapes, with intensity and phase side by side.', ready: false },
 

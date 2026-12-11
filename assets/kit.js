@@ -115,7 +115,24 @@ export async function copyText(text, button, okLabel = 'Copied') {
   return ok;
 }
 
+// ---------- view settings: wide page, explanation panel ----------
+function stored(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function store(key, val) { try { localStorage.setItem(key, val); } catch { /* private mode */ } }
+const docEl = document.documentElement;
+if ((params.get('wide') ?? stored('optics-wide')) === '1') docEl.dataset.wide = 'on';
+if ((params.get('side') ?? stored('optics-side')) === '0') docEl.dataset.side = 'off';
+if (stored('optics-side-w')) docEl.style.setProperty('--side-w', `${stored('optics-side-w')}px`);
+
+// Feedback goes to the issue tracker of the repository, with the page and its settings filled in.
+export function feedbackURL(title, url) {
+  const q = new URLSearchParams({ title: `Feedback: ${title}`, body: `Page: ${url}\n\nWhat should be different?\n\n` });
+  return `https://github.com/${SITE.repo}/issues/new?${q}`;
+}
+
 const ICON = {
+  chat: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 3.5h12v8H7l-3 2.5v-2.5H2z"/></svg>',
+  wide: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8h13M4.5 5l-3 3 3 3M11.5 5l3 3-3 3"/></svg>',
+  side: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M10 2.5v11"/></svg>',
   link: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.8 9.2a3 3 0 0 0 4.2 0l2.2-2.2a3 3 0 0 0-4.2-4.2l-.9.9"/><path d="M9.2 6.8a3 3 0 0 0-4.2 0L2.8 9a3 3 0 0 0 4.2 4.2l.9-.9"/></svg>',
   code: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4"/></svg>',
   theme: '<svg viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.5v11a5.5 5.5 0 0 1 0-11Z"/></svg>',
@@ -274,6 +291,9 @@ function buildChrome(item) {
   bar.className = 'bar';
   bar.innerHTML = `<a class="home" href="${root}">Optics<span>,</span> animated</a><span class="sep">/</span>
     <a class="crumb" href="${root}#ch${ch.n}">${ch.n} · ${ch.title}</a><span class="grow"></span>
+    <button class="tool" id="sideBtn" title="Show or hide the explanation next to the animation">${ICON.side}<span>Explanation</span></button>
+    <button class="tool" id="wideBtn" title="Use the full width of the window, for a projector">${ICON.wide}<span>Wide</span></button>
+    <button class="tool" id="fbBtn" title="Say what should be different on this page">${ICON.chat}<span>Feedback</span></button>
     <button class="ghost" id="themeBtn" title="Switch between light and dark" aria-label="Switch between light and dark">${ICON.theme}</button>`;
 
   const head = document.createElement('header');
@@ -302,6 +322,29 @@ function buildChrome(item) {
   embedLink.innerHTML = `<a href="${pageURL(item.slug)}" target="_blank" rel="noopener">${item.title} · open full page with explanation ↗</a>`;
   main.append(embedLink);
 
+  // The animation and its explanation sit side by side; the divider can be dragged.
+  const stage = document.getElementById('stage'), prose = document.querySelector('.prose');
+  const work = document.createElement('div'); work.className = 'work';
+  const handle = document.createElement('div'); handle.className = 'handle'; handle.title = 'Drag to resize';
+  const side = document.createElement('aside'); side.className = 'side prose';
+  stage.before(work); work.append(stage, handle, side);
+  if (prose) for (const sec of [...prose.children]) if (!sec.classList.contains('wide')) side.append(sec);
+  handle.addEventListener('pointerdown', (e) => {
+    handle.setPointerCapture(e.pointerId); e.preventDefault();
+    const move = (ev) => {
+      const w = Math.round(Math.max(240, Math.min(work.getBoundingClientRect().right - ev.clientX, work.clientWidth * 0.6)));
+      docEl.style.setProperty('--side-w', `${w}px`); store('optics-side-w', String(w));
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', () => handle.removeEventListener('pointermove', move), { once: true });
+  });
+
+  const sideBtn = bar.querySelector('#sideBtn'), wideBtn = bar.querySelector('#wideBtn');
+  const sync = () => { sideBtn.setAttribute('aria-pressed', String(docEl.dataset.side !== 'off')); wideBtn.setAttribute('aria-pressed', String(docEl.dataset.wide === 'on')); };
+  sideBtn.onclick = () => { if (docEl.dataset.side === 'off') { delete docEl.dataset.side; store('optics-side', '1'); } else { docEl.dataset.side = 'off'; store('optics-side', '0'); } sync(); };
+  wideBtn.onclick = () => { if (docEl.dataset.wide === 'on') { delete docEl.dataset.wide; store('optics-wide', '0'); } else { docEl.dataset.wide = 'on'; store('optics-wide', '1'); } sync(); };
+  sync();
+  bar.querySelector('#fbBtn').onclick = () => window.open(feedbackURL(item.title, location.href), '_blank', 'noopener');
   bar.querySelector('#themeBtn').onclick = toggleTheme;
   return head;
 }
@@ -348,20 +391,25 @@ export function init(opts) {
   const widgets = {};      // id -> function that syncs the DOM to s[id]
   const listeners = [];
   let drawFn = null, t = 0, playing = !opts.startPaused, dirty = true, visible = true, speed = 1;
-  let lastStr = '';
+  let lastStr = '', zoom = 1;
 
   function resize() {
     const w = Math.max(280, host.querySelector('.canvas-wrap').clientWidth);
     g.narrow = w < 640;
     let h = Math.round(g.narrow ? w / narrowAspect : w / aspect);
     if (EMBED && !g.narrow) h = Math.max(240, Math.min(h, innerHeight - 60));
+    // Keep the whole picture on one screen, also on a projector in wide mode.
+    else if (!g.narrow) h = Math.max(340, Math.min(h, innerHeight - 110));
     const dpr = Math.min(2.5, window.devicePixelRatio || 1);
     canvas.style.height = `${h}px`;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.W = w; g.H = h; dirty = true;
+    // On a large stage (projector, wide mode) the whole drawing is magnified, so labels stay readable.
+    zoom = g.narrow ? 1 : clamp(Math.min(w / 1040, h / 560), 1, 2.4);
+    ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
+    g.W = w / zoom; g.H = h / zoom; dirty = true;
   }
   new ResizeObserver(resize).observe(host.querySelector('.canvas-wrap'));
+  window.addEventListener('resize', resize);
   window.addEventListener('themechange', () => { g.C = palette(); dirty = true; });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); g.C = palette(); dirty = true; });
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
@@ -500,7 +548,7 @@ export function init(opts) {
     pointer(fn, { grab = true } = {}) {
       if (grab) canvas.classList.add('grab');
       let down = false, px = 0, py = 0;
-      const pos = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      const pos = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / zoom, (e.clientY - r.top) / zoom]; };
       canvas.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); down = true; px = x; py = y; canvas.setPointerCapture(e.pointerId); fn({ type: 'down', x, y, dx: 0, dy: 0, e }); dirty = true; });
       canvas.addEventListener('pointermove', (e) => { const [x, y] = pos(e); fn({ type: down ? 'move' : 'hover', x, y, dx: x - px, dy: y - py, e }); px = x; py = y; dirty = true; });
       const up = (e) => { if (!down) return; down = false; const [x, y] = pos(e); fn({ type: 'up', x, y, dx: 0, dy: 0, e }); dirty = true; };
@@ -555,8 +603,7 @@ export function init(opts) {
     dlg.showModal();
   };
 
-  const prose = document.querySelector('.prose');
-  if (prose && !EMBED) renderMath(prose);
+  if (!EMBED) renderMath(document.querySelector('main'));
 
   resize();
   let last = performance.now();
