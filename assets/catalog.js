@@ -43,14 +43,14 @@ export const ITEMS = [
   { slug: 'slit-diffraction', ch: 4, sec: '4.4', title: 'Huygens wavelets and diffraction', blurb: 'Build the field behind slits from wavelets and walk the screen from the Fresnel to the Fraunhofer regime.', ready: true },
   { slug: 'fourier-optics', ch: 4, sec: '4.3', title: 'Fourier optics and the diffraction limit', blurb: 'A lens shows the spatial frequencies of an object. Cut some away and the image loses detail.', ready: true },
   { slug: 'gaussian-beam', ch: 4, sec: '4.6.1', title: 'Gaussian beam', blurb: 'Waist, Rayleigh range, curved wavefronts and the Gouy phase of a focused laser beam.', ready: true },
-  { slug: 'beam-modes', ch: 4, sec: '4.6.2 to 4.6.4', title: 'Hermite-, Laguerre-Gauss and Bessel beams', blurb: 'The families of beam shapes, with intensity and phase side by side.', ready: false },
+  { slug: 'beam-modes', ch: 4, sec: '4.6.2 to 4.6.4', title: 'Hermite-, Laguerre-Gauss and Bessel beams', blurb: 'The families of beam shapes, with intensity and phase side by side.', ready: true },
 
-  { slug: 'optical-tweezers', ch: 5, sec: '5.1, 5.2', title: 'Radiation pressure and optical tweezers', blurb: 'Refracted rays change the momentum of light. The recoil pulls a bead into the focus.', ready: false },
-  { slug: 'angular-momentum', ch: 5, sec: '5.3', title: 'Spin and orbital angular momentum', blurb: 'Circular polarization spins a particle, a twisted wavefront makes it orbit.', ready: false },
+  { slug: 'radiation-pressure', ch: 5, sec: '5.1, 5.2', title: 'Radiation pressure', blurb: 'Light carries momentum. An absorber takes it once, a mirror twice, and a glass bead is pulled into the beam.', ready: true },
+  { slug: 'angular-momentum', ch: 5, sec: '5.3', title: 'Spin and orbital angular momentum', blurb: 'Circular polarization spins a particle, a twisted wavefront makes it orbit.', ready: true },
 
-  { slug: 'beam-splitter', ch: 6, sec: '6.1', title: 'Beam splitter', blurb: 'Two inputs, two outputs, and the phase of π that energy conservation demands.', ready: false },
+  { slug: 'beam-splitter', ch: 6, sec: '6.1', title: 'Beam splitter', blurb: 'Two inputs, two outputs, and the phase of π that energy conservation demands.', ready: true },
   { slug: 'michelson-coherence', ch: 6, sec: '6.2, 6.3', title: 'Michelson interferometer and coherence time', blurb: 'Delay one arm and the fringes fade. The fading curve is g⁽¹⁾, the Fourier partner of the spectrum.', ready: true },
-  { slug: 'fabry-perot', ch: 6, sec: '6.3', title: 'Fabry–Pérot resonator', blurb: 'Many round trips add up. Better mirrors make sharper transmission peaks and more light inside.', ready: false },
+  { slug: 'fabry-perot', ch: 6, sec: '6.3', title: 'Fabry–Pérot resonator', blurb: 'Many round trips add up. Better mirrors make sharper transmission peaks and more light inside.', ready: true },
   { slug: 'double-slit-coherence', ch: 6, sec: '6.5', title: 'Double slit and transverse coherence', blurb: 'Each point of a wide source makes its own fringes. Together they wash out, and that measures the size of a star.', ready: true },
 
   { slug: 'planck-modes', ch: 7, sec: '7.9, 7.10', title: 'Counting modes and Planck’s law', blurb: 'Modes in a box times the mean energy per mode. Quantized energy tames the ultraviolet catastrophe.', ready: false },

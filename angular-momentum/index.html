@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin and orbital angular momentum · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Light can carry angular momentum in two ways. You look into the beam, so the light comes toward you.</p>
+    <p>Left is the spin part. It comes from the polarization. If the field vector runs around a circle, an absorbing particle on the axis is set spinning about itself in the same sense.</p>
+    <p>In the middle is the orbital part. It comes from the shape of the wavefront. The phase winds $m$ times around the axis, the field pattern turns, and a particle on the bright ring is driven around the axis.</p>
+    <p>On the right the same wavefront is drawn in space. The bar at the bottom adds both parts for one photon.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="phi=0&m=0">Nothing turns</button> Linear polarization and a flat wavefront carry no angular momentum.</li>
+      <li><button data-set="phi=90&m=0">Only spin</button> Left circular light gives $+\hbar$ per photon. The particle spins on the spot.</li>
+      <li><button data-set="phi=30&m=0">Elliptical</button> Less than $\hbar$ on average. The spin follows $\sin\Phi$.</li>
+      <li><button data-set="phi=0&m=1">Only orbital</button> One twist. The wavefront is a spiral staircase and each photon carries $\hbar$ about the axis.</li>
+      <li><button data-set="phi=0&m=3">Three twists</button> Three interleaved spirals and $3\hbar$ per photon. The dark centre grows.</li>
+      <li><button data-set="phi=-90&m=1">Opposite senses</button> Right circular light in a beam with $m=1$. The two parts cancel in the total, but the particle still spins one way and orbits the other.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>The angular momentum of the field splits into an orbital and a spin part:</p>
+    <div class="formula">$$\vec J=\varepsilon_0\!\int\! dV\,\vec r\times(\vec E\times\vec B)=\underbrace{\varepsilon_0\!\int\! dV\sum_j E_j\,(\vec r\times\vec\nabla)A_j}_{\vec L_R\ \text{orbital}}+\underbrace{\varepsilon_0\!\int\! dV\,\vec E\times\vec A}_{\vec S_R\ \text{spin}}$$</div>
+    <p>For the polarization state $E_x\vec\epsilon_x+e^{i\Phi}E_y\vec\epsilon_y$ with real $E_x$, $E_y$:</p>
+    <div class="formula">$$\vec E\times\vec A=\frac{1}{\omega}\,E_xE_y\sin\Phi\;\vec e_z$$</div>
+    <p>Linear light, $\Phi=0$, has no spin. Circular light, $\Phi=\pm\pi/2$ with $E_x=E_y$, carries $\pm\hbar$ per photon.</p>
+    <p>A paraxial beam with the amplitude $\alpha(r)\,e^{im\varphi}$ carries the orbital angular momentum $m\hbar$ per photon. Compare the sizes: the linear momentum of a photon is $\hbar k$, larger than its angular momentum by the factor $k=2\pi/\lambda$.</p>
+    <p>In the picture a positive value means counter-clockwise when the beam comes toward you.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

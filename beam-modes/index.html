@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermite-, Laguerre-Gauss and Bessel beams · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>You look into the beam, at one plane across it. The Gaussian beam is only the simplest solution of the paraxial wave equation. There are whole families of beam shapes, and three of them are shown here.</p>
+    <p>Left is the intensity, which is what a camera sees. In the middle is the field at this instant, blue for positive and red for negative. On the right the phase is drawn as a colour. The plot below cuts through the beam along the dashed line.</p>
+    <p>Hermite-Gauss modes have straight node lines and fit a rectangular geometry. Laguerre-Gauss modes have dark rings and a phase that winds around the axis. A Bessel beam is a set of rings that does not spread at all.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="fam=hg&hm=0&hn=0&z=0">Fundamental mode</button> With both indices zero you get the Gaussian beam back.</li>
+      <li><button data-set="fam=hg&hm=2&hn=1&z=0">Hermite-Gauss 2, 1</button> Two node lines one way, one the other. Neighbouring lobes have opposite sign, watch the field.</li>
+      <li><button data-set="fam=lg&ll=0&lm=1&z=0">Optical vortex</button> The phase winds once around the axis. In the centre it is undefined, so the intensity must be zero there. The field pattern rotates.</li>
+      <li><button data-set="fam=lg&ll=0&lm=-3&z=0">Three twists, other sense</button> A larger ring, and the pattern turns the other way.</li>
+      <li><button data-set="fam=lg&ll=2&lm=0&z=0">Rings without twist</button> The radial index counts the dark rings.</li>
+      <li><button data-set="fam=lg&ll=0&lm=2&z=1">Away from the waist</button> The beam is wider and weaker but keeps its shape. The curved wavefront turns the phase picture into a spiral. Move $z$ and watch it.</li>
+      <li><button data-set="fam=bessel&bm=0&kr=3&z=0">Bessel beam</button> Now move $z$: nothing changes.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>All Gauss modes share $w(z)$, $R(z)$ and $\zeta(z)$ with the Gaussian beam. Only the transverse pattern and the Gouy phase differ.</p>
+    <div class="formula">$$u_{mn}\propto\frac{w_0}{w}\,H_m\!\left(\frac{\sqrt2\,x}{w}\right)H_n\!\left(\frac{\sqrt2\,y}{w}\right)e^{-a^2/w^2}\,e^{\,i\left[kz+\frac{ka^2}{2R}-(m+n+1)\zeta\right]}$$</div>
+    <div class="formula">$$u_{ml}\propto\frac{w_0}{w}\left(\frac{\sqrt2\,a}{w}\right)^{|m|}L_l^{|m|}\!\left(\frac{2a^2}{w^2}\right)e^{-a^2/w^2}\,e^{im\varphi}\,e^{\,i\left[kz+\frac{ka^2}{2R}-(2l+|m|+1)\zeta\right]}$$</div>
+    <div class="formula">$$u_{\text{Bessel}}\propto J_m(k_r a)\,e^{im\varphi}\,e^{ik_z z},\qquad k_r^2+k_z^2=k^2$$</div>
+    <p>The factor $e^{im\varphi}$ gives each photon the orbital angular momentum $m\hbar$. A Bessel beam is a cone of plane waves that all have the same $k_z$, so they never get out of step and the pattern does not spread. Its rings each carry about the same power, so an ideal Bessel beam would need infinite power. Real ones keep their shape over a finite distance.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
