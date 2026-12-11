@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum states in phase space · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>The field of one mode has two quadratures, $\hat X$ and $\hat Y$. They play the role of position and momentum of an oscillator and cannot both be sharp. A state is therefore not a point in the $X$-$Y$ plane but a smeared-out patch. The dashed circle marks one standard deviation.</p>
+    <p>The field at the phase angle $\chi$ is $\hat E(\chi)=\hat X\cos\chi+\hat Y\sin\chi$. In the picture this is the projection of the patch onto the teal axis. The upper right plot shows how the results of such a measurement are distributed.</p>
+    <p>In the lower plot the axis turns once around. The orange line is the mean field, the band its uncertainty, and every dot is one possible single measurement.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="st=vac">Vacuum</button> No photons and no mean field, but a noise of $(\Delta X)^2=\tfrac14$ in every direction. This is the smallest noise that the uncertainty relation allows.</li>
+      <li><button data-set="st=coh&a=2&ph=40">Coherent state</button> The same patch, moved away from the origin. The mean field is a clean cosine with the vacuum noise on top. This is the closest thing to a classical wave.</li>
+      <li><button data-set="st=coh&a=0.5&ph=40">Weak coherent state</button> The noise is as large as before, so the relative noise is now large.</li>
+      <li><button data-set="st=fock&n=1">One photon</button> A ring around the origin. No direction is preferred, so there is no phase and the mean field is zero. The measured values avoid zero. The blue region is a negative value of the distribution, something no classical field can have.</li>
+      <li><button data-set="st=fock&n=5">Five photons</button> The exact photon number is paid for with a larger noise of the field, $(2n+1)/4$.</li>
+      <li><button data-set="st=th&nb=2">Thermal state</button> Also centred and without phase, but a broad smooth hill. Much noisier than a coherent state with the same mean photon number.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$\hat X=\tfrac12(\hat a+\hat a^\dagger),\qquad\hat Y=\tfrac{1}{2i}(\hat a-\hat a^\dagger),\qquad[\hat X,\hat Y]=\frac{i}{2}\quad\Rightarrow\quad\Delta X\,\Delta Y\ge\frac14$$</div>
+    <table>
+      <thead><tr><th>State</th><th>$\langle\hat n\rangle$</th><th>$\Delta n$</th><th>$\langle\hat X\rangle$</th><th>$(\Delta X)^2=(\Delta Y)^2$</th><th>$g^{(2)}(0)$</th></tr></thead>
+      <tbody>
+        <tr><td>Vacuum</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$\tfrac14$</td><td>–</td></tr>
+        <tr><td>Coherent $|\alpha\rangle$</td><td>$|\alpha|^2$</td><td>$\sqrt{\bar n}$</td><td>$|\alpha|\cos\varphi$</td><td>$\tfrac14$</td><td>$1$</td></tr>
+        <tr><td>Number $|n\rangle$</td><td>$n$</td><td>$0$</td><td>$0$</td><td>$\tfrac{2n+1}{4}$</td><td>$1-\tfrac1n$</td></tr>
+        <tr><td>Thermal</td><td>$\bar n$</td><td>$\sqrt{\bar n(\bar n+1)}$</td><td>$0$</td><td>$\tfrac{2\bar n+1}{4}$</td><td>$2$</td></tr>
+      </tbody>
+    </table>
+    <p>A coherent state is a displaced vacuum, $|\alpha\rangle=\hat D(\alpha)|0\rangle$ with $\hat D(\alpha)=\exp(\alpha\hat a^\dagger-\alpha^*\hat a)$. The patch in the picture is the Wigner function of the state. For vacuum, coherent and thermal states it is an ordinary Gaussian hill.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

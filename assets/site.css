@@ -295,3 +295,9 @@ body.embed .embed-link a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .card, button, .toast { transition: none; }
 }
+
+/* small tables inside the explanation */
+.prose table { border-collapse: collapse; margin: 10px 0 16px; font-size: 14.5px; }
+.prose th, .prose td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.prose th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.prose section.wide { overflow-x: auto; }

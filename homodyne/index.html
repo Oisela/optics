@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homodyne detection · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A photodetector counts photons and is blind to the phase of the light. To measure the field itself, the weak signal is mixed with a strong reference beam, the local oscillator, on a 50:50 beam splitter. Two detectors count the photons at the outputs and the two numbers are subtracted.</p>
+    <p>The difference is proportional to one quadrature of the signal. The phase of the local oscillator selects which one. In the phase-space picture this is the teal axis: the signal blob is projected onto it.</p>
+    <p>Each dot in the lower plot is one measurement. The orange band is the prediction, the mean value with the quantum noise around it.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="as=2&ps=30&scan=1&alo=20">Scan</button> As the phase turns, the dots trace a cosine. Its height gives the amplitude of the signal, its position the phase.</li>
+      <li><button data-set="as=2&ps=0&lo=0&scan=0&alo=20">Measure X</button> With $\varphi_{LO}=0$ the difference signal gives $\hat X$.</li>
+      <li><button data-set="as=2&ps=0&lo=90&scan=0&alo=20">Measure Y</button> A quarter turn further it gives $\hat Y$, which is zero for this signal. The noise is the same.</li>
+      <li><button data-set="as=0&ps=0&scan=1&alo=20">No signal at all</button> The noise stays. These are the vacuum fluctuations that enter through the open signal port.</li>
+      <li><button data-set="as=0.5&ps=120&scan=1&alo=20">Weak signal</button> A single measurement tells little. The average over many still shows the cosine.</li>
+      <li><button data-set="as=2&ps=30&scan=1&alo=50">Stronger local oscillator</button> The photon numbers and their difference grow. The local oscillator acts as an amplifier. The quadrature and its noise stay the same.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>The field operator of one mode and its two quadratures:</p>
+    <div class="formula">$$\hat E(\chi)=\tfrac12\left(\hat a\,e^{-i\chi}+\hat a^\dagger e^{i\chi}\right),\qquad\hat X=\hat E(0)=\tfrac12\left(\hat a+\hat a^\dagger\right),\qquad\hat Y=\hat E\!\left(\tfrac{\pi}{2}\right)=\tfrac{1}{2i}\left(\hat a-\hat a^\dagger\right)$$</div>
+    <p>Signal and local oscillator are mixed, and the photon numbers at the outputs are subtracted:</p>
+    <div class="formula">$$\begin{pmatrix}\hat b_1\\\hat b_2\end{pmatrix}=\frac{1}{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}\hat a_s\\\hat a_{LO}\end{pmatrix},\qquad\hat N_-=\hat b_1^\dagger\hat b_1-\hat b_2^\dagger\hat b_2=\hat a_s^\dagger\hat a_{LO}+\hat a_{LO}^\dagger\hat a_s$$</div>
+    <p>With the local oscillator in the coherent state $|\alpha_{LO}\rangle$, $\alpha_{LO}=|\alpha_{LO}|e^{i\varphi_{LO}}$:</p>
+    <div class="formula">$$\langle\hat N_-\rangle=2\,|\alpha_{LO}|\,\langle\hat E(\varphi_{LO})\rangle\;\;\xrightarrow{\;\text{coherent signal}\;}\;\;2\,|\alpha_{LO}||\alpha_s|\cos(\varphi_s-\varphi_{LO})$$</div>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

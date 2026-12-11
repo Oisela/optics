@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanbury Brown–Twiss and g⁽²⁾ · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>The light of one mode falls on a 50:50 beam splitter with a detector at each output. In every time window the photons are counted, and a coincidence circuit notes when both detectors respond together.</p>
+    <p>The question is simple: are there more or fewer such pairs than you would expect by chance from the two single count rates? The ratio is the second-order coherence $g^{(2)}(0)$.</p>
+    <p>It only depends on the photon statistics of the light. The strip below shows the clicks of the last time windows, and the scale on the right compares the measured value with the prediction.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="st=fock&n=1&mode=watch">One photon</button> A single photon cannot be split. It goes to one detector or to the other, never to both. $g^{(2)}(0)=0$. No classical wave can do this.</li>
+      <li><button data-set="st=coh&nb=1&mode=fast">Laser</button> The photons arrive independently of each other. Exactly as many pairs as chance predicts, $g^{(2)}(0)=1$.</li>
+      <li><button data-set="st=th&nb=1&mode=fast">Thermal light</button> Twice as many pairs as chance. The photons come in bunches, with empty windows in between.</li>
+      <li><button data-set="st=th&nb=1&mode=watch">Watch the bunches</button> Look at the strip: many empty windows, then several photons at once.</li>
+      <li><button data-set="st=fock&n=2&mode=fast">Exactly two photons</button> Pairs do occur now, but still fewer than chance: $g^{(2)}(0)=1-\tfrac1n=\tfrac12$.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>Classically $g^{(2)}(\tau)=\langle I(t)I(t+\tau)\rangle/\langle I(t)\rangle^2$. With the normally ordered intensity operator $\hat I\propto\hat E^{(-)}\hat E^{(+)}$ this becomes, for a single mode,</p>
+    <div class="formula">$$g^{(2)}(0)=\frac{\langle\hat a^\dagger\hat a^\dagger\hat a\hat a\rangle}{\langle\hat a^\dagger\hat a\rangle^2}=\frac{\langle\hat n(\hat n-1)\rangle}{\langle\hat n\rangle^2}$$</div>
+    <div class="formula">$$\text{coherent: }g^{(2)}(0)=1,\qquad\text{number state: }g^{(2)}(0)=1-\frac1n,\qquad\text{thermal: }g^{(2)}(0)=2$$</div>
+    <p>Values below one are called antibunching and are impossible for classical fields. For a single stationary mode $g^{(2)}(\tau)$ does not depend on the delay $\tau$. A real emitter such as a single atom shows $g^{(2)}(0)&lt;1$ and returns to one for long delays, which needs a description with many modes.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

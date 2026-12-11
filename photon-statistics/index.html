@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fock, coherent and thermal states · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Three kinds of light in a single mode, all with the same mean photon number $\bar n$. In every measurement the photons in the mode are counted. Each column of dots is one such count, the dashed line marks the mean.</p>
+    <p>A Fock state gives the same number every time. A coherent state, the light of an ideal laser, scatters around the mean like raindrops on a roof. A thermal state scatters much more, and its most likely result is always zero.</p>
+    <p>The histograms on the right fill up with the measured counts. The black lines are the predicted probabilities $P(n)$.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="n=4&mode=watch">Watch</button> Same mean, three different characters. Look at how often the thermal mode is empty, and how large its bursts are.</li>
+      <li><button data-set="n=4&mode=fast">Collect</button> After a few thousand measurements the bars sit on the black lines.</li>
+      <li><button data-set="n=1&mode=fast">One photon on average</button> For the Fock state this is a single photon, every time. The laser gives no photon in 37 % of the cases, the thermal mode in 50 %.</li>
+      <li><button data-set="n=12&mode=fast">Twelve</button> The relative spread of the laser shrinks like $1/\sqrt{\bar n}$. That of thermal light does not shrink: it stays about as large as the mean.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>Fock states are the eigenstates of the number operator, $\hat n|n\rangle=n|n\rangle$, so $(\Delta n)^2=0$.</p>
+    <p>A coherent state is an eigenstate of the annihilation operator, $\hat a|\alpha\rangle=\alpha|\alpha\rangle$, with $\bar n=|\alpha|^2$:</p>
+    <div class="formula">$$|\alpha\rangle=e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle,\qquad P(n)=e^{-\bar n}\,\frac{\bar n^{\,n}}{n!},\qquad(\Delta n)^2=\bar n$$</div>
+    <p>A thermal state is a statistical mixture of Fock states with Boltzmann weights:</p>
+    <div class="formula">$$\hat\rho_{\text{th}}=\sum_{n=0}^{\infty}P_n\,|n\rangle\langle n|,\qquad P_n=\frac{\bar n^{\,n}}{(1+\bar n)^{n+1}},\qquad\bar n=\frac{1}{e^{\hbar\omega/k_BT}-1},\qquad(\Delta n)^2=\bar n(\bar n+1)$$</div>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

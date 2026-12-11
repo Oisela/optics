@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametric down-conversion · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A strong pump laser shines through a crystal with a $\chi^{(2)}$ nonlinearity. Almost always the light just passes. Once in a while a pump photon splits into two photons of lower energy, called signal and idler.</p>
+    <p>The two always come as a pair, and they share out the energy and the momentum of the pump photon. The diagrams on the right show both conservation laws. They fix which colours go into which directions.</p>
+    <p>Because the two are created together, a click of the idler detector announces a signal photon that has not been touched. This is a heralded single-photon source. The counters below check how often the announcement is right.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="ls=810&tilt=0.985&pw=2&mode=watch">Two equal photons</button> A violet photon of 405 nm becomes two infrared photons of 810 nm, leaving at equal angles on both sides.</li>
+      <li><button data-set="ls=650&tilt=0.985&pw=2&mode=watch">Unequal split</button> The signal takes more energy, the idler less. The momentum triangle becomes lopsided: the photon with more energy stays closer to the pump.</li>
+      <li><button data-set="ls=810&tilt=1&pw=2&mode=watch">Collinear</button> If the crystal is tuned so that the lengths add up exactly, all three beams lie on one line.</li>
+      <li><button data-set="ls=810&tilt=0.985&pw=1&mode=fast">Weak pump</button> Few pairs, but almost every herald announces exactly one photon.</li>
+      <li><button data-set="ls=810&tilt=0.985&pw=10&mode=fast">Strong pump</button> Many more pairs. But now two pairs in one pulse become frequent, and the herald is wrong more often. Brightness is paid for with purity.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>In a medium with a second-order nonlinearity, $P=\epsilon_0\left(\chi^{(1)}E+\chi^{(2)}E^2+\dots\right)$, three waves can exchange energy. For down-conversion:</p>
+    <div class="formula">$$\omega_p=\omega_s+\omega_i\quad\text{(energy)},\qquad\vec k_p=\vec k_s+\vec k_i\quad\text{(phase matching)}$$</div>
+    <p>With a strong classical pump, $g=\kappa\alpha_p$, the interaction and the state after a short time are</p>
+    <div class="formula">$$\hat H_{\text{int}}=\hbar\left(g^*\hat a_s\hat a_i+g\,\hat a_s^\dagger\hat a_i^\dagger\right),\qquad|\psi\rangle\approx|0\rangle+\epsilon\,|1_s,1_i\rangle+\epsilon^2\,|2_s,2_i\rangle+\dots$$</div>
+    <p>For $|\epsilon|^2\ll1$ a detected idler photon leaves the signal mode in the single-photon state $|1_s\rangle$, with $g^{(2)}(0)\approx0$. The term with $\epsilon^2$ is the reason why stronger pumping spoils this.</p>
+    <p>In the picture all three waves see the same refractive index except for the factor that you set with the phase-matching slider. In a real crystal this factor comes from birefringence and is tuned by tilting or heating the crystal.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

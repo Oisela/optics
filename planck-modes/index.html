@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting modes and Planck's law · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Radiation in a box at the temperature $T$. Planck's law is a product of two things: how many modes there are at a frequency, and how much energy each of them holds on average.</p>
+    <p>Top left are the allowed wavevectors of the box. They form a regular lattice. All modes with a wavenumber between $k$ and $k+dk$ lie in a shell, and the shell grows with $k^2$. The picture shows one plane of the lattice.</p>
+    <p>Each mode is a harmonic oscillator with the energy steps $\hbar\omega$. The bars show how likely it is to find $n$ photons in a mode at the chosen frequency. On the right the three curves share the frequency axis. The coloured band is visible light. Drag in the plots to pick a frequency.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="T=5800&nu=5.4&cl=1">The Sun</button> The maximum lies in the near infrared on this frequency scale, and the visible band is well filled. A green mode still holds only about 0.01 photons on average.</li>
+      <li><button data-set="T=5800&nu=0.5&cl=1">Low frequency</button> Here $\hbar\omega\ll k_BT$. The steps are small, each mode holds $k_BT$, and the classical curve is right.</li>
+      <li><button data-set="T=5800&nu=12&cl=1">High frequency</button> One photon costs much more than $k_BT$. The mode stays empty. This cuts off the classical curve, which would grow without limit.</li>
+      <li><button data-set="T=2700&nu=5.4&cl=0">Light bulb</button> Most of the radiation is infrared. Only the tail reaches the visible, more red than blue.</li>
+      <li><button data-set="T=10000&nu=5.4&cl=0">Hot star</button> The maximum moves in proportion to $T$, and the total energy grows with $T^4$.</li>
+      <li><button data-set="T=300&nu=0.3&cl=0">Room temperature</button> Everything sits far in the infrared.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>Periodic boundary conditions allow $k_{x,y,z}=\frac{2\pi}{L}n_{x,y,z}$. With two polarizations per wavevector, the number of modes in a shell is</p>
+    <div class="formula">$$dN=2\,\frac{V}{(2\pi)^3}\,4\pi k^2\,dk=\frac{V}{\pi^2}k^2\,dk\qquad\Rightarrow\qquad\rho(\omega)\,d\omega=\frac{\omega^2}{\pi^2c^3}\,d\omega$$</div>
+    <p>With $U=e^{-\hbar\omega/k_BT}$ the probability for $n$ photons in a mode and the mean photon number are</p>
+    <div class="formula">$$p(n)=(1-U)\,U^n,\qquad\langle n\rangle=\frac{1}{e^{\hbar\omega/k_BT}-1}$$</div>
+    <div class="formula">$$\langle W_T(\omega)\rangle\,d\omega=\langle n\rangle\,\hbar\omega\;\rho(\omega)\,d\omega=\frac{\hbar\omega^3}{\pi^2c^3}\,\frac{d\omega}{e^{\hbar\omega/k_BT}-1}$$</div>
+    <p>Limits: for $\hbar\omega\ll k_BT$ this becomes $\omega^2k_BT/\pi^2c^3$ (Rayleigh–Jeans), for $\hbar\omega\gg k_BT$ it becomes $\frac{\hbar\omega^3}{\pi^2c^3}e^{-\hbar\omega/k_BT}$ (Wien). The total energy grows with $T^4$ (Stefan–Boltzmann), and the maximum lies at $\hbar\omega_{\max}\approx2.8\,k_BT$ (Wien's displacement law).</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

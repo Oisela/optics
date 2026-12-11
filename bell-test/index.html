@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entanglement and the Bell test · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A source sends one photon to the left and one to the right. On each side a polarizer set to an angle sorts the photon into one of two detectors: plus means "polarized along the angle", minus means "perpendicular to it".</p>
+    <p>You can choose between two sources. The classical mixture sends two horizontal photons or two vertical photons, at random. The entangled source sends pairs in which neither photon has a polarization of its own. Only the pair has a definite property: both give the same result.</p>
+    <p>The correlation $E$ is the share of equal results minus the share of different results. The plot shows how it depends on the angle on the right, and the Bell test adds up four such numbers.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="src=mix&al=0&be=0&bell=0&mode=fast">Mixture, both at 0°</button> Always the same result. In the H/V basis the mixture is perfectly correlated.</li>
+      <li><button data-set="src=mix&al=45&be=45&bell=0&mode=fast">Mixture, both at 45°</button> Now the results have nothing to do with each other. The correlation is gone.</li>
+      <li><button data-set="src=ent&phi=0&al=45&be=45&bell=0&mode=fast">Entangled, both at 45°</button> Still always the same result. This works for every common angle, although each side alone is a coin toss.</li>
+      <li><button data-set="src=ent&phi=0&bell=1&mode=fast">Run the Bell test</button> The experiment walks through four settings. The sum S ends near 2.83. Any model in which each photon carries its answers along stays at or below 2.</li>
+      <li><button data-set="src=mix&bell=1&mode=fast">Bell test with the mixture</button> S ends near 1.41, safely below 2.</li>
+      <li><button data-set="src=ent&phi=180&al=45&be=45&bell=0&mode=fast">Flip the phase</button> With φ = 180° the results at 45° are always different. The phase decides which Bell state you have.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>The entangled state is the same in every basis:</p>
+    <div class="formula">$$|\Phi^+\rangle=\frac{1}{\sqrt2}\left(|HH\rangle+|VV\rangle\right)=\frac{1}{\sqrt2}\left(|{+}{+}\rangle+|{-}{-}\rangle\right)$$</div>
+    <p>Two crossed crystals with a diagonal pump make $\left(|HH\rangle+e^{i\varphi}|VV\rangle\right)/\sqrt2$. For polarizer angles $\alpha$ and $\beta$ the correlation is</p>
+    <div class="formula">$$E(\alpha,\beta)=\cos2\alpha\cos2\beta+\cos\varphi\,\sin2\alpha\sin2\beta\;\;\xrightarrow{\;\varphi=0\;}\;\;\cos2(\alpha-\beta)$$</div>
+    <p>The classical mixture, 50 % $|HH\rangle$ and 50 % $|VV\rangle$, has lost the second term:</p>
+    <div class="formula">$$E_{\text{mix}}(\alpha,\beta)=\cos2\alpha\cos2\beta$$</div>
+    <p>In both cases one photon alone gives plus with probability $\tfrac12$. For the entangled pair the whole is better defined than its parts.</p>
+    <p>The Bell test in the form of Clauser, Horne, Shimony and Holt uses $a=0°$, $a'=45°$, $b=22.5°$, $b'=67.5°$:</p>
+    <div class="formula">$$S=E(a,b)-E(a,b')+E(a',b)+E(a',b'),\qquad|S|\le2\ \text{(local realism)},\qquad S_{\Phi^+}=2\sqrt2$$</div>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -53,22 +53,22 @@ export const ITEMS = [
   { slug: 'fabry-perot', ch: 6, sec: '6.3', title: 'Fabry–Pérot resonator', blurb: 'Many round trips add up. Better mirrors make sharper transmission peaks and more light inside.', ready: true },
   { slug: 'double-slit-coherence', ch: 6, sec: '6.5', title: 'Double slit and transverse coherence', blurb: 'Each point of a wide source makes its own fringes. Together they wash out, and that measures the size of a star.', ready: true },
 
-  { slug: 'planck-modes', ch: 7, sec: '7.9, 7.10', title: 'Counting modes and Planck’s law', blurb: 'Modes in a box times the mean energy per mode. Quantized energy tames the ultraviolet catastrophe.', ready: false },
+  { slug: 'planck-modes', ch: 7, sec: '7.9, 7.10.1', title: 'Counting modes and Planck’s law', blurb: 'Modes in a box times the mean energy per mode. Quantized energy tames the ultraviolet catastrophe.', ready: true },
 
-  { slug: 'photon-statistics', ch: 8, sec: '8.1 to 8.3', title: 'Fock, coherent and thermal states', blurb: 'Three kinds of light with the same mean photon number and very different counting statistics.', ready: false },
+  { slug: 'photon-statistics', ch: 8, sec: '8.1 to 8.3', title: 'Fock, coherent and thermal states', blurb: 'Three kinds of light with the same mean photon number and very different counting statistics.', ready: true },
 
   { slug: 'hong-ou-mandel', ch: 9, sec: '9.4', title: 'Hong–Ou–Mandel interference', blurb: 'Two identical photons meet on a beam splitter and always leave together. The coincidences show a dip.', ready: true },
   { slug: 'mach-zehnder', ch: 9, sec: '9.5', title: 'Mach–Zehnder with single photons', blurb: 'One photon, two paths. The clicks follow cos², unless the path could be known.', ready: true },
-  { slug: 'homodyne', ch: 9, sec: '9.6', title: 'Homodyne detection', blurb: 'Mix a weak signal with a strong local oscillator and read out one quadrature at a time.', ready: false },
+  { slug: 'homodyne', ch: 9, sec: '9.6', title: 'Homodyne detection', blurb: 'Mix a weak signal with a strong local oscillator and read out one quadrature at a time.', ready: true },
 
-  { slug: 'phase-space', ch: 10, sec: '10.3 to 10.6', title: 'Quantum states in phase space', blurb: 'Vacuum, coherent, number and thermal states as uncertainty blobs, and the noisy field they produce.', ready: false },
+  { slug: 'phase-space', ch: 10, sec: '10.2 to 10.6', title: 'Quantum states in phase space', blurb: 'Vacuum, coherent, number and thermal states as uncertainty blobs, and the noisy field they produce.', ready: true },
 
-  { slug: 'hbt-g2', ch: 11, sec: '11.2', title: 'Hanbury Brown–Twiss and g⁽²⁾', blurb: 'Split the light onto two detectors and count coincidences: bunched, random, or antibunched.', ready: false },
+  { slug: 'hbt-g2', ch: 11, sec: '11.2', title: 'Hanbury Brown–Twiss and g⁽²⁾', blurb: 'Split the light onto two detectors and count coincidences: bunched, random, or antibunched.', ready: true },
 
-  { slug: 'spdc', ch: 12, sec: '12.1 to 12.3', title: 'Parametric down-conversion', blurb: 'A pump photon splits into signal and idler. Energy and momentum conservation decide colours and angles.', ready: false },
-  { slug: 'induced-coherence', ch: 12, sec: '12.4', title: 'Induced coherence', blurb: 'Two crystals, one detector. Interference appears only if nobody could tell which crystal made the pair.', ready: false },
+  { slug: 'spdc', ch: 12, sec: '12.1 to 12.3', title: 'Parametric down-conversion', blurb: 'A pump photon splits into signal and idler. Energy and momentum conservation decide colours and angles.', ready: true },
+  { slug: 'induced-coherence', ch: 12, sec: '12.4', title: 'Induced coherence', blurb: 'Two crystals, one detector. Interference appears only if nobody could tell which crystal made the pair.', ready: true },
 
-  { slug: 'bell-test', ch: 13, sec: '13.1', title: 'Bell test with polarization', blurb: 'Entangled photon pairs, two polarizers, and a correlation curve that beats every local model.', ready: false },
+  { slug: 'bell-test', ch: 13, sec: '13.1', title: 'Entanglement and the Bell test', blurb: 'Photon pairs and two polarizers. A mixture is correlated in one basis only, an entangled pair in every basis.', ready: true },
 ];
 
 export function chapterOf(n) {
