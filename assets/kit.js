@@ -604,6 +604,7 @@ export function init(opts) {
   };
 
   if (!EMBED) renderMath(document.querySelector('main'));
+  document.body.classList.add('ready');
 
   resize();
   let last = performance.now();

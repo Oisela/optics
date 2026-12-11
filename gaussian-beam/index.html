@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussian beam · Optics animations</title>
+<script src="../assets/boot.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A laser beam seen from the side, running from left to right through its focus. The black lines mark the beam radius $w(z)$, where the intensity has dropped to $1/e^2$ of its value on the axis. At the narrowest place, the waist, the radius is $w_0$.</p>
+    <p>Blue and red are the crests and troughs of the wave. At the waist the wavefronts are flat. Further out they bend, and far away they are spheres centred on the waist, inside a cone with the half angle $\theta$.</p>
+    <p>The orange line is the wavefront through the plane you picked, the orange dot its centre of curvature. The plots below share the $z$ axis with the picture. On the right you see the intensity profile in that plane and the phase on the axis compared with a plane wave (grey pointer).</p>
+    <p>Drag inside the picture to move the plane.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="w0=1.5&z=0&view=wave">At the waist</button> Flat wavefront, $R=\infty$, full intensity.</li>
+      <li><button data-set="w0=1.5&z=7.1&view=wave">One Rayleigh range out</button> The beam is $\sqrt2$ wider, the intensity on the axis has halved, and the curvature is at its strongest. The centre of curvature sits at $-z_0$.</li>
+      <li><button data-set="w0=1.5&z=28&view=wave">Far field</button> The centre of curvature has almost reached the waist. The radius now grows in proportion to $z$.</li>
+      <li><button data-set="w0=1&z=8&view=int">Tight focus</button> A small waist means a large angle. The light is concentrated only over a short depth $2z_0$.</li>
+      <li><button data-set="w0=4&z=15&view=int">Wide waist</button> $z_0$ grows with the square of $w_0$. This beam stays collimated across the whole picture.</li>
+      <li><button data-set="w0=1.5&z=-30&view=wave">Gouy phase</button> Now drag the plane slowly through the focus to the right end. The blue pointer turns by half a turn in total: the beam gains half a wavelength on a plane wave.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>The Gaussian beam solves the paraxial wave equation. With the transverse distance $a$ from the axis:</p>
+    <div class="formula">$$E(a,z)=E_0\,\frac{w_0}{w(z)}\,\exp\!\left(-\frac{a^2}{w^2(z)}\right)\exp\!\left[i\left(kz+\frac{k a^2}{2R(z)}-\zeta(z)\right)\right]$$</div>
+    <div class="formula">$$w(z)=w_0\sqrt{1+\frac{z^2}{z_0^2}},\qquad R(z)=z\left(1+\frac{z_0^2}{z^2}\right),\qquad \zeta(z)=\arctan\frac{z}{z_0}$$</div>
+    <div class="formula">$$z_0=\frac{\pi w_0^2}{\lambda},\qquad \theta=\frac{\lambda}{\pi w_0}$$</div>
+    <p>Everything is contained in one complex number, the $q$ parameter, $q(z)=z+iz_0$ with $\frac1q=\frac1R-\frac{i\lambda}{\pi w^2}$. An optical system with the ray matrix $\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}$ changes it to $q_2=\frac{Aq_1+B}{Cq_1+D}$.</p>
+    <p>The formulas are the paraxial ones. For waists close to one wavelength they are only a rough guide.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

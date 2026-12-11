@@ -52,6 +52,14 @@
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
+/* The same dark or light sheet from the very first paint, and a soft change between pages. */
+html { background-color: var(--paper); }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.14s; }
+/* An animation page is assembled by its script. Until then it stays empty, not half built. */
+body[data-root="../"]:not(.ready) main { opacity: 0; animation: late-reveal 0s 2.5s forwards; }
+@keyframes late-reveal { to { opacity: 1; } }
+
 
 body {
   margin: 0;

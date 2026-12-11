@@ -42,7 +42,7 @@ export const ITEMS = [
 
   { slug: 'slit-diffraction', ch: 4, sec: '4.4', title: 'Huygens wavelets and diffraction', blurb: 'Build the field behind slits from wavelets and walk the screen from the Fresnel to the Fraunhofer regime.', ready: true },
   { slug: 'fourier-optics', ch: 4, sec: '4.3', title: 'Fourier optics and the diffraction limit', blurb: 'A lens shows the spatial frequencies of an object. Cut some away and the image loses detail.', ready: true },
-  { slug: 'gaussian-beam', ch: 4, sec: '4.6.1', title: 'Gaussian beam', blurb: 'Waist, Rayleigh range, curved wavefronts and the Gouy phase of a focused laser beam.', ready: false },
+  { slug: 'gaussian-beam', ch: 4, sec: '4.6.1', title: 'Gaussian beam', blurb: 'Waist, Rayleigh range, curved wavefronts and the Gouy phase of a focused laser beam.', ready: true },
   { slug: 'beam-modes', ch: 4, sec: '4.6.2 to 4.6.4', title: 'Hermite-, Laguerre-Gauss and Bessel beams', blurb: 'The families of beam shapes, with intensity and phase side by side.', ready: false },
 
   { slug: 'optical-tweezers', ch: 5, sec: '5.1, 5.2', title: 'Radiation pressure and optical tweezers', blurb: 'Refracted rays change the momentum of light. The recoil pulls a bead into the focus.', ready: false },
