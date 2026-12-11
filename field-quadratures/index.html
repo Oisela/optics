@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field quadratures · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A light wave swings far too fast for any detector. What can be measured is its slow part: how strong it is and where its phase sits. Both together form one complex number $\alpha$, the pointer in the left panel.</p>
+    <p>The same wave can be written as a sum of a cosine and a sine wave with the same frequency. Their sizes are the two <b>quadratures</b> $X$ and $Y$, the two coordinates of the pointer. The upper right panel shows the two parts and their sum, the lower one shows $X$ and $Y$ over a much longer time.</p>
+    <p>With the pointer on the $X$ axis, a change of the amplitude moves $X$ and a small change of the phase moves $Y$. That is where the names amplitude and phase quadrature come from.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="e0=1&phi=0&mod=none">Pure cosine</button> $Y=0$, the wave is the blue part alone.</li>
+      <li><button data-set="e0=1&phi=90&mod=none">Shift by 90°</button> Now everything sits in $Y$. The wave has not changed its strength, only its timing.</li>
+      <li><button data-set="e0=1&phi=0&mod=am&depth=0.3">Amplitude modulation</button> The tip of the pointer moves along its own direction. Only $X$ wiggles.</li>
+      <li><button data-set="e0=1&phi=0&mod=pm&depth=0.2">Phase modulation</button> The tip moves sideways. For a small depth only $Y$ wiggles.</li>
+      <li><button data-set="e0=1&phi=40&mod=noise&depth=0.25">Noise</button> Real light jitters in both quadratures. The cloud around the tip is the theme of the later chapters on quantum noise.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$E(t)=E_0(t)\cos\!\big(\omega t+\varphi(t)\big)=\mathrm{Re}\{\alpha\,e^{i\omega t}\}=X(t)\cos\omega t-Y(t)\sin\omega t,\qquad \alpha=E_0e^{i\varphi}$$</div>
+    <div class="formula">$$X=\mathrm{Re}\,\alpha=\tfrac12(\alpha+\alpha^*)\quad\text{amplitude quadrature},\qquad Y=\mathrm{Im}\,\alpha=\tfrac1{2i}(\alpha-\alpha^*)\quad\text{phase quadrature}$$</div>
+    <p>In general both fluctuate around a mean value, $X=\bar X+\delta X(t)$ and $Y=\bar Y+\delta Y(t)$, so that $\alpha(t)=\bar\alpha+\delta X+i\,\delta Y$.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

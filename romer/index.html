@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rømer and the speed of light · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Jupiter's moon Io is a clock. Every 42.5 hours it comes out of Jupiter's shadow, as regular as a pendulum. In the 1670s Ole Rømer noticed that this clock seems to run slow for half a year and fast for the other half.</p>
+    <p>The clock is fine. What changes is the distance its light has to travel. When Earth is on the far side of its orbit, the news of each eclipse arrives later. The left panel shows the orbits and the light path, the right one how late the eclipses are seen compared with the schedule made when Earth was closest.</p>
+    <p>The dots are the observations. The curve is what a given speed of light predicts. Move the slider until the curve fits.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="c=600">Light twice as fast</button> The curve is too flat: the eclipses are later than predicted.</li>
+      <li><button data-set="c=227">Rømer's own data</button> He found about 22 minutes for the full diameter of Earth's orbit, which gives roughly 227 000 km/s. Not bad for 1676.</li>
+      <li><button data-set="c=300">Today's value</button> The largest delay is 2 astronomical units divided by $c$, about 16.6 minutes.</li>
+      <li><button data-set="c=300&speed=120">Run faster</button> One loop of the curve takes about 13 months, the time until Earth has caught up with Jupiter again.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>If $d(t)$ is the distance between Earth and Jupiter and $d_\text{min}$ its smallest value, an eclipse is seen late by</p>
+    <div class="formula">$$\Delta t(t)=\frac{d(t)-d_\text{min}}{c},\qquad \Delta t_\text{max}\approx\frac{2\,\text{AU}}{c}=\frac{2\cdot 1.496\cdot10^{11}\,\text{m}}{2.998\cdot10^{8}\,\text{m/s}}\approx 998\,\text{s}$$</div>
+    <p>From one eclipse to the next the change is tiny. While Earth moves away with $v\approx30$ km/s, each interval of $T=42.5$ h looks longer by only $T\,v/c\approx15$ s. The effect becomes visible because it adds up over months.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

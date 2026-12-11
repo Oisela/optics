@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarization ellipse · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Light travelling along $z$ has two field components, $E_x$ and $E_y$. Each one is an ordinary wave. What makes the polarization is how large they are compared with each other and how far one is shifted against the other.</p>
+    <p>The left panel shows the two component waves in blue and red and their sum in black, a snapshot in space that moves with time. The right panel looks into the beam: the light comes toward you, and the tip of the field vector draws a line, a circle or an ellipse.</p>
+    <p>If the tip runs counter-clockwise in this view, the light is called left circular (LCP), clockwise is right circular (RCP).</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="mix=45&phi=0">Linear at 45°</button> Both components in phase: the tip swings on a line.</li>
+      <li><button data-set="mix=45&phi=90">Left circular</button> Equal components, $E_y$ a quarter period behind. In space the field forms a screw.</li>
+      <li><button data-set="mix=45&phi=-90">Right circular</button> The same screw with the other handedness.</li>
+      <li><button data-set="mix=45&phi=40">Elliptical</button> Any other phase gives an ellipse. With equal components its axes stay at ±45°.</li>
+      <li><button data-set="mix=25&phi=90">Upright ellipse</button> Unequal components with a phase of 90° give an ellipse along $x$ and $y$.</li>
+      <li><button data-set="mix=45&phi=180">Linear at −45°</button> A phase of 180° flips the line.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$\vec E(z,t)=\mathrm{Re}\Big\{\big(E_x\,\vec\varepsilon_x+e^{i\phi}E_y\,\vec\varepsilon_y\big)\,e^{i(kz-\omega t)}\Big\},\qquad \vec\alpha=a\,\vec\varepsilon_x+e^{i\phi}\,b\,\vec\varepsilon_y,\quad a^2+b^2=1$$</div>
+    <p>Linear light has $\phi=n\pi$. Circular light has $a=b$ and $\phi=\pm\pi/2$, for example $(E_x,\,iE_y)$ for left circular. Everything else is elliptical. The ellipse is tilted by $\psi$ and has the ellipticity angle $\chi$:</p>
+    <div class="formula">$$\tan2\psi=\frac{2ab\cos\phi}{a^2-b^2},\qquad \sin2\chi=2ab\sin\phi$$</div>
+    <p>The quantity $2ab\sin\phi$ is also the circular Stokes parameter: +1 for left circular, −1 for right circular, 0 for linear light.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -26,14 +26,14 @@ export const CHAPTERS = [
 // ready: false keeps an entry out of the overview until its page exists.
 export const ITEMS = [
   { slug: 'wave-superposition', ch: 1, sec: '1.2, 1.6, 1.7', title: 'Superposition of two waves', blurb: 'Add two waves and watch interference, beats, and the difference between phase and group velocity.', ready: true },
-  { slug: 'lorentz-oscillator', ch: 1, sec: '1.4, 1.5', title: 'Lorentz model', blurb: 'A bound electron driven by light. Its delayed response gives the refractive index and the absorption line.', ready: false },
-  { slug: 'field-quadratures', ch: 1, sec: '1.8', title: 'Field quadratures', blurb: 'A light wave as a rotating pointer: amplitude and phase become two quadratures X and Y.', ready: false },
-  { slug: 'romer', ch: 1, sec: '1.2', title: 'Rømer and the speed of light', blurb: 'The eclipses of Io arrive late when Earth moves away from Jupiter. The delay measures c.', ready: false },
+  { slug: 'lorentz-oscillator', ch: 1, sec: '1.4, 1.5', title: 'Lorentz model', blurb: 'A bound electron driven by light. Its delayed response gives the refractive index and the absorption line.', ready: true },
+  { slug: 'field-quadratures', ch: 1, sec: '1.8', title: 'Field quadratures', blurb: 'A light wave as a rotating pointer: amplitude and phase become two quadratures X and Y.', ready: true },
+  { slug: 'romer', ch: 1, sec: '1.2', title: 'Rømer and the speed of light', blurb: 'The eclipses of Io arrive late when Earth moves away from Jupiter. The delay measures c.', ready: true },
 
-  { slug: 'polarization-ellipse', ch: 2, sec: '2', title: 'Polarization ellipse', blurb: 'Two field components and one phase: linear, circular and elliptical light in 3D.', ready: false },
-  { slug: 'polarizers', ch: 2, sec: '2.1', title: 'Polarizers and Malus’ law', blurb: 'Crossed polarizers block everything, until a third one is put between them.', ready: false },
+  { slug: 'polarization-ellipse', ch: 2, sec: '2', title: 'Polarization ellipse', blurb: 'Two field components and one phase: linear, circular and elliptical light in 3D.', ready: true },
+  { slug: 'polarizers', ch: 2, sec: '2.1', title: 'Polarizers and Malus’ law', blurb: 'Crossed polarizers block everything, until a third one is put between them.', ready: true },
   { slug: 'poincare-sphere', ch: 2, sec: '2.2', title: 'Wave plates on the Poincaré sphere', blurb: 'Send a polarization state through wave plates and polarizers and follow its path on the sphere.', ready: true },
-  { slug: 'mixed-polarization', ch: 2, sec: '2.2.2, 2.2.3', title: 'Stokes parameters and mixed states', blurb: 'Measure three intensity differences and find the state, pure on the surface or mixed inside the sphere.', ready: false },
+  { slug: 'mixed-polarization', ch: 2, sec: '2.2.2, 2.2.3', title: 'Stokes parameters and mixed states', blurb: 'Measure three intensity differences and find the state, pure on the surface or mixed inside the sphere.', ready: true },
 
   { slug: 'fermat-snell', ch: 3, sec: '3.1, 3.2', title: 'Fermat’s principle and Snell’s law', blurb: 'Try every path across an interface. The real ray is the one where the optical path length is stationary.', ready: false },
   { slug: 'fresnel-coefficients', ch: 3, sec: '3.3', title: 'Fresnel coefficients', blurb: 'How much is reflected for s and p polarization, with Brewster’s angle and total internal reflection.', ready: false },

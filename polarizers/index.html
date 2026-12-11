@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarizers and Malus’ law · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Unpolarized light comes from the left. Its field points in a new random direction every moment. A polarizer lets through only the part of the field along its axis. After the first one the light is linear and half of the intensity is gone.</p>
+    <p>The second polarizer, the analyzer, again keeps only the part of the field along its own axis. The field shrinks by $\cos\theta$, the intensity by $\cos^2\theta$. This is Malus' law, the curve in the lower right panel.</p>
+    <p>A polarizer is not only a filter. What comes out is polarized along its axis, whatever went in. That is why a third polarizer in the middle can bring light back.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="an=0&mid=0">Parallel</button> The analyzer changes nothing any more.</li>
+      <li><button data-set="an=90&mid=0">Crossed</button> No light gets through.</li>
+      <li><button data-set="an=90&mid=1&am=45">Put one in between</button> Add a polarizer at 45° between the crossed pair. Now one eighth of the light arrives, although an absorber was added.</li>
+      <li><button data-set="an=90&mid=1&am=0">Turn the middle one</button> At 0° or 90° it is dark again. The best angle is 45°.</li>
+      <li><button data-set="an=45&mid=0">45°</button> Half of the polarized light passes, a quarter of the original.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>A polarizer with its axis along the unit vector $\vec n$ projects the field: $\vec E_\text{out}=(\vec n\cdot\vec E_\text{in})\,\vec n$. For linear light at an angle $\theta$ to the axis this gives Malus' law, and for unpolarized light the average over all angles:</p>
+    <div class="formula">$$I=I_0\cos^2\theta,\qquad \langle\cos^2\theta\rangle=\tfrac12\ \Rightarrow\ I=\tfrac12 I_0$$</div>
+    <p>Three polarizers at $0$, $\theta_m$ and $90°$ in a row:</p>
+    <div class="formula">$$I=\tfrac12 I_0\,\cos^2\theta_m\,\cos^2(90°-\theta_m)=\tfrac18 I_0\,\sin^2 2\theta_m$$</div>
+    <p>For single photons the same numbers are probabilities: a photon polarized at $\theta$ to the axis passes with probability $\cos^2\theta$, and if it passes, it is polarized along the axis afterwards.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

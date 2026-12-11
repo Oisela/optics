@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stokes parameters and mixed states · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>How do you find the polarization of a beam you know nothing about? You measure three pairs of intensities: horizontal against vertical, diagonal against anti-diagonal, and left against right circular. The three differences are the Stokes parameters. They are the coordinates of a point in the Poincaré sphere.</p>
+    <p>Left you set the true state. The bars in the middle are the counts from a limited number of photons per pair. The orange dot is the state reconstructed from these counts, and the faint dots are earlier runs.</p>
+    <p>Fully polarized light lies on the surface. If the beam is a mixture, the point moves inside. At the centre the light is unpolarized: every pair gives 50 to 50.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="theta=0&phi=0&p=1&n=100">Pure H</button> All photons go to H. The other two pairs are coin tosses.</li>
+      <li><button data-set="theta=90&phi=90&p=1&n=100">Pure L</button> Only the circular pair shows a difference.</li>
+      <li><button data-set="theta=60&phi=40&p=0.5&n=1000">Half polarized</button> All three differences shrink by the same factor. The point sits halfway to the centre.</li>
+      <li><button data-set="theta=60&phi=40&p=0&n=1000">Unpolarized</button> No measurement finds a preferred direction.</li>
+      <li><button data-set="theta=60&phi=40&p=1&n=10">Only 10 photons</button> The estimate jumps around and can even land outside the sphere.</li>
+      <li><button data-set="theta=60&phi=40&p=1&n=10000">10 000 photons</button> The scatter shrinks with $1/\sqrt N$.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>With all intensities normalized to the total intensity:</p>
+    <div class="formula">$$S_1=I_+-I_-,\qquad S_2=I_L-I_R,\qquad S_3=I_H-I_V,\qquad p=\sqrt{S_1^2+S_2^2+S_3^2}\le1$$</div>
+    <p>For the pure state $|\alpha\rangle=\cos\frac\theta2|H\rangle+e^{i\phi}\sin\frac\theta2|V\rangle$ the Stokes vector is the unit vector $\vec r=(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)$. A mixture is described by a density matrix, and its Stokes vector is shorter:</p>
+    <div class="formula">$$\rho=\tfrac12\big(\mathbb 1+\vec r\cdot\vec\sigma\big),\qquad |\vec r|=p,\qquad I_{\pm\vec n}=\tfrac12\big(1\pm\vec r\cdot\vec n\big)$$</div>
+    <p>$p$ is the degree of polarization. Many different mixtures give the same $\rho$: unpolarized light can be half H and half V, or half L and half R. No measurement can tell these apart.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
