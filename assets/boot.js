@@ -5,6 +5,7 @@
   d.dataset.theme = q.get('theme') || get('optics-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   if (q.has('embed')) return;
   if ((q.get('wide') || get('optics-wide')) === '1') d.dataset.wide = 'on';
-  if ((q.get('side') || get('optics-side')) === '0') d.dataset.side = 'off';
+  // The explanation starts folded away, so that the animation has the room. A visitor's own choice is remembered.
+  if ((q.get('side') || get('optics-side')) !== '1') d.dataset.side = 'off';
   var w = get('optics-side-w'); if (w) d.style.setProperty('--side-w', w + 'px');
 })();

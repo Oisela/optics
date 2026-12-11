@@ -120,7 +120,7 @@ function stored(key) { try { return localStorage.getItem(key); } catch { return 
 function store(key, val) { try { localStorage.setItem(key, val); } catch { /* private mode */ } }
 const docEl = document.documentElement;
 if ((params.get('wide') ?? stored('optics-wide')) === '1') docEl.dataset.wide = 'on';
-if ((params.get('side') ?? stored('optics-side')) === '0') docEl.dataset.side = 'off';
+if ((params.get('side') ?? stored('optics-side')) !== '1') docEl.dataset.side = 'off';
 if (stored('optics-side-w')) docEl.style.setProperty('--side-w', `${stored('optics-side-w')}px`);
 
 // Feedback goes to the issue tracker of the repository, with the page and its settings filled in.
@@ -291,7 +291,7 @@ function buildChrome(item) {
   bar.className = 'bar';
   bar.innerHTML = `<a class="home" href="${root}">Optics<span>,</span> animated</a><span class="sep">/</span>
     <a class="crumb" href="${root}#ch${ch.n}">${ch.n} · ${ch.title}</a><span class="grow"></span>
-    <button class="tool" id="sideBtn" title="Show or hide the explanation next to the animation">${ICON.side}<span>Explanation</span></button>
+    <button class="tool" id="sideBtn" title="Show or hide the explanation next to the animation (key E)">${ICON.side}<span>Explanation</span></button>
     <button class="tool" id="wideBtn" title="Use the full width of the window, for a projector">${ICON.wide}<span>Wide</span></button>
     <button class="tool" id="fbBtn" title="Say what should be different on this page">${ICON.chat}<span>Feedback</span></button>
     <button class="ghost" id="themeBtn" title="Switch between light and dark" aria-label="Switch between light and dark">${ICON.theme}</button>`;
@@ -329,6 +329,10 @@ function buildChrome(item) {
   const side = document.createElement('aside'); side.className = 'side prose';
   stage.before(work); work.append(stage, handle, side);
   if (prose) for (const sec of [...prose.children]) if (!sec.classList.contains('wide')) side.append(sec);
+  const hide = document.createElement('button'); hide.className = 'side-hide'; hide.title = 'Hide the explanation (key E)'; hide.innerHTML = 'Hide <span aria-hidden="true">›</span>';
+  side.prepend(hide);
+  const show = document.createElement('button'); show.className = 'side-show'; show.title = 'What you see, and things to try (key E)'; show.innerHTML = `${ICON.side}<span>Explanation and presets</span>`;
+  head.querySelector('.actions').prepend(show);
   handle.addEventListener('pointerdown', (e) => {
     handle.setPointerCapture(e.pointerId); e.preventDefault();
     const move = (ev) => {
@@ -341,7 +345,11 @@ function buildChrome(item) {
 
   const sideBtn = bar.querySelector('#sideBtn'), wideBtn = bar.querySelector('#wideBtn');
   const sync = () => { sideBtn.setAttribute('aria-pressed', String(docEl.dataset.side !== 'off')); wideBtn.setAttribute('aria-pressed', String(docEl.dataset.wide === 'on')); };
-  sideBtn.onclick = () => { if (docEl.dataset.side === 'off') { delete docEl.dataset.side; store('optics-side', '1'); } else { docEl.dataset.side = 'off'; store('optics-side', '0'); } sync(); };
+  const toggleSide = () => { if (docEl.dataset.side === 'off') { delete docEl.dataset.side; store('optics-side', '1'); } else { docEl.dataset.side = 'off'; store('optics-side', '0'); } sync(); };
+  sideBtn.onclick = hide.onclick = show.onclick = toggleSide;
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) toggleSide();
+  });
   wideBtn.onclick = () => { if (docEl.dataset.wide === 'on') { delete docEl.dataset.wide; store('optics-wide', '0'); } else { docEl.dataset.wide = 'on'; store('optics-wide', '1'); } sync(); };
   sync();
   bar.querySelector('#fbBtn').onclick = () => window.open(feedbackURL(item.title, location.href), '_blank', 'noopener');
