@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresnel coefficients · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A beam hits the boundary between two media. Snell's law says where the reflected and the refracted beam go. The Fresnel coefficients say how much light goes each way. The brightness of the beams in the left panel follows these numbers.</p>
+    <p>The answer depends on the polarization. For s-polarized light the field points out of the picture, perpendicular to the plane of incidence (drawn as dots). For p-polarized light it lies in that plane (drawn as short strokes).</p>
+    <p>The upper right panel shows the reflected share of the power for both polarizations, the lower one the amplitude coefficients $r_s$ and $r_p$ with their signs.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="n1=1&n2=1.5&th=0&pol=both">Straight on</button> Glass reflects 4 %, the same for both polarizations.</li>
+      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=p">Brewster's angle</button> The reflected p-beam vanishes. Reflected and refracted beam would be at right angles here.</li>
+      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=s">Same angle, s</button> The reflection is still there. Unpolarized light is reflected fully s-polarized at this angle, which is why polarizing sunglasses remove glare.</li>
+      <li><button data-set="n1=1&n2=1.5&th=85&pol=both">Grazing</button> At flat angles everything becomes a mirror.</li>
+      <li><button data-set="n1=1.5&n2=1&th=45&pol=both">Total internal reflection</button> From glass into air, beyond 41.8°, nothing gets out. Only a field that decays within a wavelength remains on the other side.</li>
+      <li><button data-set="n1=1.5&n2=1&th=33.7&pol=p">Brewster from inside</button> There is a Brewster angle on this side too.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>From the continuity of the tangential fields $E_\parallel$ and $H_\parallel$ at the boundary:</p>
+    <div class="formula">$$r_s=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2},\qquad t_s=\frac{2n_1\cos\theta_1}{n_1\cos\theta_1+n_2\cos\theta_2}$$</div>
+    <div class="formula">$$r_p=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2},\qquad t_p=\frac{2n_1\cos\theta_1}{n_2\cos\theta_1+n_1\cos\theta_2}$$</div>
+    <div class="formula">$$R=|r|^2,\qquad T=\frac{n_2\cos\theta_2}{n_1\cos\theta_1}\,|t|^2,\qquad R+T=1$$</div>
+    <p>Special cases: at normal incidence $r=\frac{n_1-n_2}{n_1+n_2}$. At Brewster's angle, $\tan\theta_B=n_2/n_1$, the p-reflection vanishes. For $n_1&gt;n_2$ and $\theta_1&gt;\theta_c=\arcsin(n_2/n_1)$ the reflection is total, $|r|=1$, with a phase shift.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

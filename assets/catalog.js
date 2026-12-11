@@ -35,9 +35,9 @@ export const ITEMS = [
   { slug: 'poincare-sphere', ch: 2, sec: '2.2', title: 'Wave plates on the Poincaré sphere', blurb: 'Send a polarization state through wave plates and polarizers and follow its path on the sphere.', ready: true },
   { slug: 'mixed-polarization', ch: 2, sec: '2.2.2, 2.2.3', title: 'Stokes parameters and mixed states', blurb: 'Measure three intensity differences and find the state, pure on the surface or mixed inside the sphere.', ready: true },
 
-  { slug: 'fermat-snell', ch: 3, sec: '3.1, 3.2', title: 'Fermat’s principle and Snell’s law', blurb: 'Try every path across an interface. The real ray is the one where the optical path length is stationary.', ready: false },
-  { slug: 'fresnel-coefficients', ch: 3, sec: '3.3', title: 'Fresnel coefficients', blurb: 'How much is reflected for s and p polarization, with Brewster’s angle and total internal reflection.', ready: false },
-  { slug: 'abcd-4f', ch: 3, sec: '3.4', title: 'ABCD matrices and the 4f system', blurb: 'Trace rays through lenses with 2×2 matrices and see why B = 0 means imaging.', ready: false },
+  { slug: 'fermat-snell', ch: 3, sec: '3.1, 3.2', title: 'Fermat’s principle and Snell’s law', blurb: 'Try every path across an interface. The real ray is the one where the optical path length is stationary.', ready: true },
+  { slug: 'fresnel-coefficients', ch: 3, sec: '3.3', title: 'Fresnel coefficients', blurb: 'How much is reflected for s and p polarization, with Brewster’s angle and total internal reflection.', ready: true },
+  { slug: 'abcd-4f', ch: 3, sec: '3.4', title: 'ABCD matrices and the 4f system', blurb: 'Trace rays through lenses with 2×2 matrices and see why B = 0 means imaging.', ready: true },
 
   { slug: 'slit-diffraction', ch: 4, sec: '4.4', title: 'Huygens wavelets and diffraction', blurb: 'Build the field behind slits from wavelets and walk the screen from the Fresnel to the Fraunhofer regime.', ready: true },
   { slug: 'fourier-optics', ch: 4, sec: '4.3', title: 'Fourier optics and the diffraction limit', blurb: 'A lens shows the spatial frequencies of an object. Cut some away and the image loses detail.', ready: false },

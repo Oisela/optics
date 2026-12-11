@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermat’s principle and Snell’s law · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Light has to get from A in the upper medium to B in the lower one. You choose where it crosses the interface. The orange path is your trial, the green one is the path light really takes. Two pulses start together and race along the two paths. In each medium they move with $c/n$.</p>
+    <p>The upper right panel shows the optical path length for every possible crossing point. The real ray sits at the minimum. There the curve is flat: moving the crossing point a little does not change the path length.</p>
+    <p>The lower right panel shows why the flat spot matters. Each neighbouring path contributes a small pointer whose angle is its phase. Near the minimum the pointers line up and add to a long arrow. Elsewhere they curl up and cancel.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="n1=1&n2=1.5&y=1">Straight line</button> The shortest way is not the fastest. Too much of it lies in the slow medium.</li>
+      <li><button data-set="n1=1&n2=1.5&y=1.36">Fastest path</button> Now $n_1\sin\theta_1=n_2\sin\theta_2$, and the trial pulse arrives together with the real one.</li>
+      <li><button data-set="n1=1&n2=2.4&y=1.62">Diamond</button> With a larger index the ray avoids the lower medium even more and enters steeply.</li>
+      <li><button data-set="n1=1.5&n2=1&y=0.64">Glass to air</button> The bend goes the other way.</li>
+      <li><button data-set="n1=1.3&n2=1.3&y=1">Same medium</button> Without a change of index the straight line wins.</li>
+    </ul>
+    <p>You can also drag the crossing point directly in the picture.</p>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$\Delta t_{A\to B}=\int_A^B\frac{n(\vec r)}{c}\,d\ell=\frac{\text{OPL}}{c},\qquad \text{OPL}(y_1)=n_1\sqrt{x_1^2+y_1^2}+n_2\sqrt{x_2^2+(y_\text{tot}-y_1)^2}$$</div>
+    <p>Setting the derivative to zero gives Snell's law:</p>
+    <div class="formula">$$\frac{d\,\text{OPL}}{dy_1}=0\quad\Rightarrow\quad n_1\frac{y_1}{\sqrt{x_1^2+y_1^2}}=n_2\frac{y_2}{\sqrt{x_2^2+y_2^2}}\quad\Rightarrow\quad n_1\sin\theta_1=n_2\sin\theta_2$$</div>
+    <p>The phase a wave collects along a path is $\Phi=\frac{2\pi}{\lambda_0}\text{OPL}$. The real ray is the path of stationary phase.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABCD matrices and the 4f system · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>In the paraxial picture a ray is just two numbers: its height $y$ above the axis and its angle $\theta$. A stretch of free space changes the height, a thin lens changes the angle. Each step is a 2×2 matrix, and a whole system is the product of its matrices.</p>
+    <p>Rays leave two points of the object, the tip and the foot, in several directions. Follow them through one or two lenses to the screen at the right. The matrix of the whole system from object to screen is shown below the bench, with what its four entries mean.</p>
+    <p>The entry $B$ decides whether the screen shows an image. If $B=0$, the height on the screen no longer depends on the starting angle: all rays from one object point meet again in one point.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=point">4f system</button> $B=0$ and $A=-1$: an inverted image of the same size. Between the lenses the rays from each point run parallel.</li>
+      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=angle">Colour by angle</button> The same system. Rays that start with the same angle meet in the middle plane: this plane sorts light by direction. It is the Fourier plane.</li>
+      <li><button data-set="two=1&f1=40&f2=80&d1=40&d2=120&d3=80&col=point">Magnify by 2</button> With $f_2=2f_1$ the image is twice as large, $A=-f_2/f_1$. This is the skeleton of a microscope.</li>
+      <li><button data-set="two=0&f1=50&d1=100&d2=100&col=point">One lens, 2f to 2f</button> A single lens also images, but the rays from one point leave it at different angles ($C\ne0$).</li>
+      <li><button data-set="two=0&f1=50&d1=100&d2=70&col=point">Out of focus</button> Move the screen: $B\ne0$ and every object point becomes a blur.</li>
+      <li><button data-set="two=0&f1=60&d1=60&d2=90&col=point">Collimate</button> Object in the focal plane: $D=0$, so each point leaves as a parallel bundle.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$\begin{pmatrix}y_2\\\theta_2\end{pmatrix}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}y_1\\\theta_1\end{pmatrix},\qquad M_\text{free}(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad M_\text{lens}(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}$$</div>
+    <p>The matrices are multiplied in the order in which the light passes them, the first element standing on the right. For the 4f system:</p>
+    <div class="formula">$$M_{4f}=M_\text{free}(f_2)\,M_\text{lens}(f_2)\,M_\text{free}(f_1+f_2)\,M_\text{lens}(f_1)\,M_\text{free}(f_1)=\begin{pmatrix}-\frac{f_2}{f_1}&0\\0&-\frac{f_1}{f_2}\end{pmatrix}$$</div>
+    <p>$B=0$ means imaging, $A$ is then the magnification, and the minus sign says that the image is upside down. In the plane one focal length behind the first lens the height is $y=f_1\theta_1$: position there encodes the angle at the object.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
