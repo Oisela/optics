@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optics, animated</title>
+<meta name="description" content="Interactive animations for a course on classical and quantum optics: polarization, diffraction, coherence, single photons and more.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="./">
+<main class="wrap">
+  <nav class="bar"><a class="home" href="./">Optics<span>,</span> animated</a><span class="grow"></span>
+    <button class="ghost" id="themeBtn" title="Switch between light and dark" aria-label="Switch between light and dark"><svg viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.5v11a5.5 5.5 0 0 1 0-11Z"/></svg></button></nav>
+  <header class="hero">
+    <h1>Optics, <em>animated</em></h1>
+    <p>Interactive pictures for a course on classical and quantum optics. Each one shows a single idea or experiment that is hard to see on paper.</p>
+    <div class="how"><span><b>Play</b> with the sliders</span><span><b>Try</b> the presets below each animation</span><span><b>Copy link</b> to put an animation into your notes</span></div>
+  </header>
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Chapters"></nav>
+    <div id="chapters"></div>
+  </div>
+  <footer class="foot">Made for a course on classical and quantum optics. Chapter and section numbers follow the lecture notes.</footer>
+</main>
+<script type="module" src="assets/index.js"></script>
+</body>
+</html>

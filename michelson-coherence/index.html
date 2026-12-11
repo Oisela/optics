@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelson interferometer and coherence time · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Light from the source is split, sent to two mirrors and brought back together on the detector. Real light is not a perfect sine wave. Its phase and amplitude drift, and the colour of the beam shows the phase of the wave train at that moment. Stretches of one colour are about one coherence time long.</p>
+    <p>Moving the <span class="legend" style="background:var(--c-orange)"></span>orange mirror by $\delta x$ makes arm 2 longer by $2\,\delta x$. The upper right panel shows what meets at the detector: the same wave train twice, once shifted by the delay $\tau = 2\,\delta x/c$. Below it you see the intensity of the sum, and as a dotted line what the two beams would give without interference.</p>
+    <p>The lower panel collects the mean intensity for every mirror position. The dashed envelope is the fringe visibility.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="src=gauss&tc=8&dx=0.5">Short delay</button> The two copies are almost the same train. Equal colours overlap. The sum stays at twice the dotted line or close to zero, depending on the exact mirror position. Move the mirror a little: bright, dark, bright.</li>
+      <li><button data-set="src=gauss&tc=8&dx=8">Long delay</button> Now each piece meets a much later piece with an unrelated phase. The sum wanders around the dotted line, and its mean no longer depends on the mirror.</li>
+      <li><button data-set="src=gauss&tc=25&dx=8">Longer coherence time</button> A narrower spectrum has longer wave trains. The fringes survive a larger delay.</li>
+      <li><button data-set="src=laser&dx=8">One sharp line</button> A perfectly monochromatic wave interferes with itself at any delay.</li>
+      <li><button data-set="src=double&tc=30&dx=1.5">Two lines</button> Two close frequencies beat. The fringes vanish and come back periodically, the trick behind resolving a spectral doublet with an interferometer.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>Write the field as a slow envelope on a fast carrier, $E(t)=\alpha(t)\,e^{-i\omega t}$. The interferometer measures how similar the envelope is to its delayed copy:</p>
+    <div class="formula">$$g^{(1)}(\tau)=\frac{\langle \alpha(t)\,\alpha^*(t+\tau)\rangle}{\langle|\alpha(t)|^2\rangle},\qquad \langle I(\tau)\rangle = 2\langle I\rangle\Big[1+\big|g^{(1)}(\tau)\big|\cos\big(\omega\tau+\phi(\tau)\big)\Big]$$</div>
+    <p>The fringe visibility is $V(\tau)=\dfrac{I_\text{max}-I_\text{min}}{I_\text{max}+I_\text{min}}=|g^{(1)}(\tau)|$. It is the Fourier partner of the spectrum (Wiener–Khinchin): a spectral width $\Delta\nu$ gives a coherence time $\tau_c\approx 1/\Delta\nu$ and a coherence length $c\,\tau_c$. For a Gaussian line, $|g^{(1)}(\tau)|=\exp\!\big(-\pi\,\Delta\nu^2\tau^2/2\big)$.</p>
+    <p>In the animation the envelope is built from 41 modes with fixed random phases under a Gaussian line, so the curve in the lower panel is the true time average for the wave train you see.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

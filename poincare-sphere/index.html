@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave plates on the Poincaré sphere · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>The top row is an optical bench. Light enters on the left, passes up to two elements and leaves on the right. Each round screen shows how the tip of the electric field moves when you look into the beam.</p>
+    <p>The sphere shows the same three states as points: <span class="legend" style="background:var(--c-blue)"></span>in, <span class="legend" style="background:var(--c-orange)"></span>between and <span class="legend" style="background:var(--c-red)"></span>out. H and V sit on the poles, all linear states on the circle through H, +, V and −, and the circular states L and R on the remaining axis. Opposite points are orthogonal states.</p>
+    <p>A wave plate turns the state about an axis, drawn as a dashed line in the colour of the element. A polarizer does something different: it projects the state onto one point and removes part of the light.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="theta=90&phi=0&e1=qwp&a1=0&e2=none">λ/4 makes circular light</button> Diagonal light through a quarter-wave plate at 0° becomes left circular: a quarter turn about the H–V axis.</li>
+      <li><button data-set="theta=90&phi=0&e1=hwp&a1=0&e2=none">λ/2 mirrors</button> A half-wave plate is a half turn. + becomes −.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=none">λ/2 turns linear light</button> Now move the angle ξ: the output stays linear and turns by 2ξ in real space, which is 4ξ on the sphere.</li>
+      <li><button data-set="theta=0&phi=0&e1=qwp&a1=45&e2=none">λ/4 at 45°</button> Horizontal light becomes circular. Sweep ξ from 0° to 90° and watch the ellipse open and close.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=qwp&a2=0">Two plates</button> A half-wave and a quarter-wave plate together reach any point of the sphere from H.</li>
+      <li><button data-set="theta=90&phi=90&e1=pol&a1=0&e2=none">Polarizer</button> Circular light on a polarizer: half of it passes, and what passes is linear.</li>
+      <li><button data-set="theta=0&phi=0&e1=pol&a1=90&e2=none">Crossed</button> Orthogonal states are opposite points. Nothing gets through.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$|\alpha\rangle=\cos\tfrac{\theta}{2}\,|H\rangle+e^{i\varphi}\sin\tfrac{\theta}{2}\,|V\rangle
+    \qquad\Longleftrightarrow\qquad \vec r=\frac{1}{S_0}\begin{pmatrix}S_1\\S_2\\S_3\end{pmatrix}=\begin{pmatrix}\sin\theta\cos\varphi\\ \sin\theta\sin\varphi\\ \cos\theta\end{pmatrix}$$</div>
+    <p>with $S_1 = I_+ - I_-$, $S_2 = I_L - I_R$ and $S_3 = I_H - I_V$. A wave plate with retardance $\delta$ and its fast axis at the angle $\xi$ has the Jones matrix</p>
+    <div class="formula">$$J(\xi)=R(-\xi)\begin{pmatrix}1&0\\0&e^{i\delta}\end{pmatrix}R(\xi),\qquad R(\xi)=\begin{pmatrix}\cos\xi&\sin\xi\\-\sin\xi&\cos\xi\end{pmatrix}$$</div>
+    <p>with $\delta=\pi$ for a half-wave and $\delta=\pi/2$ for a quarter-wave plate. On the sphere this is a rotation by $\delta$ about the axis $\vec n=(\sin 2\xi,\,0,\,\cos 2\xi)$, the point of linear light along the fast axis. A polarizer with its axis at $\xi$ sends every state to that same point $\vec n$ and transmits the intensity $I=\tfrac12\,(1+\vec r\cdot\vec n)$.</p>
+    <p>Handedness follows the convention that light is called left circular when the field turns counter-clockwise for an observer looking into the beam.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

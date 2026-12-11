@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double slit and transverse coherence · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A source of size $D$ lights a double slit with separation $d$. The points of the source emit independently of each other, so their patterns add as intensities, not as fields.</p>
+    <p>Every source point alone makes perfect fringes. A point that sits higher reaches the upper slit earlier, and its whole pattern slides down on the screen. The highlighted point sweeps across the source so you can watch its pattern slide.</p>
+    <p>The black curve is the sum of all patterns, and the green strip is what you would see on the screen. The lower panel shows how the fringe visibility depends on the slit separation.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="kind=ext&D=0.1&d=0.5">Small source</button> All patterns lie almost on top of each other. The fringes are sharp.</li>
+      <li><button data-set="kind=ext&D=1.1&d=0.5">Fringes gone</button> When the shifts cover exactly one fringe spacing, the sum is flat. This happens at $D\,d = \lambda L$.</li>
+      <li><button data-set="kind=two&D=0.55&d=0.5">Two points</button> Two point sources cancel when one pattern is shifted by half a fringe: $D\,d=\lambda L/2$.</li>
+      <li><button data-set="kind=ext&D=0.8&d=0.2">Measure a star</button> Start with a small slit separation and increase $d$ until the fringes vanish. From this $d$ you get the angular size $D/L\approx\lambda/d$ of the source. This is the idea of the Michelson stellar interferometer.</li>
+      <li><button data-set="kind=ext&D=1.6&d=0.5">Beyond the first zero</button> The fringes come back weakly, with bright and dark exchanged.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>A source point at height $y_s$ arrives at the two slits with the phase difference $\delta\approx 2\pi\,d\,y_s/(\lambda L)$. Its pattern on a screen at the distance $z$ is</p>
+    <div class="formula">$$I(x;y_s)\;\propto\;1+\cos\!\Big[\frac{2\pi d}{\lambda}\Big(\frac{x}{z}+\frac{y_s}{L}\Big)\Big]$$</div>
+    <p>Adding the intensities of all points of a uniform source of size $D$ gives fringes with the visibility</p>
+    <div class="formula">$$V=\Big|\operatorname{sinc}\!\Big(\frac{\pi D d}{\lambda L}\Big)\Big|\qquad\text{(two points: } V=\big|\cos(\pi D d/\lambda L)\big|\text{)}$$</div>
+    <p>The light is transversely coherent over a width of about $\lambda L/D$ at the slits. Farther from the source, or with a smaller source, this width grows. That is why starlight is coherent over metres, although a star is a thermal source.</p>
+    <p>The numbers of the animation: $\lambda = 550\,\text{nm}$, $L = z = 1\,\text{m}$.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

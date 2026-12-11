@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mach–Zehnder with single photons · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>The source sends one photon at a time. The first beam splitter does not cut the photon in two. It puts it into a superposition of both arms, drawn as two faint blobs. The small arrow on each blob is the phase of that amplitude. The glass plate in the upper arm turns it by $\varphi$.</p>
+    <p>At the second beam splitter the two amplitudes are added, once with equal sign for D1 and once with opposite sign for D2. The upper right panel shows this addition. The length of the resulting arrow, squared, is the probability of a click.</p>
+    <p>Each photon produces exactly one click, in one detector, at random. Only many clicks reveal the fringes in the lower panel.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="phi=0&block=none&mark=0&mode=watch">φ = 0</button> The arrows cancel at D2. Every photon goes to D1, although each beam splitter alone is a perfect coin toss.</li>
+      <li><button data-set="phi=90&block=none&mark=0&mode=watch">φ = 90°</button> Now the outcome of each photon is open: 50 to 50, and nothing in the world predicts the next click.</li>
+      <li><button data-set="phi=0&block=none&mark=0&mode=fast&scan=1">Measure the fringes</button> Scan the phase and collect fast.</li>
+      <li><button data-set="phi=0&block=low&mark=0&mode=watch">Block one arm</button> Half of the photons are absorbed. The other half now reaches D2 as well: closing a path makes clicks appear where there were none.</li>
+      <li><button data-set="phi=0&block=none&mark=90&mode=watch">Mark the path</button> Turn the polarization in the lower arm by 90°. The path could now be read off from the photon, and the interference is gone, without blocking anything.</li>
+      <li><button data-set="phi=0&block=none&mark=45&mode=fast&scan=1">Partial knowledge</button> A marker at 45° leaves fringes with reduced visibility.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>With the 50:50 beam splitter $U=\tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and a phase $\varphi$ in arm 1, a photon entering in port 1 leaves in the state</p>
+    <div class="formula">$$|\psi_\text{out}\rangle=\tfrac12\Big[(1+e^{i\varphi})\,|1\rangle_1|0\rangle_2+(e^{i\varphi}-1)\,|0\rangle_1|1\rangle_2\Big],\qquad P_1=\cos^2\frac{\varphi}{2},\quad P_2=\sin^2\frac{\varphi}{2}$$</div>
+    <p>It is not two fields that interfere here but the two possibilities of one photon. If the lower path is marked with a polarization turned by $\theta$, the two possibilities overlap only by $\cos\theta$:</p>
+    <div class="formula">$$P_{1,2}=\tfrac12\,\big(1\pm V\cos\varphi\big),\qquad V=\cos\theta,\quad D=\sin\theta,\qquad V^2+D^2=1$$</div>
+    <p>$V$ is the fringe visibility and $D$ says how well the path could be told. The same formulas give the mean photon numbers at the outputs for any input state in port 1.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

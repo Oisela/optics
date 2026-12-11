@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huygens wavelets and diffraction · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>A plane wave arrives from the left and hits a mask with one or more slits. Every open point of the mask sends out its own circular wavelet. The picture behind the mask is nothing but the sum of all these wavelets: <span class="legend" style="background:var(--c-blue)"></span>crests and <span class="legend" style="background:var(--c-red)"></span>troughs of the field.</p>
+    <p>The <span class="legend" style="background:var(--c-orange)"></span>orange line is a screen. The panel on the right shows the intensity along it. The dashed curve is the Fraunhofer prediction, the Fourier transform of the aperture.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="n=1&w=8&z=3&view=int">Near field</button> Close to a wide slit you see its shadow with ripples at the edges. The Fraunhofer curve is far off. Now drag the screen away: the pattern turns into one central peak with side lobes.</li>
+      <li><button data-set="n=1&w=1&z=30&view=wave">Narrow slit</button> A slit of one wavelength is almost a single wavelet. The light spreads into the whole half space.</li>
+      <li><button data-set="n=1&w=6&z=50&view=wave">Wide slit</button> The wider the slit, the narrower the beam: the first minimum lies at $\sin\theta=\lambda/w$.</li>
+      <li><button data-set="n=2&w=1.5&d=8&z=45&view=wave">Double slit</button> Two sources, straight bright and dark lines. The fringe angle is $\lambda/d$.</li>
+      <li><button data-set="n=5&w=1&d=2.5&z=55&view=wave">Grating</button> More slits make the bright orders sharper. They leave at $\sin\theta = m\lambda/d$.</li>
+      <li><button data-set="n=5&w=1.5&d=5&z=40&view=int">Close behind a grating</button> In the near field the Fraunhofer curve fails completely. The slits image themselves again and again in a woven pattern.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>Huygens' principle with the obliquity factor (Fresnel–Kirchhoff) sums a spherical wave $e^{ikR}/R$ from every point of the aperture:</p>
+    <div class="formula">$$E(x,y,z)=-\frac{i}{\lambda}\iint_\text{aperture}E(x',y',0)\,\frac{e^{ikR}}{R}\,\frac{1+\cos\vartheta}{2}\;dx'\,dy'$$</div>
+    <p>The animation does this sum in two dimensions, with cylindrical wavelets $e^{ikr}/\sqrt{r}$. Far away, where the Fresnel number $a^2/(\lambda z)$ is much smaller than one ($a$ is half the aperture), the curved phase across the aperture no longer matters and the pattern becomes the Fourier transform of the aperture. For $N$ slits of width $w$ and spacing $d$:</p>
+    <div class="formula">$$I(\theta)\;\propto\;\operatorname{sinc}^2\!\Big(\frac{\pi w\sin\theta}{\lambda}\Big)\;\left[\frac{\sin\!\big(N\pi d\sin\theta/\lambda\big)}{\sin\!\big(\pi d\sin\theta/\lambda\big)}\right]^2$$</div>
+    <p>From then on the pattern keeps its shape and only grows in size with $z$.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hong–Ou–Mandel interference · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p>Two single photons arrive at a beam splitter, one from above and one from below. Detectors D1 and D2 watch the two outputs, and the box marked &amp; lights up when both click for the same pair: a coincidence.</p>
+    <p>There are two ways to get a coincidence: both photons are reflected, or both are transmitted. The upper right panel shows the probability amplitudes of these two ways as arrows. For identical photons nobody can tell the two ways apart, so the amplitudes are added first and squared afterwards.</p>
+    <p>The lower panel collects the measured coincidences as green dots on top of the theory curve.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="tau=0&pol=0&kind=boson&R=0.5&mode=watch">Identical photons</button> The two arrows are equal and opposite. No coincidences at all: the photons always leave together.</li>
+      <li><button data-set="tau=2.5&pol=0&kind=boson&R=0.5&mode=watch">Late photon</button> With a delay the arrival time tells which photon is which. The two ways no longer interfere, and half of the pairs give a coincidence.</li>
+      <li><button data-set="tau=-3&pol=0&kind=boson&R=0.5&mode=fast&scan=1">Measure the dip</button> Scan the delay and collect fast. The dots trace the Hong–Ou–Mandel dip. Its width is the coherence time of the photons.</li>
+      <li><button data-set="tau=0&pol=90&kind=boson&R=0.5&mode=watch">Crossed polarizations</button> Photons with orthogonal polarizations are fully distinguishable, even when they arrive together.</li>
+      <li><button data-set="tau=0&pol=0&kind=boson&R=0.3&mode=watch">Unbalanced beam splitter</button> The arrows have different lengths and cancel only in part.</li>
+      <li><button data-set="tau=0&pol=0&kind=fermion&R=0.5&mode=watch">Fermions</button> For fermions the two ways add up. They always leave through different outputs, in line with the Pauli principle.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <p>With the beam-splitter convention $\hat a_1^\dagger = t\,\hat b_1^\dagger + r\,\hat b_2^\dagger$ and $\hat a_2^\dagger = r\,\hat b_1^\dagger - t\,\hat b_2^\dagger$ (real $t$, $r$ with $t^2=T$, $r^2=R$), one photon in each input gives</p>
+    <div class="formula">$$\hat a_1^\dagger\hat a_2^\dagger|0\rangle=\Big[\,tr\,\big(\hat b_1^{\dagger2}-\hat b_2^{\dagger2}\big)+\big(r^2-t^2\big)\,\hat b_1^\dagger\hat b_2^\dagger\Big]|0\rangle
+    \;\;\xrightarrow{\;T=R=\frac12\;}\;\;\frac{1}{\sqrt2}\big(|2,0\rangle-|0,2\rangle\big)$$</div>
+    <p>The minus sign between the two ways comes from the phase jump of $\pi$ for reflection from one side of the beam splitter. If the photons overlap only partly, with an indistinguishable share $O$, the coincidence probability is</p>
+    <div class="formula">$$P_\text{coinc}=R^2+T^2-2RT\,O,\qquad O=\cos^2\!\theta\;e^{-\tau^2/\tau_c^2}$$</div>
+    <p>for Gaussian wave packets with the delay $\tau$ and the angle $\theta$ between the polarizations. For fermions the sign of the last term is reversed.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

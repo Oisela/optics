@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superposition of two waves · Optics animations</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<main>
+<div id="stage"></div>
+
+<div class="prose">
+  <section>
+    <h2>What you see</h2>
+    <p><span class="legend" style="background:var(--c-blue)"></span>Wave 1 and <span class="legend" style="background:var(--c-red)"></span>wave 2 travel to the right. The bottom trace is their sum, point by point. The dashed line is the envelope of the sum.</p>
+    <p>On the right, each wave is a rotating pointer (a phasor) at the position $x_0$. The pointers are added tip to tail. The height of the long pointer is the field of the sum at $x_0$, and its length is the envelope there.</p>
+    <p>The small diagram below shows $\omega(k)$ with one dot per wave. The slope of the line from the origin is the phase velocity, the slope between the two dots is the group velocity.</p>
+    <p>The <span class="legend" style="background:var(--c-green)"></span>green dot rides on one crest and moves with the phase velocity. The <span class="legend" style="background:var(--c-orange)"></span>orange marker sits on the maximum of the envelope and moves with the group velocity.</p>
+  </section>
+  <section>
+    <h2>Try this</h2>
+    <ul>
+      <li><button data-set="ratio=1&phase=0&amp2=1&vg=1">In phase</button> Same wavelength, no phase shift: the amplitudes add, the intensity is four times that of one wave.</li>
+      <li><button data-set="ratio=1&phase=180&amp2=1&vg=1">Out of phase</button> A shift of 180° and the sum vanishes everywhere. Now lower the amplitude of wave 2: the cancellation is no longer complete.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=1">Beats</button> Slightly different wavelengths drift in and out of step. In vacuum the envelope and the crests move together.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=0.5">Dispersive medium</button> Group velocity at half the phase velocity: crests are born at the back of a packet, run through it and die at the front.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=-0.5">Backward envelope</button> A negative group velocity: crests go right, the envelope goes left.</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Key relations</h2>
+    <div class="formula">$$E(x,t)=A_1\cos(k_1x-\omega_1t)+A_2\cos(k_2x-\omega_2t+\varphi)$$</div>
+    <p>For equal wavelengths the intensity of the sum depends only on the phase difference: $I = A_1^2 + A_2^2 + 2A_1A_2\cos\varphi$.</p>
+    <p>For different wavelengths and equal amplitudes the sum is a fast carrier inside a slow envelope:</p>
+    <div class="formula">$$E = 2A\,\cos\!\Big(\tfrac{\Delta k}{2}x-\tfrac{\Delta\omega}{2}t\Big)\,\cos\big(\bar k x-\bar\omega t\big),\qquad v_\text{ph}=\frac{\bar\omega}{\bar k},\quad v_\text{g}=\frac{\Delta\omega}{\Delta k}\to\frac{d\omega}{dk}$$</div>
+    <p>In vacuum $\omega = ck$, so both velocities equal $c$. In a medium the refractive index depends on frequency, $\omega(k)$ is no longer a straight line through the origin, and the two velocities differ.</p>
+  </section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
