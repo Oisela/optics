@@ -3,16 +3,17 @@ import { makeView, drawBall, path3, dot3 } from '../assets/sphere.js';
 
 const app = init({ slug: 'poincare-sphere', aspect: 1.62, narrowAspect: 0.56 });
 
-const TYPES = [['none', 'none'], ['hwp', 'λ/2'], ['qwp', 'λ/4'], ['ret', 'retarder δ'], ['pol', 'polarizer']];
+const TYPES = [['none', 'none'], ['hwp', 'λ/2'], ['qwp', 'λ/4'], ['ret', 'retarder (any δ)'], ['pol', 'polarizer']];
 const elementItems = (n, type, angle) => [
   { id: `e${n}`, type: 'choice', label: 'Type', options: TYPES, value: type },
-  { id: `a${n}`, type: 'range', label: 'Axis angle ξ', min: 0, max: 180, step: 0.5, format: (v) => `${+v.toFixed(1)}°`, value: angle, unit: '°', when: (s) => s[`e${n}`] !== 'none' },
-  { id: `d${n}`, type: 'range', label: 'Retardance δ', min: 0, max: 360, step: 5, value: 90, unit: '°', when: (s) => s[`e${n}`] === 'ret' },
+  { id: `a${n}`, type: 'range', label: 'Fast axis angle ξ (polarizer: its axis)', min: 0, max: 180, step: 0.5, format: (v) => `${+v.toFixed(1)}°`, value: angle, unit: '°', when: (s) => s[`e${n}`] !== 'none' },
+  { id: `d${n}`, type: 'range', label: 'Delay δ between fast and slow axis', min: 0, max: 360, step: 5, value: 90, unit: '°', when: (s) => s[`e${n}`] === 'ret' },
+  ...[0, 22.5, 45, 90].map((a) => ({ type: 'button', label: `${a}°`, onClick: () => app.set({ [`a${n}`]: a }) })),
 ];
 
 const s = app.controls([
   { group: 'State coming in', color: 'blue', items: [
-    { id: 'theta', type: 'range', label: 'θ (from H toward V)', min: 0, max: 180, step: 1, value: 90, unit: '°' },
+    { id: 'theta', type: 'range', label: 'θ on the sphere (0° = H, 180° = V)', min: 0, max: 180, step: 1, value: 90, unit: '°' },
     { id: 'phi', type: 'range', label: 'φ (phase between H and V)', min: 0, max: 360, step: 1, value: 0, unit: '°' },
     ...[['H', 0, 0], ['V', 180, 0], ['+', 90, 0], ['−', 90, 180], ['L', 90, 90], ['R', 90, 270]].map(([label, theta, phi]) => (
       { type: 'button', label, onClick: () => app.set({ theta, phi }) })),
@@ -76,6 +77,16 @@ function describe(st) {
   return `elliptical, ${s2 > 0 ? 'left' : 'right'}-handed`;
 }
 
+// A wave plate changes nothing if the light swings along its fast or its slow axis:
+// on the sphere the state then sits on the rotation axis itself.
+function idle(n, stIn) {
+  const type = s[`e${n}`];
+  if (type === 'none' || type === 'pol' || stIn.I < 1e-6) return false;
+  const d = deltaOf(n) % TAU; if (d < 1e-6) return false;
+  const ax = axisPoint(rad(s[`a${n}`]));
+  return Math.abs(ax[0] * stIn.p[0] + ax[1] * stIn.p[1] + ax[2] * stIn.p[2]) > 0.9995;
+}
+
 const V = makeView(-0.62, 0.3);
 let ball = { cx: 0, cy: 0, R: 1 };
 app.pointer((ev) => {
@@ -112,7 +123,7 @@ function elementGlyph(g, cx, cy, r, n, color) {
   if (type === 'none') {
     g.circle(cx, cy, r * 0.5, null, fade(C.ruleStrong, 0.7), 1.2);
     g.ctx.save(); g.ctx.setLineDash([3, 4]); g.circle(cx, cy, r * 0.5, null, C.bg, 1.5); g.ctx.restore();
-    if (!g.narrow) g.text(`element ${n}: none`, cx, cy + r + 16, { size: 11.5, color: C.muted, align: 'center' });
+    g.text(g.narrow ? `${n}: none` : `element ${n}: none`, cx, cy + r + 16, { size: 11.5, color: C.muted, align: 'center' });
     return;
   }
   g.circle(cx, cy, r, fade(color, type === 'pol' ? 0.1 : 0.16), color, 2);
@@ -126,7 +137,7 @@ function elementGlyph(g, cx, cy, r, n, color) {
   g.line(cx - dx * (r - 7), cy - dy * (r - 7), cx + dx * (r - 7), cy + dy * (r - 7), color, 3);
   const name = type === 'hwp' ? 'λ/2 plate' : type === 'qwp' ? 'λ/4 plate' : type === 'ret' ? `retarder ${s[`d${n}`]}°` : 'polarizer';
   const short = type === 'hwp' ? 'λ/2' : type === 'qwp' ? 'λ/4' : type === 'ret' ? `δ ${s[`d${n}`]}°` : 'pol.';
-  g.text(g.narrow ? short : name, cx, cy - r - 9, { size: 12.5, weight: 650, color, align: 'center' });
+  g.text(g.narrow ? short : `element ${n}: ${name}`, cx, cy - r - 9, { size: 12.5, weight: 650, color, align: 'center' });
   g.text(g.narrow ? `${s[`a${n}`]}°` : `${type === 'pol' ? 'axis' : 'fast axis'} at ${s[`a${n}`]}°`, cx, cy + r + 16, { size: 11.5, color: C.muted, align: 'center' });
 }
 
@@ -159,11 +170,11 @@ app.draw((g, t) => {
       g.line(x1, y, x2, y, fade(C.bg, 0.75), 1.6); g.ctx.restore();
     }
   }
-  screen(g, xs[0], y, r, v0, stateCol[0], 'in', describe(st[0]), t);
+  screen(g, xs[0], y, r, v0, stateCol[0], g.narrow ? 'in' : 'comes in', describe(st[0]), t);
   elementGlyph(g, xs[1], y, r * 0.9, 1, elCol[0]);
-  screen(g, xs[2], y, r, r1.out, stateCol[1], 'between', describe(st[1]), t);
+  screen(g, xs[2], y, r, r1.out, stateCol[1], g.narrow ? 'between' : 'after element 1', describe(st[1]), t);
   elementGlyph(g, xs[3], y, r * 0.9, 2, elCol[1]);
-  screen(g, xs[4], y, r, r2.out, stateCol[2], 'out', describe(st[2]), t);
+  screen(g, xs[4], y, r, r2.out, stateCol[2], g.narrow ? 'out' : 'goes out', describe(st[2]), t);
 
   // ---------- sphere ----------
   const bp = g.panel(ballR, '');
@@ -206,7 +217,16 @@ app.draw((g, t) => {
 
   const names = ['in', 'between', 'out'];
   const show = [true, s.e1 !== 'none' && s.e2 !== 'none', s.e1 !== 'none' || s.e2 !== 'none'];
-  st.forEach((x, i) => { if (show[i] && x.I > 1e-6) dot3(g, V, cx, cy, R, x.p, stateCol[i], 6.5, { label: names[i], glow: i === 2 }); });
+  // states that fall on the same point share one label, so no name hides another
+  const same = (a, b) => a.I > 1e-6 && b.I > 1e-6 && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) < 0.06;
+  st.forEach((x, i) => {
+    if (!show[i] || x.I < 1e-6) return;
+    if (st.some((o, j) => j > i && show[j] && same(x, o))) return;
+    const label = names.filter((_, j) => j <= i && show[j] && same(x, st[j])).join(' = ');
+    dot3(g, V, cx, cy, R, x.p, stateCol[i], 6.5, { label, glow: i === 2 });
+  });
+  const idleN = [1, 2].filter((n) => idle(n, st[n - 1]));
+  idleN.forEach((n, k) => g.text(g.narrow ? `Element ${n} changes nothing: state is on its axis` : `Element ${n} changes nothing: the state sits on its rotation axis`, bp.x + 4, bp.y + 12 + k * 16, { size: 11.5, weight: 650, color: elCol[n - 1] }));
 
   // ---------- numbers ----------
   const ip = g.panel(infoR, 'Stokes vector (S₁, S₂, S₃) and intensity');
@@ -223,9 +243,10 @@ app.draw((g, t) => {
   });
   if (!g.narrow) {
     const yy = ip.y + ip.h - 30;
-    g.text('S₁ = I₊ − I₋     S₂ = I_L − I_R     S₃ = I_H − I_V', ip.x + 2, yy, { size: 11.5, color: C.muted });
+    g.text('S₁ = I(+) − I(−)     S₂ = I(L) − I(R)     S₃ = I(H) − I(V)', ip.x + 2, yy, { size: 11.5, color: C.muted });
     g.text('A wave plate turns the state about its fast axis by δ.', ip.x + 2, yy + 17, { size: 11.5, color: C.muted });
   }
 
-  app.readout(`<span><span class="k">Out:</span><b>${describe(st[2])}</b></span><span><span class="k">Transmitted intensity</span><b>${(st[2].I * 100).toFixed(0)} %</b></span>`);
+  const hint = idleN.length ? `<span class="tag">Element ${idleN.join(' and ')} changes nothing here: the light swings along the fast or the slow axis of the plate. Turn the plate, for example to 45°.</span>` : '';
+  app.readout(`<span><span class="k">In:</span><b>${describe(st[0])}</b></span><span><span class="k">Out:</span><b>${describe(st[2])}</b></span><span><span class="k">Transmitted intensity</span><b>${(st[2].I * 100).toFixed(0)} %</b></span>${hint}`);
 });

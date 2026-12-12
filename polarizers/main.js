@@ -58,11 +58,25 @@ app.draw((g, t) => {
       const h = Math.sqrt(1.25 * 1.25 - o * o);
       g.line(...P(z, dx * h - dy * o, dy * h + dx * o), ...P(z, -dx * h - dy * o, -dy * h + dx * o), fade(el.col, o === 0 ? 1 : 0.4), o === 0 ? 2.2 : 1);
     }
+    // field arrows on the disc: what arrives (thin), its part along the axis (thick), what is lost (dashed)
+    const c0 = P(z, 0, 0), aOut = Math.sqrt(el.I / 0.5) * 0.95;
+    if (i === 0) g.arrow(c0[0], c0[1], ...P(z, dx * aOut, dy * aOut), C.ink, 2.4, 7);
+    else {
+      const pr = els[i - 1], aIn = Math.sqrt(pr.I / 0.5) * 0.95, [ix, iy] = dir(pr.ang), dot = aIn * (ix * dx + iy * dy);
+      if (aIn > 0.03) {
+        const tin = P(z, ix * aIn, iy * aIn), tout = P(z, dx * dot, dy * dot);
+        g.line(tin[0], tin[1], tout[0], tout[1], fade(C.ink, 0.6), 1.1, [3, 3]);
+        g.arrow(c0[0], c0[1], tin[0], tin[1], fade(C.ink, 0.55), 1.3, 6);
+        if (Math.abs(dot) > 0.04) g.arrow(c0[0], c0[1], tout[0], tout[1], C.ink, 2.4, 7);
+        else g.circle(c0[0], c0[1], 2.6, C.ink);
+      }
+    }
     const lp = P(z, 1.25, 0);
     g.text(`${el.name}`, lp[0], Math.max(p.y + 10, lp[1] - 20), { size: 11.5, color: el.col, weight: 650, align: 'center' });
     g.text(`${Math.round(el.ang)}°`, lp[0], Math.max(p.y + 23, lp[1] - 7), { size: 11.5, color: el.col, align: 'center' });
   });
   g.text('unpolarized', P(zA, 0, 0)[0] - 4, p.y + p.h - 4, { size: 11, color: C.muted });
+  g.text(g.narrow ? 'thin arrow: arrives · thick: passes' : 'On each disc: thin arrow = field that arrives, thick arrow = its part along the axis (this passes)', p.x + p.w - 2, p.y + p.h - 4, { size: 11, color: C.muted, align: 'right' });
   // a screen at the end
   const sc = P(zB + 30, 0, 0);
   g.glow(sc[0], sc[1], 26, light, Math.min(1, I3 * 2)); g.circle(sc[0], sc[1], 11, fade(light, Math.min(1, I3 * 2)), C.ruleStrong, 1.2);

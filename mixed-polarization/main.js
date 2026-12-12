@@ -5,12 +5,12 @@ const app = init({ slug: 'mixed-polarization', aspect: 16 / 9, narrowAspect: 0.5
 
 const s = app.controls([
   { group: 'True state', color: 'blue', items: [
-    { id: 'theta', type: 'range', label: 'θ (from H toward V)', min: 0, max: 180, step: 1, value: 60, unit: '°' },
+    { id: 'theta', type: 'range', label: 'θ on the sphere (0° = H, 180° = V)', min: 0, max: 180, step: 1, value: 60, unit: '°' },
     { id: 'phi', type: 'range', label: 'φ (phase between H and V)', min: 0, max: 360, step: 1, value: 40, unit: '°' },
-    { id: 'p', type: 'range', label: 'Degree of polarization p', min: 0, max: 1, step: 0.05, value: 1 },
+    { id: 'p', type: 'range', label: 'Degree of polarization p (1 = fully, 0 = unpolarized)', min: 0, max: 1, step: 0.05, value: 1 },
   ] },
   { group: 'Measurement', color: 'orange', items: [
-    { id: 'n', type: 'choice', label: 'Photons per pair', options: [[10, '10'], [100, '100'], [1000, '1000'], [10000, '10 000']], value: 100 },
+    { id: 'n', type: 'choice', label: 'Photons per measurement', options: [[10, '10'], [100, '100'], [1000, '1000'], [10000, '10 000']], value: 100 },
     { type: 'button', label: 'Measure again', primary: true, onClick: () => measure() },
   ] },
 ]);
@@ -47,7 +47,7 @@ app.draw((g, t, dt) => {
   const [left, right] = g.split(full, [0.5, 0.5], 12, [0.52, 0.48]);
 
   // ---------- sphere ----------
-  const p = g.panel(left, 'Poincaré sphere');
+  const p = g.panel(left, g.narrow ? 'The state as a point in the Poincaré sphere' : 'What goes in: the state of the beam, a point in the Poincaré sphere');
   const R = Math.min(p.w, p.h) * 0.4, cx = p.x + p.w / 2, cy = p.y + p.h / 2;
   ball = { cx, cy, R };
   drawBall(g, V, cx, cy, R, { px: '+', nx: '−', py: 'L', ny: 'R', pz: 'H', nz: 'V' });
@@ -59,16 +59,18 @@ app.draw((g, t, dt) => {
   dot3(g, V, cx, cy, R, r, C.blue, 6.5, { interior: true, label: 'true', lx: -34, ly: -8 });
   dot3(g, V, cx, cy, R, est, C.orange, 5.5, { interior: true, label: 'measured', lx: 10, ly: 14, glow: true });
   g.text('drag to turn', p.x + 2, p.y + p.h - 2, { size: 11, color: C.muted });
+  if (!g.narrow) g.text('S₁: from − to +     S₂: from R to L     S₃: from V to H', p.x + p.w - 2, p.y + p.h - 2, { size: 11, color: C.muted, align: 'right' });
+  g.legend(p.x + 2, p.y + 6, [[C.blue, g.narrow ? 'true state' : 'true state (you set it)'], [C.orange, g.narrow ? 'measured' : 'measured (calculated from the counts)']], { size: 11.5 });
 
   // ---------- the three measurements ----------
-  const q = g.panel(right, `Three measurements, ${s.n} photons each`);
+  const q = g.panel(right, g.narrow ? `Three measurements, ${s.n} photons each` : `What comes out: three measurements, ${s.n} photons each`);
   const rowsR = g.rows(q, [1, 1, 1], 8);
-  const defs = [['S₁', '+', '−', 'diagonal pair', C.teal], ['S₂', 'L', 'R', 'circular pair', C.violet], ['S₃', 'H', 'V', 'linear pair', C.red]];
+  const defs = [['S₁', '+', '−', 'diagonal against anti-diagonal', C.teal], ['S₂', 'L', 'R', 'left against right circular', C.violet], ['S₃', 'H', 'V', 'horizontal against vertical', C.red]];
   defs.forEach(([name, a, b, what, col], i) => {
     const rr = rowsR[i], [na, nb] = counts[i], y0 = rr.y + 16;
-    g.text(`${name} = I${a === '+' ? '₊' : `_${a}`} − I${b === '−' ? '₋' : `_${b}`}`.replace(/_([A-Z])/g, (m, c) => ({ L: 'ʟ', R: 'ʀ', H: 'ʜ', V: 'ᴠ' }[c])), rr.x + 2, y0 - 4, { size: 12.5, weight: 650, color: col });
-    g.text(what, rr.x + rr.w - 2, y0 - 4, { size: 11, color: C.muted, align: 'right' });
-    const bw = rr.w - 96, bh = Math.min(18, (rr.h - 30) / 2 - 3);
+    g.text(g.narrow ? `${i + 1}: sort into ${a} and ${b}` : `Measurement ${i + 1}: sort the photons into ${a} and ${b}`, rr.x + 2, y0 - 4, { size: 12.5, weight: 650, color: col });
+    if (!g.narrow) g.text(what, rr.x + rr.w - 2, y0 - 4, { size: 11, color: C.muted, align: 'right' });
+    const bw = rr.w - 72, bh = Math.min(18, (rr.h - 48) / 2 - 3);
     [[a, na], [b, nb]].forEach(([lab, cnt], j) => {
       const y = y0 + 6 + j * (bh + 5);
       g.text(lab, rr.x + 12, y + bh - 2, { size: 12, weight: 650, align: 'center' });
@@ -79,9 +81,10 @@ app.draw((g, t, dt) => {
       g.line(ex, y - 2, ex, y + bh + 2, C.ink, 1.5);
       g.text(String(cnt), rr.x + 26 + bw + 6, y + bh - 2, { size: 11.5, mono: true });
     });
-    g.text(`${est[i] >= 0 ? '+' : '−'}${Math.abs(est[i]).toFixed(2)}`, rr.x + rr.w - 2, y0 + 6 + bh + 6, { size: 14, weight: 650, mono: true, align: 'right', color: col });
+    g.text(`${name} = (${na} − ${nb}) / ${s.n} = ${est[i] >= 0 ? '+' : '−'}${Math.abs(est[i]).toFixed(2)}`, rr.x + 26, y0 + 6 + 2 * (bh + 5) + 13, { size: 13, weight: 650, color: col });
   });
 
+  if (!g.narrow) g.text('white line on a bar: the share expected from the true state', q.x + q.w - 2, q.y + q.h - 2, { size: 11, color: C.muted, align: 'right' });
   const pm = Math.hypot(...est);
   app.readout(`<span><span class="k">True (S₁, S₂, S₃)</span><b>${r.map((v) => v.toFixed(2)).join(', ')}</b></span><span><span class="k">Measured</span><b>${est.map((v) => v.toFixed(2)).join(', ')}</b></span><span><span class="k">Measured p</span><b>${pm.toFixed(2)}</b></span><span class="tag">${s.p > 0.975 ? 'pure state: on the surface' : s.p < 0.025 ? 'unpolarized: at the centre' : 'mixed state: inside the sphere'}${pm > 1.005 ? ' · estimate outside the sphere' : ''}</span>`);
 });

@@ -14,20 +14,24 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>The top row is an optical bench. Light enters on the left, passes up to two elements and leaves on the right. Each round screen shows how the tip of the electric field moves when you look into the beam.</p>
-    <p>The sphere shows the same three states as points: <span class="legend" style="background:var(--c-blue)"></span>in, <span class="legend" style="background:var(--c-orange)"></span>between and <span class="legend" style="background:var(--c-red)"></span>out. H and V sit on the poles, all linear states on the circle through H, +, V and −, and the circular states L and R on the remaining axis. Opposite points are orthogonal states.</p>
-    <p>A wave plate turns the state about an axis, drawn as a dashed line in the colour of the element. A polarizer does something different: it projects the state onto one point and removes part of the light.</p>
+    <p>The top row is an optical bench. Light comes in on the left, passes up to two elements and goes out on the right. The three round screens show the light before, between and after the elements. On each screen you look into the beam and see how the tip of the electric field moves.</p>
+    <p>The sphere shows the same three states as points: <span class="legend" style="background:var(--c-blue)"></span>in, <span class="legend" style="background:var(--c-orange)"></span>between and <span class="legend" style="background:var(--c-red)"></span>out. Every point of the sphere is one polarization. H and V are the two poles. All linear states lie on the circle through H, +, V and −. The circular states L and R lie on the third axis. Two opposite points are orthogonal states.</p>
+    <p>A wave plate has two directions, the fast axis and the slow axis. Light that swings along the slow axis is delayed against light along the fast axis. The delay is the phase $\delta$. A λ/4 plate has $\delta=90°$, a λ/2 plate has $\delta=180°$. "Retarder" is the general word: here it is a plate where you set $\delta$ yourself.</p>
+    <p>On the sphere a wave plate is a rotation. The dashed line in the colour of the element is the rotation axis. It belongs to the fast axis: a fast axis at the angle $\xi$ in the lab lies at $2\xi$ on the sphere, so 0° is H, 45° is + and 90° is V. The state turns about this line by the angle $\delta$.</p>
+    <p>This also explains a common trap. If the state sits on the rotation axis, nothing happens. H light through a λ/2 plate with the fast axis at 0° stays H. Only with the fast axis at 45° does H become V.</p>
+    <p>A polarizer does something different. It moves the state to one point, its own axis, and it removes part of the light.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="theta=90&phi=0&e1=qwp&a1=0&e2=none">λ/4 makes circular light</button> Diagonal light through a quarter-wave plate at 0° becomes left circular: a quarter turn about the H–V axis.</li>
-      <li><button data-set="theta=90&phi=0&e1=hwp&a1=0&e2=none">λ/2 mirrors</button> A half-wave plate is a half turn. + becomes −.</li>
-      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=none">λ/2 turns linear light</button> Now move the angle ξ: the output stays linear and turns by 2ξ in real space, which is 4ξ on the sphere.</li>
-      <li><button data-set="theta=0&phi=0&e1=qwp&a1=45&e2=none">λ/4 at 45°</button> Horizontal light becomes circular. Sweep ξ from 0° to 90° and watch the ellipse open and close.</li>
-      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=qwp&a2=0">Two plates</button> A half-wave and a quarter-wave plate together reach any point of the sphere from H.</li>
-      <li><button data-set="theta=90&phi=90&e1=pol&a1=0&e2=none">Polarizer</button> Circular light on a polarizer: half of it passes, and what passes is linear.</li>
-      <li><button data-set="theta=0&phi=0&e1=pol&a1=90&e2=none">Crossed</button> Orthogonal states are opposite points. Nothing gets through.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=45&e2=none">H to V with λ/2</button> The fast axis is at 45°. The rotation axis goes through + and −. A half turn about it carries H to V.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=0&e2=none">λ/2 at 0° does nothing</button> Now the rotation axis goes through H itself, so H stays where it is. Move the angle and watch the state start to move.</li>
+      <li><button data-set="theta=90&phi=0&e1=qwp&a1=0&e2=none">λ/4 makes circular light</button> Diagonal light (+) through a λ/4 plate at 0°: a quarter turn about the H–V axis ends at L, left circular.</li>
+      <li><button data-set="theta=0&phi=0&e1=qwp&a1=45&e2=none">λ/4 at 45°</button> Horizontal light becomes circular. Move ξ from 0° to 90° and watch the ellipse open and close.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=none">λ/2 turns linear light</button> Move the angle ξ. The light stays linear and turns by 2ξ in the lab. On the sphere this is 4ξ.</li>
+      <li><button data-set="theta=0&phi=0&e1=hwp&a1=22.5&e2=qwp&a2=0">Two plates</button> First a λ/2 plate, then a λ/4 plate. Follow in, between and out. With these two plates you can reach every point of the sphere from H.</li>
+      <li><button data-set="theta=90&phi=90&e1=pol&a1=0&e2=none">Polarizer</button> Circular light on a polarizer: half of it passes, and what passes is linear along the axis.</li>
+      <li><button data-set="theta=0&phi=0&e1=pol&a1=90&e2=none">Crossed</button> H light on a polarizer with a vertical axis. H and V are opposite points. Nothing gets through.</li>
     </ul>
   </section>
   <section class="wide">

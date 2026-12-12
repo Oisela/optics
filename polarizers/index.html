@@ -14,18 +14,21 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>Unpolarized light comes from the left. Its field points in a new random direction every moment. A polarizer lets through only the part of the field along its axis. After the first one the light is linear and half of the intensity is gone.</p>
-    <p>The second polarizer, the analyzer, again keeps only the part of the field along its own axis. The field shrinks by $\cos\theta$, the intensity by $\cos^2\theta$. This is Malus' law, the curve in the lower right panel.</p>
-    <p>A polarizer is not only a filter. What comes out is polarized along its axis, whatever went in. That is why a third polarizer in the middle can bring light back.</p>
+    <p>Light travels from left to right through two or three polarizers. The orange wave is the electric field of the light.</p>
+    <p>A polarizer has one special direction, its axis. The lines on the disc show it. The polarizer lets through only the part of the field that points along this axis. The rest is absorbed.</p>
+    <p>The arrows on each disc show this. The thin arrow is the field that arrives. The thick arrow is its part along the axis. Only this part goes on.</p>
+    <p>The light from the source is unpolarized: its field points in a new random direction every moment. On average half of it lies along the first axis, so half of the intensity passes. After that the field swings in one fixed direction.</p>
+    <p>The last polarizer is called the analyzer. If its axis is turned by the angle $\theta$ against the field, the field shrinks by $\cos\theta$ and the intensity by $\cos^2\theta$. This is Malus' law. The curve in the lower right panel shows it.</p>
+    <p>What leaves a polarizer always swings along its axis, whatever came in. That is why a third polarizer in the middle can bring light back.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="an=0&mid=0">Parallel</button> The analyzer changes nothing any more.</li>
-      <li><button data-set="an=90&mid=0">Crossed</button> No light gets through.</li>
-      <li><button data-set="an=90&mid=1&am=45">Put one in between</button> Add a polarizer at 45° between the crossed pair. Now one eighth of the light arrives, although an absorber was added.</li>
-      <li><button data-set="an=90&mid=1&am=0">Turn the middle one</button> At 0° or 90° it is dark again. The best angle is 45°.</li>
-      <li><button data-set="an=45&mid=0">45°</button> Half of the polarized light passes, a quarter of the original.</li>
+      <li><button data-set="an=0&mid=0">Parallel</button> Both axes point the same way. The whole field passes the analyzer.</li>
+      <li><button data-set="an=90&mid=0">Crossed</button> The axes are at 90° to each other. The field has no part along the analyzer axis, so it is dark.</li>
+      <li><button data-set="an=90&mid=1&am=45">Put one in between</button> A third polarizer at 45° stands between the crossed pair. It turns the field to 45°. This field has a part along the analyzer axis again. One eighth of the light arrives.</li>
+      <li><button data-set="an=90&mid=1&am=0">Turn the middle one</button> At 0° or 90° the middle one is parallel to one of the others, and it is dark again. The best angle is 45°.</li>
+      <li><button data-set="an=45&mid=0">45°</button> The analyzer is at 45°. Half of the polarized light passes. That is a quarter of the light from the source.</li>
     </ul>
   </section>
   <section class="wide">
