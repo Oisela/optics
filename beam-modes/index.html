@@ -14,20 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>You look into the beam, at one plane across it. The Gaussian beam is only the simplest solution of the paraxial wave equation. There are whole families of beam shapes, and three of them are shown here.</p>
-    <p>Left is the intensity, which is what a camera sees. In the middle is the field at this instant, blue for positive and red for negative. On the right the phase is drawn as a colour. The plot below cuts through the beam along the dashed line.</p>
-    <p>Hermite-Gauss modes have straight node lines and fit a rectangular geometry. Laguerre-Gauss modes have dark rings and a phase that winds around the axis. A Bessel beam is a set of rings that does not spread at all.</p>
+    <p>You look into the beam and see one plane across it. The Gaussian beam is only the simplest beam shape. There are whole families of other shapes, called modes. Each mode keeps its shape while it travels. Three families are shown here.</p>
+    <p>The left picture is the intensity. This is what a camera sees. The middle picture is the field at this moment, blue for positive and red for negative. The right picture is the phase, drawn as a colour. The plot below is a cut through the beam along the dashed line.</p>
+    <p>Hermite-Gauss modes have straight dark lines. They fit a rectangular setup. Laguerre-Gauss modes have dark rings, and their phase winds around the axis. A Bessel beam is a set of rings that does not get wider at all.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="fam=hg&hm=0&hn=0&z=0">Fundamental mode</button> With both indices zero you get the Gaussian beam back.</li>
-      <li><button data-set="fam=hg&hm=2&hn=1&z=0">Hermite-Gauss 2, 1</button> Two node lines one way, one the other. Neighbouring lobes have opposite sign, watch the field.</li>
-      <li><button data-set="fam=lg&ll=0&lm=1&z=0">Optical vortex</button> The phase winds once around the axis. In the centre it is undefined, so the intensity must be zero there. The field pattern rotates.</li>
-      <li><button data-set="fam=lg&ll=0&lm=-3&z=0">Three twists, other sense</button> A larger ring, and the pattern turns the other way.</li>
+      <li><button data-set="fam=hg&hm=0&hn=0&z=0">Fundamental mode</button> Both indices are zero. This is the Gaussian beam.</li>
+      <li><button data-set="fam=hg&hm=2&hn=1&z=0">Hermite-Gauss 2, 1</button> Two dark lines in one direction and one in the other. Look at the field: neighbouring spots have opposite sign.</li>
+      <li><button data-set="fam=lg&ll=0&lm=1&z=0">Optical vortex</button> The phase winds once around the axis. In the centre the phase has no value, so the intensity must be zero there. The field pattern rotates.</li>
+      <li><button data-set="fam=lg&ll=0&lm=-3&z=0">Three twists, other sense</button> The ring is larger and the pattern turns the other way.</li>
       <li><button data-set="fam=lg&ll=2&lm=0&z=0">Rings without twist</button> The radial index counts the dark rings.</li>
-      <li><button data-set="fam=lg&ll=0&lm=2&z=1">Away from the waist</button> The beam is wider and weaker but keeps its shape. The curved wavefront turns the phase picture into a spiral. Move $z$ and watch it.</li>
-      <li><button data-set="fam=bessel&bm=0&kr=3&z=0">Bessel beam</button> Now move $z$: nothing changes.</li>
+      <li><button data-set="fam=lg&ll=0&lm=2&z=1">Away from the waist</button> The beam is wider and weaker but keeps its shape. The wavefront is curved now, and this turns the phase picture into a spiral. Move $z$ and watch it.</li>
+      <li><button data-set="fam=bessel&bm=0&kr=3&z=0">Bessel beam</button> Move $z$: nothing changes.</li>
     </ul>
   </section>
   <section class="wide">

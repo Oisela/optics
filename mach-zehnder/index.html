@@ -14,19 +14,19 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>The source sends one photon at a time. The first beam splitter does not cut the photon in two. It puts it into a superposition of both arms, drawn as two faint blobs. The small arrow on each blob is the phase of that amplitude. The glass plate in the upper arm turns it by $\varphi$.</p>
-    <p>At the second beam splitter the two amplitudes are added, once with equal sign for D1 and once with opposite sign for D2. The upper right panel shows this addition. The length of the resulting arrow, squared, is the probability of a click.</p>
-    <p>Each photon produces exactly one click, in one detector, at random. Only many clicks reveal the fringes in the lower panel.</p>
+    <p>This is a Mach–Zehnder interferometer. The source sends one photon at a time. The first beam splitter does not cut the photon in two. It puts the photon into a superposition of both arms. This is drawn as two faint blobs. The small arrow on each blob is the phase of its amplitude. The glass plate in the upper arm turns this phase by $\varphi$.</p>
+    <p>At the second beam splitter the two amplitudes are added. For detector D1 they are added with the same sign, for D2 with opposite signs. The upper right panel shows this addition. The length of the resulting arrow, squared, is the probability of a click.</p>
+    <p>Each photon gives exactly one click, in one detector, at random. You need many clicks to see the fringes in the lower panel.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="phi=0&block=none&mark=0&mode=watch">φ = 0</button> The arrows cancel at D2. Every photon goes to D1, although each beam splitter alone is a perfect coin toss.</li>
-      <li><button data-set="phi=90&block=none&mark=0&mode=watch">φ = 90°</button> Now the outcome of each photon is open: 50 to 50, and nothing in the world predicts the next click.</li>
-      <li><button data-set="phi=0&block=none&mark=0&mode=fast&scan=1">Measure the fringes</button> Scan the phase and collect fast.</li>
-      <li><button data-set="phi=0&block=low&mark=0&mode=watch">Block one arm</button> Half of the photons are absorbed. The other half now reaches D2 as well: closing a path makes clicks appear where there were none.</li>
-      <li><button data-set="phi=0&block=none&mark=90&mode=watch">Mark the path</button> Turn the polarization in the lower arm by 90°. The path could now be read off from the photon, and the interference is gone, without blocking anything.</li>
-      <li><button data-set="phi=0&block=none&mark=45&mode=fast&scan=1">Partial knowledge</button> A marker at 45° leaves fringes with reduced visibility.</li>
+      <li><button data-set="phi=0&block=none&mark=0&mode=watch">φ = 0</button> At D2 the arrows cancel. Every photon goes to D1. This is surprising, because each beam splitter alone sends a photon either way with 50 % chance.</li>
+      <li><button data-set="phi=90&block=none&mark=0&mode=watch">φ = 90°</button> Now each photon goes to D1 or D2 with 50 % chance. Nothing can predict the next click.</li>
+      <li><button data-set="phi=0&block=none&mark=0&mode=fast&scan=1">Measure the fringes</button> The phase is scanned and the clicks are collected fast.</li>
+      <li><button data-set="phi=0&block=low&mark=0&mode=watch">Block one arm</button> Half of the photons are absorbed. The other half now also reaches D2. Closing one path makes clicks appear where there were none before.</li>
+      <li><button data-set="phi=0&block=none&mark=90&mode=watch">Mark the path</button> The polarization in the lower arm is turned by 90°. Now the photon itself carries the information which path it took. The interference is gone, although nothing is blocked.</li>
+      <li><button data-set="phi=0&block=none&mark=45&mode=fast&scan=1">Partial knowledge</button> A marker at 45° gives only part of the path information. The fringes are still there, but weaker.</li>
     </ul>
   </section>
   <section class="wide">

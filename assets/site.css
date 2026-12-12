@@ -170,6 +170,7 @@ button.tool[aria-pressed="true"] { color: var(--accent); border-color: var(--acc
   width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 50%;
   background: transparent; border-color: var(--rule); color: var(--muted);
 }
+.stage-tools button.labelled { width: auto; padding: 0 12px 0 10px; border-radius: 99px; gap: 6px; font-size: 13px; line-height: 1; }
 .stage-tools button:hover { color: var(--ink); border-color: var(--rule-strong); }
 .stage-tools svg { width: 13px; height: 13px; fill: currentColor; }
 

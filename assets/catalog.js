@@ -6,7 +6,7 @@ export const SITE = {
   title: 'Optics, animated',
   short: 'Optics animations',
   repo: 'Oisela/optics', // feedback opens an issue here
-  version: '1.2',         // shown in the footer; every released round is listed in CHANGELOG.md
+  version: '1.3',         // shown in the footer; every released round is listed in CHANGELOG.md
 };
 
 export const CHAPTERS = [

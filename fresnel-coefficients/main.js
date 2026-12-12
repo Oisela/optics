@@ -66,6 +66,16 @@ app.draw((g, t) => {
     g.ctx.fillStyle = gr; g.ctx.fillRect(cx - 50, iy, 130, depth);
     g.text('evanescent field', cx + 15, iy + depth + 14, { size: 11, color: C.orange, align: 'center' });
   }
+  // total internal reflection: say when it can happen and mark the critical angle in the picture
+  if (crit != null) {
+    const cr = rad(crit), x2 = cx - Math.sin(cr) * Lr, y2 = iy - Math.cos(cr) * Lr;
+    g.line(cx, iy, x2, y2, fade(C.red, 0.85), 1.3, [5, 4]);
+    g.text(`θc = ${crit.toFixed(1)}°`, x2 + (s.th < crit ? -6 : 6), y2 + 10, { size: 11.5, color: C.red, weight: 650, halo: true, align: s.th < crit ? 'right' : 'left' });
+  }
+  g.text(crit == null ? (g.narrow ? 'No total reflection: needs n₁ > n₂' : 'No total reflection here. It needs n₁ > n₂.')
+    : F.tir ? (g.narrow ? `Total reflection: θ₁ > θc` : `Total reflection: n₁ > n₂ and θ₁ is beyond θc = ${crit.toFixed(1)}°`)
+      : (g.narrow ? `n₁ > n₂: total reflection beyond θc` : `n₁ > n₂: total reflection starts at the red line, θc = ${crit.toFixed(1)}°`),
+  p.x + 6, p.y + 34, { size: 11.5, color: crit == null ? C.muted : C.red, weight: F.tir ? 700 : 500 });
   const arc = (a0, a1, r, label, lx, ly) => { g.ctx.beginPath(); g.ctx.arc(cx, iy, r, a0, a1, a1 < a0); g.ctx.strokeStyle = C.muted; g.ctx.lineWidth = 1.2; g.ctx.stroke(); g.text(label, lx, ly, { size: 11.5, color: C.muted, align: 'center', halo: true }); };
   if (s.th > 4) arc(-Math.PI / 2, -Math.PI / 2 - th, 34, 'θ₁', cx - 48 * Math.sin(th / 2), iy - 48 * Math.cos(th / 2) + 4);
   if (!F.tir && F.th2 > 0.07) arc(Math.PI / 2, Math.PI / 2 - F.th2, 34, 'θ₂', cx + 48 * Math.sin(F.th2 / 2), iy + 48 * Math.cos(F.th2 / 2) + 4);
@@ -99,5 +109,5 @@ app.draw((g, t) => {
   else g.text('|r| = 1, with a phase shift', Math.min(a2.X(crit) + 6, a2.p.x + a2.p.w - 140), a2.Y(0.55), { size: 11.5, color: C.red });
 
   const num = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(3)}`;
-  app.readout(`<span><span class="k">θ₂</span><b>${F.tir ? '–' : `${deg(F.th2).toFixed(1)}°`}</b></span><span><span class="k">r_s</span><b>${F.tir ? `e^(${Math.round(deg(F.phs))}° i)` : num(F.rs)}</b></span><span><span class="k">r_p</span><b>${F.tir ? `e^(${Math.round(deg(F.php))}° i)` : num(F.rp)}</b></span><span><span class="k">R_s, R_p</span><b>${F.Rs.toFixed(3)}, ${F.Rp.toFixed(3)}</b></span><span><span class="k">Brewster</span><b>${brew.toFixed(1)}°</b></span>${crit != null ? `<span><span class="k">Critical</span><b>${crit.toFixed(1)}°</b></span>` : ''}<span class="tag">${F.tir ? 'total internal reflection' : Math.abs(s.th - brew) < 0.6 ? 'Brewster’s angle: no p-reflection' : s.n1 === s.n2 ? 'no boundary: nothing is reflected' : s.n1 < s.n2 ? 'toward the denser medium' : 'toward the thinner medium'}</span>`);
+  app.readout(`<span><span class="k">θ₂</span><b>${F.tir ? '–' : `${deg(F.th2).toFixed(1)}°`}</b></span><span><span class="k">r_s</span><b>${F.tir ? `e^(${Math.round(deg(F.phs))}° i)` : num(F.rs)}</b></span><span><span class="k">r_p</span><b>${F.tir ? `e^(${Math.round(deg(F.php))}° i)` : num(F.rp)}</b></span><span><span class="k">R_s, R_p</span><b>${F.Rs.toFixed(3)}, ${F.Rp.toFixed(3)}</b></span><span><span class="k">Brewster</span><b>${brew.toFixed(1)}°</b></span>${crit != null ? `<span><span class="k">Critical angle θc</span><b>${crit.toFixed(1)}°</b></span>` : ''}<span class="tag">${F.tir ? 'total internal reflection' : Math.abs(s.th - brew) < 0.6 ? 'Brewster’s angle: no p-reflection' : s.n1 === s.n2 ? 'no boundary: nothing is reflected' : s.n1 < s.n2 ? 'toward the denser medium' : 'toward the thinner medium'}</span>`);
 });

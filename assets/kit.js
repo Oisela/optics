@@ -331,7 +331,7 @@ function buildChrome(item) {
   if (prose) for (const sec of [...prose.children]) if (!sec.classList.contains('wide')) side.append(sec);
   const hide = document.createElement('button'); hide.className = 'side-hide'; hide.title = 'Hide the explanation (key E)'; hide.innerHTML = 'Hide <span aria-hidden="true">›</span>';
   side.prepend(hide);
-  const show = document.createElement('button'); show.className = 'side-show'; show.title = 'What you see, and things to try (key E)'; show.innerHTML = `${ICON.side}<span>Explanation and presets</span>`;
+  const show = document.createElement('button'); show.className = 'side-show'; show.title = 'What you see, and things to try (key E)'; show.innerHTML = `${ICON.side}<span>Show explanation</span>`;
   head.querySelector('.actions').prepend(show);
   handle.addEventListener('pointerdown', (e) => {
     handle.setPointerCapture(e.pointerId); e.preventDefault();
@@ -383,7 +383,7 @@ export function init(opts) {
   host.className = 'stage';
   host.innerHTML = `<div class="canvas-wrap"><canvas role="img" aria-label="${item.title}: interactive animation"></canvas></div>
     <div class="stage-bar"><div class="readout" aria-live="off"></div>
-    <div class="stage-tools"><button id="playBtn" title="Pause or play (space)" aria-label="Pause or play">${ICON.pause}</button><button id="resetBtn" title="Back to the starting values" aria-label="Reset">${ICON.reset}</button></div></div>
+    <div class="stage-tools"><button id="playBtn" title="Pause or play (space)" aria-label="Pause or play">${ICON.pause}</button><button id="resetBtn" class="labelled" title="Back to the starting values" aria-label="Reset">${ICON.reset}<span>Reset</span></button></div></div>
     <div class="presets" hidden><div class="chips"><span class="k">Try</span></div><p class="note" hidden></p></div>
     <div class="controls"></div>`;
   const canvas = host.querySelector('canvas');

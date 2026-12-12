@@ -14,19 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A photodetector counts photons and is blind to the phase of the light. To measure the field itself, the weak signal is mixed with a strong reference beam, the local oscillator, on a 50:50 beam splitter. Two detectors count the photons at the outputs and the two numbers are subtracted.</p>
-    <p>The difference is proportional to one quadrature of the signal. The phase of the local oscillator selects which one. In the phase-space picture this is the teal axis: the signal blob is projected onto it.</p>
-    <p>Each dot in the lower plot is one measurement. The orange band is the prediction, the mean value with the quantum noise around it.</p>
+    <p>A photodetector only counts photons. It cannot see the phase of the light. Homodyne detection is a trick to measure the field itself.</p>
+    <p>The weak signal is mixed with a strong reference beam on a 50:50 beam splitter. The reference beam is called the local oscillator. Two detectors count the photons at the two outputs, and the two numbers are subtracted.</p>
+    <p>This difference is proportional to one quadrature of the signal. A quadrature is one of the two coordinates of the field pointer. The phase of the local oscillator selects which one. In the phase-space picture this is the teal axis: you measure where the signal blob lies along this axis.</p>
+    <p>Each dot in the lower plot is one measurement. The orange band is the prediction: the mean value, with the quantum noise around it.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="as=2&ps=30&scan=1&alo=20">Scan</button> As the phase turns, the dots trace a cosine. Its height gives the amplitude of the signal, its position the phase.</li>
-      <li><button data-set="as=2&ps=0&lo=0&scan=0&alo=20">Measure X</button> With $\varphi_{LO}=0$ the difference signal gives $\hat X$.</li>
-      <li><button data-set="as=2&ps=0&lo=90&scan=0&alo=20">Measure Y</button> A quarter turn further it gives $\hat Y$, which is zero for this signal. The noise is the same.</li>
-      <li><button data-set="as=0&ps=0&scan=1&alo=20">No signal at all</button> The noise stays. These are the vacuum fluctuations that enter through the open signal port.</li>
-      <li><button data-set="as=0.5&ps=120&scan=1&alo=20">Weak signal</button> A single measurement tells little. The average over many still shows the cosine.</li>
-      <li><button data-set="as=2&ps=30&scan=1&alo=50">Stronger local oscillator</button> The photon numbers and their difference grow. The local oscillator acts as an amplifier. The quadrature and its noise stay the same.</li>
+      <li><button data-set="as=2&ps=30&scan=1&alo=20">Scan</button> The phase of the local oscillator turns, and the dots follow a cosine. Its height gives the amplitude of the signal. Its position gives the phase of the signal.</li>
+      <li><button data-set="as=2&ps=0&lo=0&scan=0&alo=20">Measure X</button> With $\varphi_{LO}=0$ the difference gives $\hat X$.</li>
+      <li><button data-set="as=2&ps=0&lo=90&scan=0&alo=20">Measure Y</button> A quarter turn further the difference gives $\hat Y$. For this signal it is zero. The noise is the same.</li>
+      <li><button data-set="as=0&ps=0&scan=1&alo=20">No signal at all</button> The noise stays. It comes from the vacuum that enters through the empty signal input. These are the vacuum fluctuations.</li>
+      <li><button data-set="as=0.5&ps=120&scan=1&alo=20">Weak signal</button> One measurement tells you little. The average over many measurements still shows the cosine.</li>
+      <li><button data-set="as=2&ps=30&scan=1&alo=50">Stronger local oscillator</button> The photon numbers and their difference get larger. The local oscillator works like an amplifier. The quadrature and its noise stay the same.</li>
     </ul>
   </section>
   <section class="wide">

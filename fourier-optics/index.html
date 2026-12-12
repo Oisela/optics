@@ -14,19 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A 4f system: object, lens, one focal length of space on each side, a second lens, image. Halfway between the lenses lies the Fourier plane. There the first lens has sorted the light by direction, and every point stands for one spatial frequency of the object. Coarse structures land near the axis, fine ones far out.</p>
-    <p>The three pictures below show the object, the light in the Fourier plane, and the image that the second lens builds from whatever got through. An aperture in the Fourier plane decides which frequencies take part.</p>
-    <p>This is how a microscope loses detail. Its lens only accepts light up to a certain angle. Anything finer than about one wavelength is diffracted to angles outside that cone, or does not propagate at all.</p>
+    <p>This is a 4f system. From left to right: object, lens, second lens, image. Each of the four distances is one focal length $f$.</p>
+    <p>Halfway between the lenses is the Fourier plane. The first lens sorts the light by direction: all light that leaves the object in one direction meets in one point of this plane. Fine details of the object bend light to large angles, so their light lands far from the axis. Coarse structures land near the axis. Each point of the plane stands for one spatial frequency of the object, that is for one number of stripes per length.</p>
+    <p>The three pictures below show the object, the light in the Fourier plane and the image. An aperture in the Fourier plane decides which parts pass. The second lens builds the image only from what passed.</p>
+    <p>This is how a microscope loses detail. Its lens only accepts light up to a certain angle. Details finer than about one wavelength send their light to larger angles, or their light does not travel at all.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="obj=target&filt=low&r=40">Three gratings</button> All three stripe patterns are resolved.</li>
-      <li><button data-set="obj=target&filt=low&r=24">Close the aperture</button> The finest stripes turn into a grey band. Their first diffraction orders no longer pass.</li>
-      <li><button data-set="obj=target&filt=low&r=6">Close it further</button> Now only the coarse outline is left.</li>
-      <li><button data-set="obj=grid&filt=sv&r=3">Mesh with a slit</button> A slit keeps only one row of spots. The mesh turns into stripes: the lines of the other direction have vanished from the image.</li>
-      <li><button data-set="obj=letter&filt=high&r=5">Edges only</button> Blocking the centre removes the smooth parts. Only the edges remain bright.</li>
-      <li><button data-set="obj=letter&filt=low&r=64">Open</button> With everything passing, the image is the object turned upside down.</li>
+      <li><button data-set="obj=target&filt=low&r=40">Three gratings</button> The aperture is wide. All three stripe patterns are visible in the image.</li>
+      <li><button data-set="obj=target&filt=low&r=24">Close the aperture</button> The finest stripes become a grey band. Their light lands outside the aperture and no longer passes.</li>
+      <li><button data-set="obj=target&filt=low&r=6">Close it further</button> Only the coarse outline is left.</li>
+      <li><button data-set="obj=grid&filt=sv&r=3">Mesh with a slit</button> The slit lets only one row of spots pass. The mesh becomes stripes: the lines of the other direction are gone from the image.</li>
+      <li><button data-set="obj=letter&filt=high&r=5">Edges only</button> The centre of the Fourier plane is blocked. The smooth areas become dark and only the edges stay bright.</li>
+      <li><button data-set="obj=letter&filt=low&r=64">Open</button> Everything passes. The image is the object, turned upside down.</li>
     </ul>
   </section>
   <section class="wide">

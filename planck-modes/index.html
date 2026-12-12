@@ -14,19 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>Radiation in a box at the temperature $T$. Planck's law is a product of two things: how many modes there are at a frequency, and how much energy each of them holds on average.</p>
-    <p>Top left are the allowed wavevectors of the box. They form a regular lattice. All modes with a wavenumber between $k$ and $k+dk$ lie in a shell, and the shell grows with $k^2$. The picture shows one plane of the lattice.</p>
-    <p>Each mode is a harmonic oscillator with the energy steps $\hbar\omega$. The bars show how likely it is to find $n$ photons in a mode at the chosen frequency. On the right the three curves share the frequency axis. The coloured band is visible light. Drag in the plots to pick a frequency.</p>
+    <p>A box is filled with radiation at the temperature $T$. Planck's law says how much energy there is at each frequency. It is a product of two things: how many modes the box has at this frequency, and how much energy one mode holds on average. A mode is one standing wave that fits into the box.</p>
+    <p>The upper left panel shows the modes of the box. Each mode is a dot at its wavevector $k$. The dots form a regular grid. All modes with a wavenumber between $k$ and $k+dk$ lie in a thin shell. The shell grows with $k^2$, so there are more modes at higher frequency. The picture shows one plane of the grid.</p>
+    <p>Each mode behaves like a harmonic oscillator. Its energy comes in steps of $\hbar\omega$, and one step is one photon. The bars show how likely it is to find $n$ photons in a mode at the frequency you picked.</p>
+    <p>On the right three curves share the same frequency axis. The coloured band is visible light. Drag in the plots to pick a frequency.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="T=5800&nu=5.4&cl=1">The Sun</button> The maximum lies in the near infrared on this frequency scale, and the visible band is well filled. A green mode still holds only about 0.01 photons on average.</li>
-      <li><button data-set="T=5800&nu=0.5&cl=1">Low frequency</button> Here $\hbar\omega\ll k_BT$. The steps are small, each mode holds $k_BT$, and the classical curve is right.</li>
-      <li><button data-set="T=5800&nu=12&cl=1">High frequency</button> One photon costs much more than $k_BT$. The mode stays empty. This cuts off the classical curve, which would grow without limit.</li>
-      <li><button data-set="T=2700&nu=5.4&cl=0">Light bulb</button> Most of the radiation is infrared. Only the tail reaches the visible, more red than blue.</li>
-      <li><button data-set="T=10000&nu=5.4&cl=0">Hot star</button> The maximum moves in proportion to $T$, and the total energy grows with $T^4$.</li>
-      <li><button data-set="T=300&nu=0.3&cl=0">Room temperature</button> Everything sits far in the infrared.</li>
+      <li><button data-set="T=5800&nu=5.4&cl=1">The Sun</button> On this frequency axis the maximum is in the near infrared. The visible band is well filled. Still, a green mode holds only about 0.01 photons on average.</li>
+      <li><button data-set="T=5800&nu=0.5&cl=1">Low frequency</button> Here $\hbar\omega\ll k_BT$. The steps are small, each mode holds the energy $k_BT$, and the classical curve is right.</li>
+      <li><button data-set="T=5800&nu=12&cl=1">High frequency</button> One photon costs much more than $k_BT$, so the mode stays empty. This is why the real curve falls. The classical curve would grow without limit.</li>
+      <li><button data-set="T=2700&nu=5.4&cl=0">Light bulb</button> Most of the radiation is infrared. Only the tail of the curve reaches the visible band, with more red than blue.</li>
+      <li><button data-set="T=10000&nu=5.4&cl=0">Hot star</button> The maximum moves in proportion to $T$. The total energy grows with $T^4$.</li>
+      <li><button data-set="T=300&nu=0.3&cl=0">Room temperature</button> All the radiation is far in the infrared.</li>
     </ul>
   </section>
   <section class="wide">

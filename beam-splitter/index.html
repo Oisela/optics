@@ -14,19 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A beam splitter has two inputs and two outputs. Each output is a sum of a reflected and a transmitted wave: $E_3=r_{13}E_1+t_{23}E_2$ and $E_4=t_{14}E_1+r_{24}E_2$.</p>
-    <p>The two small diagrams add these parts as arrows. Blue is the part that comes from input 1, red the part from input 2. The thick arrow is the output field.</p>
-    <p>The plot shows both output powers when you turn the phase between the inputs. The bars compare the power that goes in with the power that comes out.</p>
+    <p>A beam splitter is a mirror that reflects one part of the light and lets the other part through. It has two inputs (1 and 2) and two outputs (3 and 4).</p>
+    <p>Each output gets light from both inputs: a reflected part from one and a transmitted part from the other. As formulas: $E_3=r_{13}E_1+t_{23}E_2$ and $E_4=t_{14}E_1+r_{24}E_2$. Here $r$ and $t$ are the factors for reflection and transmission.</p>
+    <p>The two small diagrams add these parts as arrows. Blue is the part from input 1, red is the part from input 2. The thick arrow is the field at the output.</p>
+    <p>The plot shows the power at both outputs when you change the phase between the two inputs. The bars compare the power that goes in with the power that comes out.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="a1=1&a2=0&ph=0&R=0.5&conv=real">One input</button> The light is divided, half and half. No interference, the phase does not matter.</li>
-      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=real">Two equal inputs</button> Everything leaves through port 3. In port 4 the two parts cancel.</li>
-      <li><button data-set="a1=1&a2=1&ph=180&R=0.5&conv=real">Phase 180°</button> Now everything leaves through port 4. One output is bright exactly when the other is dark.</li>
-      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=none">Without any phase</button> If all four coefficients were real and positive, both outputs would be bright together and twice the power would come out. At 180° all light would vanish. This is why one phase of $\pi$ is needed.</li>
-      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=sym">Both reflections with i</button> Another allowed choice. The curves are the same, only shifted by 90°. The physics has not changed, only the reference for the phase.</li>
-      <li><button data-set="a1=1&a2=0.4&ph=0&R=0.8&conv=real">Unequal</button> With unequal beams or an unbalanced splitter the cancellation is incomplete, but the sum stays constant.</li>
+      <li><button data-set="a1=1&a2=0&ph=0&R=0.5&conv=real">One input</button> The light is split half and half. There is no interference, and the phase does not matter.</li>
+      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=real">Two equal inputs</button> All light leaves through output 3. At output 4 the two parts cancel.</li>
+      <li><button data-set="a1=1&a2=1&ph=180&R=0.5&conv=real">Phase 180°</button> Now all light leaves through output 4. One output is bright exactly when the other is dark.</li>
+      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=none">Without any phase</button> Suppose all four factors were real and positive. Then both outputs would be bright together, and twice the power would come out. At 180° all light would vanish. This cannot be. So one of the factors needs a minus sign, a phase of $\pi$.</li>
+      <li><button data-set="a1=1&a2=1&ph=0&R=0.5&conv=sym">Both reflections with i</button> This is another allowed choice. The curves are the same, only shifted by 90°. The physics is the same. Only the zero of the phase is chosen differently.</li>
+      <li><button data-set="a1=1&a2=0.4&ph=0&R=0.8&conv=real">Unequal</button> With unequal beams or an unequal splitter the parts do not cancel completely. But the sum of both outputs stays constant.</li>
     </ul>
   </section>
   <section class="wide">

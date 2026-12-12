@@ -14,19 +14,27 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>In the paraxial picture a ray is just two numbers: its height $y$ above the axis and its angle $\theta$. A stretch of free space changes the height, a thin lens changes the angle. Each step is a 2×2 matrix, and a whole system is the product of its matrices.</p>
-    <p>Rays leave two points of the object, the tip and the foot, in several directions. Follow them through one or two lenses to the screen at the right. The matrix of the whole system from object to screen is shown below the bench, with what its four entries mean.</p>
-    <p>The entry $B$ decides whether the screen shows an image. If $B=0$, the height on the screen no longer depends on the starting angle: all rays from one object point meet again in one point.</p>
+    <p>Here a ray is only two numbers: its height $y$ above the axis and its angle $\theta$ to the axis. This works for rays that stay close to the axis and have small angles. They are called paraxial rays.</p>
+    <p>A piece of free space changes the height. A thin lens changes the angle. Each of these steps is a 2×2 matrix. A whole system is the product of its matrices. It is called the ABCD matrix.</p>
+    <p>The object is on the left. Rays start at two of its points, the tip and the foot, in several directions. They pass one or two lenses and reach the screen on the right. Below the bench you see the matrix from the object to the screen and what its four entries mean.</p>
+    <p>The four entries have fixed meanings. Read them as "what goes in → what comes out":</p>
+    <ul>
+      <li>$A$: height in → height out. If the image is sharp, $A$ is the magnification. A negative $A$ means that the image is upside down.</li>
+      <li>$B$: angle in → height out. $B=0$ is the imaging condition. Then the height on the screen does not depend on the starting angle, so all rays from one object point meet again in one point. The image is sharp.</li>
+      <li>$C$: height in → angle out. This is the focusing power of the whole system, $C=-1/f$. With $C=0$ parallel rays stay parallel, as in a telescope.</li>
+      <li>$D$: angle in → angle out. This is the angular magnification. With $D=0$ the light from each object point leaves as a parallel bundle.</li>
+    </ul>
+    <p>Move a slider and watch which entries light up. The last distance, to the screen, can change only $A$ and $B$. The first distance, from the object to lens 1, can change only $B$ and $D$. A focal length changes all four. The Reset button at the lower right of the picture brings back the starting values.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=point">4f system</button> $B=0$ and $A=-1$: an inverted image of the same size. Between the lenses the rays from each point run parallel.</li>
-      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=angle">Colour by angle</button> The same system. Rays that start with the same angle meet in the middle plane: this plane sorts light by direction. It is the Fourier plane.</li>
-      <li><button data-set="two=1&f1=40&f2=80&d1=40&d2=120&d3=80&col=point">Magnify by 2</button> With $f_2=2f_1$ the image is twice as large, $A=-f_2/f_1$. This is the skeleton of a microscope.</li>
-      <li><button data-set="two=0&f1=50&d1=100&d2=100&col=point">One lens, 2f to 2f</button> A single lens also images, but the rays from one point leave it at different angles ($C\ne0$).</li>
-      <li><button data-set="two=0&f1=50&d1=100&d2=70&col=point">Out of focus</button> Move the screen: $B\ne0$ and every object point becomes a blur.</li>
-      <li><button data-set="two=0&f1=60&d1=60&d2=90&col=point">Collimate</button> Object in the focal plane: $D=0$, so each point leaves as a parallel bundle.</li>
+      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=point">4f system</button> $B=0$ and $A=-1$: the image is sharp, upside down and has the same size. Between the lenses the rays from one point run parallel.</li>
+      <li><button data-set="two=1&f1=60&f2=60&d1=60&d2=120&d3=60&col=angle">Colour by angle</button> The same system, but now the colour shows the starting angle. Rays with the same angle meet in the plane in the middle. This plane sorts the light by direction. It is called the Fourier plane.</li>
+      <li><button data-set="two=1&f1=40&f2=80&d1=40&d2=120&d3=80&col=point">Magnify by 2</button> With $f_2=2f_1$ the image is twice as large, $A=-f_2/f_1$. A microscope is built like this.</li>
+      <li><button data-set="two=0&f1=50&d1=100&d2=100&col=point">One lens, 2f to 2f</button> One lens also makes an image. But the rays from one point leave the image at different angles ($C\ne0$).</li>
+      <li><button data-set="two=0&f1=50&d1=100&d2=70&col=point">Out of focus</button> Move the screen. Now $B\ne0$, and every object point becomes a blurred spot.</li>
+      <li><button data-set="two=0&f1=60&d1=60&d2=90&col=point">Collimate</button> The object is in the focal plane. $D=0$: the light from each point leaves as a parallel bundle.</li>
     </ul>
   </section>
   <section class="wide">

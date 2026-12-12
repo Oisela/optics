@@ -14,18 +14,19 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>Light from the source is split, sent to two mirrors and brought back together on the detector. Real light is not a perfect sine wave. Its phase and amplitude drift, and the colour of the beam shows the phase of the wave train at that moment. Stretches of one colour are about one coherence time long.</p>
-    <p>Moving the <span class="legend" style="background:var(--c-orange)"></span>orange mirror by $\delta x$ makes arm 2 longer by $2\,\delta x$. The upper right panel shows what meets at the detector: the same wave train twice, once shifted by the delay $\tau = 2\,\delta x/c$. Below it you see the intensity of the sum, and as a dotted line what the two beams would give without interference.</p>
-    <p>The lower panel collects the mean intensity for every mirror position. The dashed envelope is the fringe visibility.</p>
+    <p>This is a Michelson interferometer. Light from the source is split into two beams. Each beam goes to a mirror and comes back. Then both meet on the detector.</p>
+    <p>Real light is not a perfect sine wave. Its phase and amplitude change slowly and at random. The colour of the beam shows the phase of the wave at that moment. A piece of one colour is about one coherence time long. The coherence time is the time over which the wave keeps its phase.</p>
+    <p>If you move the <span class="legend" style="background:var(--c-orange)"></span>orange mirror by $\delta x$, arm 2 gets longer by $2\,\delta x$, because the light goes there and back. The upper right panel shows what meets at the detector: the same wave twice, one copy late by the delay $\tau = 2\,\delta x/c$. Below it you see the intensity of the sum. The dotted line is what the two beams would give without interference.</p>
+    <p>The lower panel collects the mean intensity for every mirror position. These are the fringes. The dashed curve around them is the visibility: it says how strong the fringes are.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="src=gauss&tc=8&dx=0.5">Short delay</button> The two copies are almost the same train. Equal colours overlap. The sum stays at twice the dotted line or close to zero, depending on the exact mirror position. Move the mirror a little: bright, dark, bright.</li>
-      <li><button data-set="src=gauss&tc=8&dx=8">Long delay</button> Now each piece meets a much later piece with an unrelated phase. The sum wanders around the dotted line, and its mean no longer depends on the mirror.</li>
-      <li><button data-set="src=gauss&tc=25&dx=8">Longer coherence time</button> A narrower spectrum has longer wave trains. The fringes survive a larger delay.</li>
-      <li><button data-set="src=laser&dx=8">One sharp line</button> A perfectly monochromatic wave interferes with itself at any delay.</li>
-      <li><button data-set="src=double&tc=30&dx=1.5">Two lines</button> Two close frequencies beat. The fringes vanish and come back periodically, the trick behind resolving a spectral doublet with an interferometer.</li>
+      <li><button data-set="src=gauss&tc=8&dx=0.5">Short delay</button> The two copies are almost the same piece of the wave. Equal colours overlap. Depending on the exact mirror position, the sum is twice the dotted line or close to zero. Move the mirror a little: bright, dark, bright.</li>
+      <li><button data-set="src=gauss&tc=8&dx=8">Long delay</button> Now each piece meets a much later piece, and their phases have nothing to do with each other. The sum moves around the dotted line. Its mean no longer depends on the mirror.</li>
+      <li><button data-set="src=gauss&tc=25&dx=8">Longer coherence time</button> A narrower spectrum gives longer pieces with a fixed phase. The fringes survive a longer delay.</li>
+      <li><button data-set="src=laser&dx=8">One sharp line</button> A wave with exactly one frequency interferes with itself at any delay.</li>
+      <li><button data-set="src=double&tc=30&dx=1.5">Two lines</button> The light has two close frequencies. The fringes vanish and come back again and again. This is how an interferometer can separate two close spectral lines.</li>
     </ul>
   </section>
   <section class="wide">

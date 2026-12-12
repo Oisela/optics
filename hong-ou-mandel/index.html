@@ -14,19 +14,19 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>Two single photons arrive at a beam splitter, one from above and one from below. Detectors D1 and D2 watch the two outputs, and the box marked &amp; lights up when both click for the same pair: a coincidence.</p>
-    <p>There are two ways to get a coincidence: both photons are reflected, or both are transmitted. The upper right panel shows the probability amplitudes of these two ways as arrows. For identical photons nobody can tell the two ways apart, so the amplitudes are added first and squared afterwards.</p>
-    <p>The lower panel collects the measured coincidences as green dots on top of the theory curve.</p>
+    <p>Two single photons arrive at a beam splitter, one from above and one from below. The detectors D1 and D2 watch the two outputs. The box marked &amp; lights up when both detectors click for the same pair. This is called a coincidence.</p>
+    <p>There are two ways to get a coincidence: both photons are reflected, or both go through. The upper right panel shows the probability amplitudes of these two ways as arrows. If the photons are identical, nobody can tell the two ways apart. Then the rule is: first add the arrows, then square the result.</p>
+    <p>The lower panel collects the measured coincidences as green dots. The curve is the theory.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="tau=0&pol=0&kind=boson&R=0.5&mode=watch">Identical photons</button> The two arrows are equal and opposite. No coincidences at all: the photons always leave together.</li>
-      <li><button data-set="tau=2.5&pol=0&kind=boson&R=0.5&mode=watch">Late photon</button> With a delay the arrival time tells which photon is which. The two ways no longer interfere, and half of the pairs give a coincidence.</li>
-      <li><button data-set="tau=-3&pol=0&kind=boson&R=0.5&mode=fast&scan=1">Measure the dip</button> Scan the delay and collect fast. The dots trace the Hong–Ou–Mandel dip. Its width is the coherence time of the photons.</li>
-      <li><button data-set="tau=0&pol=90&kind=boson&R=0.5&mode=watch">Crossed polarizations</button> Photons with orthogonal polarizations are fully distinguishable, even when they arrive together.</li>
-      <li><button data-set="tau=0&pol=0&kind=boson&R=0.3&mode=watch">Unbalanced beam splitter</button> The arrows have different lengths and cancel only in part.</li>
-      <li><button data-set="tau=0&pol=0&kind=fermion&R=0.5&mode=watch">Fermions</button> For fermions the two ways add up. They always leave through different outputs, in line with the Pauli principle.</li>
+      <li><button data-set="tau=0&pol=0&kind=boson&R=0.5&mode=watch">Identical photons</button> The two arrows have the same length and point in opposite directions. Their sum is zero. There are no coincidences: the two photons always leave together through the same output.</li>
+      <li><button data-set="tau=2.5&pol=0&kind=boson&R=0.5&mode=watch">Late photon</button> One photon comes later. The arrival time now tells which photon is which. The two ways no longer interfere, and half of the pairs give a coincidence.</li>
+      <li><button data-set="tau=-3&pol=0&kind=boson&R=0.5&mode=fast&scan=1">Measure the dip</button> The delay is scanned and the data are collected fast. The dots follow the Hong–Ou–Mandel dip. Its width is the coherence time of the photons.</li>
+      <li><button data-set="tau=0&pol=90&kind=boson&R=0.5&mode=watch">Crossed polarizations</button> The photons have orthogonal polarizations. You could tell them apart, even when they arrive together. So there is no interference.</li>
+      <li><button data-set="tau=0&pol=0&kind=boson&R=0.3&mode=watch">Unbalanced beam splitter</button> The arrows have different lengths. They cancel only in part.</li>
+      <li><button data-set="tau=0&pol=0&kind=fermion&R=0.5&mode=watch">Fermions</button> For fermions the two arrows point the same way and add up. Fermions always leave through different outputs. This fits the Pauli principle.</li>
     </ul>
   </section>
   <section class="wide">

@@ -14,7 +14,7 @@ const s = app.controls([
 ]);
 
 // Geometry as in the lecture notes: A is x₁ above the interface, B is x₂ below it and y_tot to the right.
-const X1 = 1, X2 = 1, YT = 2, LAM = 0.11;
+const X1 = 1, X2 = 1, YT = 2, LAM = 0.11, NP = 21, SPAN = 0.5;
 const opl = (y) => s.n1 * Math.hypot(X1, y) + s.n2 * Math.hypot(X2, YT - y);
 function best() {
   let a = -0.2, b = 2.2;
@@ -46,6 +46,8 @@ app.draw((g, t, dt) => {
   g.text(`n₂ = ${s.n2.toFixed(2)}`, p.x + p.w - 6, p.y + p.h - 8, { size: 12, color: C.blue, align: 'right', weight: 600 });
   const A = [ox, iy - X1 * u], B = [ox + YT * u, iy + X2 * u], T = [ox + s.y * u, iy], Bt = [ox + yb * u, iy];
   g.line(T[0], iy - 46, T[0], iy + 46, fade(C.muted, 0.7), 1, [3, 3]);
+  // the neighbouring paths whose arrows are added in the lower right panel
+  for (let i = 0; i < NP; i++) { const yy = s.y + ((i - (NP - 1) / 2) / (NP - 1)) * SPAN; g.poly([A, [ox + yy * u, iy], B], fade(C.violet, 0.3), 1); }
   g.poly([A, Bt, B], C.green, 2.4); g.poly([A, T, B], C.orange, 2.4);
   // racing pulses: both leave A together, speed c/n in each medium
   const period = Math.max(L, Lb) * 1.25, d = (t * 1.1) % period;
@@ -63,6 +65,7 @@ app.draw((g, t, dt) => {
   g.text(`θ₁ = ${Math.round(deg(th1))}°`, T[0] + (s.y > 0 ? -8 : 8), iy - 30, { size: 11.5, color: C.orange, align: s.y > 0 ? 'right' : 'left', halo: true });
   g.text(`θ₂ = ${Math.round(deg(th2))}°`, T[0] + (YT - s.y > 0 ? 8 : -8), iy + 38, { size: 11.5, color: C.orange, align: YT - s.y > 0 ? 'left' : 'right', halo: true });
   if (!g.narrow) g.text('drag the crossing point', p.x + 4, iy - 6, { size: 11, color: C.muted });
+  g.text(g.narrow ? 'violet: paths next to yours' : 'thin violet lines: the paths next to yours', p.x + 4, p.y + p.h - 8, { size: 11, color: C.violet });
 
   // ---------- optical path length ----------
   const op = g.panel(oplR, 'Optical path length for every crossing point');
@@ -74,8 +77,8 @@ app.draw((g, t, dt) => {
   g.text('minimum', ax.X(yb) + 8, ax.Y(Lb) - 8, { size: 11.5, color: C.green, weight: 600 });
 
   // ---------- neighbouring paths as pointers ----------
-  const pp = g.panel(phR, 'Pointers of the neighbouring paths, added tip to tail');
-  const NP = 21, span = 0.5, chain = [[0, 0]];
+  const pp = g.panel(phR, g.narrow ? 'One arrow per violet path, added tip to tail' : 'One arrow per violet path. Its direction is the phase (travel time) of that path.');
+  const span = SPAN, chain = [[0, 0]];
   for (let i = 0; i < NP; i++) {
     const yy = s.y + ((i - (NP - 1) / 2) / (NP - 1)) * span, ph = (TAU * (opl(yy) - L)) / LAM;
     const last = chain[chain.length - 1]; chain.push([last[0] + Math.cos(ph), last[1] + Math.sin(ph)]);
@@ -94,6 +97,9 @@ app.draw((g, t, dt) => {
   g.rect(bx, pp.y + 4, barW, pp.h - 22, { fill: fade(C.ruleStrong, 0.25), r: 4 });
   g.rect(bx, pp.y + 4 + (pp.h - 22) * (1 - frac), barW, (pp.h - 22) * frac, { fill: C.violet, r: 4 });
   g.text('sum', bx + barW / 2, pp.y + pp.h - 4, { size: 11, color: C.muted, align: 'center' });
+  const lined = frac > 0.8, curled = frac < 0.35;
+  g.text(lined ? 'Almost the same travel time: the arrows line up. Long sum, light goes here.' : curled ? 'Travel time changes from path to path: the arrows curl up and cancel.' : 'The arrows begin to turn against each other.', pp.x + 2, pp.y + pp.h - 4, { size: g.narrow ? 10.5 : 11.5, color: lined ? C.green : C.muted, weight: lined ? 650 : 400 });
+  if (!g.narrow) g.text('black arrow = all arrows added', pp.x + 2, pp.y + 10, { size: 11, color: C.muted });
 
   const a = s.n1 * Math.sin(th1), b = s.n2 * Math.sin(th2);
   app.readout(`<span><span class="k">OPL trial</span><b>${L.toFixed(3)}</b></span><span><span class="k">OPL minimum</span><b>${Lb.toFixed(3)}</b></span><span><span class="k">n₁ sin θ₁</span><b>${a.toFixed(3)}</b></span><span><span class="k">n₂ sin θ₂</span><b>${b.toFixed(3)}</b></span><span class="tag">${Math.abs(s.y - yb) < 0.015 ? 'Snell’s law holds: this is the real ray' : `trial is ${(((L - Lb) / Lb) * 100).toFixed(1)} % slower`}</span>`);

@@ -22,7 +22,9 @@ const mul = (m, n) => [[m[0][0] * n[0][0] + m[0][1] * n[1][0], m[0][0] * n[0][1]
 const free = (d) => [[1, d], [0, 1]], lens = (f) => [[1, 0], [-1 / f, 1]];
 const H = 8, ANG = [-0.1, -0.05, 0, 0.05, 0.1];
 
-app.draw((g) => {
+let prev = null; const flash = [0, 0, 0, 0];
+
+app.draw((g, t, dt) => {
   const C = g.C;
   // elements in the order of traversal: ['free', d] or ['lens', f]
   const els = [['free', s.d1], ['lens', s.f1], ['free', s.d2]];
@@ -71,21 +73,40 @@ app.draw((g) => {
   if (imaging) { g.arrow(xs, cy, xs, Y(A * H), C.blue, 3.5, 10); g.circle(xs, cy, 3.5, C.orange); }
 
   // ---------- the matrix ----------
-  const q = g.panel(bottom, 'System matrix from object to screen');
-  const mw = Math.min(q.w * (g.narrow ? 1 : 0.42), 300), mx = q.x + 8, my = q.y + 4, mh = Math.min(q.h - 8, 92);
-  const cell = (r, c, v, col) => g.text(`${v >= 0 ? ' ' : '−'}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 3 : 1)}`, mx + 44 + c * (mw - 70) / 2 + (mw - 70) / 4, my + mh * (0.34 + 0.42 * r), { size: 17, mono: true, align: 'center', weight: 650, color: col });
-  g.text('M =', mx, my + mh * 0.58, { size: 15, weight: 650 });
+  const q = g.panel(bottom, g.narrow ? 'Matrix from object to screen' : 'Matrix from object to screen. Move a slider: the entries that change light up.');
+  const mw = Math.min(q.w * (g.narrow ? 1 : 0.36), 290), mx = q.x + 8, my = q.y + 6, mh = Math.min(q.h - 8, 104);
+  const vals = [A, B, Cc * 1000, D];
+  // an entry that just changed is framed for a moment, so one sees which slider acts on which entry
+  vals.forEach((v, k) => { if (prev && Math.abs(v - prev[k]) > 1e-6 * (1 + Math.abs(v))) flash[k] = 1.4; else flash[k] = Math.max(0, flash[k] - dt); });
+  prev = vals;
+  const cw = (mw - 70) / 2;
+  const cell = (r, c, name, v, col) => {
+    const x = mx + 44 + c * cw + cw / 2, y = my + mh * (0.38 + 0.44 * r), k = r * 2 + c;
+    if (flash[k] > 0) g.rect(x - cw / 2 + 4, y - 30, cw - 8, 40, { fill: fade(C.orange, 0.3 * Math.min(1, flash[k])), r: 6 });
+    g.text(name, x - cw / 2 + 10, y - 16, { size: 11.5, weight: 700, color: C.muted });
+    g.text(`${v >= 0 ? ' ' : '−'}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 3 : 1)}`, x + 4, y, { size: 17, mono: true, align: 'center', weight: 650, color: col });
+  };
+  g.text('M =', mx, my + mh * 0.6, { size: 15, weight: 650 });
   g.ctx.strokeStyle = C.ink; g.ctx.lineWidth = 1.8;
   for (const [x, dir] of [[mx + 42, 1], [mx + mw - 22, -1]]) { g.ctx.beginPath(); g.ctx.moveTo(x + 7 * dir, my + 4); g.ctx.lineTo(x, my + 4); g.ctx.lineTo(x, my + mh - 4); g.ctx.lineTo(x + 7 * dir, my + mh - 4); g.ctx.stroke(); }
-  cell(0, 0, A, C.ink); cell(0, 1, B, imaging ? C.green : C.red); cell(1, 0, Cc * 1000, C.ink); cell(1, 1, D, C.ink);
+  cell(0, 0, 'A', A, C.ink); cell(0, 1, 'B', B, imaging ? C.green : C.red); cell(1, 0, 'C', Cc * 1000, C.ink); cell(1, 1, 'D', D, C.ink);
   g.text('(C in 1/m, B in mm)', mx + 44, my + mh + 12, { size: 10.5, color: C.muted });
-  const notes = [
-    [imaging ? C.green : C.red, imaging ? `B = 0: the screen shows an image, magnification A = ${A.toFixed(2)}` : `B ≠ 0: no image. A point is smeared over ${Math.abs(B * 0.2).toFixed(1)} mm`],
-    [C.ink, Math.abs(Cc) < 2e-4 ? 'C = 0: parallel rays stay parallel (telescope)' : `C ≠ 0: the system focuses, like a lens with f = ${(-1 / Cc).toFixed(0)} mm`],
-    [C.ink, Math.abs(D) < 0.02 ? 'D = 0: each object point leaves as a parallel bundle' : Math.abs(A) < 0.02 ? 'A = 0: the height on the screen depends only on the angle' : ''],
-  ].filter((n) => n[1]);
-  const nx = g.narrow ? q.x + 8 : mx + mw + 14, ny = g.narrow ? my + mh + 30 : q.y + 16;
-  notes.forEach(([col, txt], i) => g.text(txt, nx, ny + i * 21, { size: g.narrow ? 11.5 : 12.5, color: col, weight: i === 0 ? 650 : 400 }));
+  // what each entry means, always in the same order
+  const sys = Math.abs(Cc) < 2e-4;
+  const notes = g.narrow ? [
+    [C.ink, `A  height → height${imaging ? `: magnification ${A.toFixed(2)}` : ''}`],
+    [imaging ? C.green : C.red, imaging ? 'B  angle → height: 0, the image is sharp' : `B  angle → height: not 0, blurred by ${Math.abs(B * 0.2).toFixed(1)} mm`],
+    [C.ink, sys ? 'C  height → angle: 0, parallel stays parallel' : `C  height → angle: −1/f, f = ${(-1 / Cc).toFixed(0)} mm`],
+    [C.ink, `D  angle → angle${Math.abs(D) < 0.02 ? ': 0, parallel bundles leave' : ''}`],
+  ] : [
+    [C.ink, `A   height in → height out.  ${imaging ? `The image is sharp, so A is the magnification: ${A.toFixed(2)}${A < 0 ? ' (upside down)' : ''}` : Math.abs(A) < 0.02 ? 'A = 0: the height on the screen depends only on the angle.' : 'With a sharp image this is the magnification.'}`],
+    [imaging ? C.green : C.red, `B   angle in → height out.  ${imaging ? 'B = 0: imaging condition. All rays from one point meet again, the image is sharp.' : `B ≠ 0: no sharp image. A point is smeared over ${Math.abs(B * 0.2).toFixed(1)} mm.`}`],
+    [C.ink, `C   height in → angle out.  ${sys ? 'C = 0: no focusing power. Parallel rays stay parallel (a telescope).' : `Focusing power, C = −1/f. The system acts like one lens with f = ${(-1 / Cc).toFixed(0)} mm.`}`],
+    [C.ink, `D   angle in → angle out.  ${Math.abs(D) < 0.02 ? 'D = 0: each object point leaves as a parallel bundle.' : `Angular magnification: ${D.toFixed(2)}`}`],
+  ];
+  const nx = g.narrow ? q.x + 8 : mx + mw + 14, ny = g.narrow ? my + mh + 32 : q.y + 18;
+  const step = g.narrow ? 18 : Math.min(26, (q.h - 20) / 4);
+  notes.forEach(([col, txt], i) => g.text(txt, nx, ny + i * step, { size: g.narrow ? 11.5 : 12.5, color: col, weight: i === 1 ? 650 : 400 }));
 
   app.readout(`<span><span class="k">A</span><b>${A.toFixed(3)}</b></span><span><span class="k">B</span><b>${B.toFixed(1)} mm</b></span><span><span class="k">C</span><b>${(Cc * 1000).toFixed(2)} /m</b></span><span><span class="k">D</span><b>${D.toFixed(3)}</b></span><span><span class="k">det M</span><b>${(A * D - B * Cc).toFixed(3)}</b></span><span class="tag">${imaging ? (A < 0 ? 'imaging, image inverted' : 'imaging, image upright') : 'not imaging'}</span>`);
 });

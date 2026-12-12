@@ -14,18 +14,18 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>The light of one mode falls on a 50:50 beam splitter with a detector at each output. In every time window the photons are counted, and a coincidence circuit notes when both detectors respond together.</p>
-    <p>The question is simple: are there more or fewer such pairs than you would expect by chance from the two single count rates? The ratio is the second-order coherence $g^{(2)}(0)$.</p>
-    <p>It only depends on the photon statistics of the light. The strip below shows the clicks of the last time windows, and the scale on the right compares the measured value with the prediction.</p>
+    <p>This is the experiment of Hanbury Brown and Twiss. Light falls on a 50:50 beam splitter. There is a detector at each output. Time is cut into short windows. In every window the photons are counted. A coincidence is a window in which both detectors click.</p>
+    <p>The question is: are there more or fewer coincidences than you would expect by pure chance from the two single count rates? The ratio of measured to expected coincidences is called $g^{(2)}(0)$, the second-order coherence.</p>
+    <p>This number depends only on the photon statistics of the light. The strip below shows the clicks of the last time windows. The scale on the right compares the measured value with the prediction.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="st=fock&n=1&mode=watch">One photon</button> A single photon cannot be split. It goes to one detector or to the other, never to both. $g^{(2)}(0)=0$. No classical wave can do this.</li>
-      <li><button data-set="st=coh&nb=1&mode=fast">Laser</button> The photons arrive independently of each other. Exactly as many pairs as chance predicts, $g^{(2)}(0)=1$.</li>
-      <li><button data-set="st=th&nb=1&mode=fast">Thermal light</button> Twice as many pairs as chance. The photons come in bunches, with empty windows in between.</li>
+      <li><button data-set="st=fock&n=1&mode=watch">One photon</button> A single photon cannot be split. It goes to one detector or to the other, never to both. So $g^{(2)}(0)=0$. No classical wave can do this.</li>
+      <li><button data-set="st=coh&nb=1&mode=fast">Laser</button> The photons arrive independently of each other. There are exactly as many coincidences as chance predicts, $g^{(2)}(0)=1$.</li>
+      <li><button data-set="st=th&nb=1&mode=fast">Thermal light</button> Twice as many coincidences as chance predicts. The photons come in groups, with empty windows in between. This is called bunching.</li>
       <li><button data-set="st=th&nb=1&mode=watch">Watch the bunches</button> Look at the strip: many empty windows, then several photons at once.</li>
-      <li><button data-set="st=fock&n=2&mode=fast">Exactly two photons</button> Pairs do occur now, but still fewer than chance: $g^{(2)}(0)=1-\tfrac1n=\tfrac12$.</li>
+      <li><button data-set="st=fock&n=2&mode=fast">Exactly two photons</button> Now coincidences happen, but still fewer than chance predicts: $g^{(2)}(0)=1-\tfrac1n=\tfrac12$.</li>
     </ul>
   </section>
   <section class="wide">

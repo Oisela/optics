@@ -14,7 +14,8 @@ The site is plain HTML, CSS and JavaScript. There is no build step.
 - `assets/sphere.js`: a small 3D view for the Poincaré sphere.
 - `assets/katex/`: KaTeX for the formulas (MIT licence, see `assets/katex/LICENSE`).
 - `thumbs/`: preview pictures of the overview.
-- `tools/`: helpers for screenshots, not needed to run the site.
+- `tools/`: helpers for screenshots and checks, not needed to run the site. `node tools/check.mjs <name> …` opens the pages, clicks every preset and reports errors.
+- `CHANGELOG.md`: what changed in each version. The version number is set in `assets/catalog.js` and shown in the footer.
 
 ## Run it locally
 

@@ -14,19 +14,19 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A source sends one photon to the left and one to the right. On each side a polarizer set to an angle sorts the photon into one of two detectors: plus means "polarized along the angle", minus means "perpendicular to it".</p>
-    <p>You can choose between two sources. The classical mixture sends two horizontal photons or two vertical photons, at random. The entangled source sends pairs in which neither photon has a polarization of its own. Only the pair has a definite property: both give the same result.</p>
-    <p>The correlation $E$ is the share of equal results minus the share of different results. The plot shows how it depends on the angle on the right, and the Bell test adds up four such numbers.</p>
+    <p>A source sends one photon to the left and one to the right. On each side there is a polarizer at an angle you choose. It sorts the photon into one of two detectors. Plus means "polarized along the angle". Minus means "perpendicular to it".</p>
+    <p>You can choose between two sources. The classical mixture sends two horizontal photons or two vertical photons, at random. The entangled source sends pairs in which neither photon has a polarization of its own. Only the pair has a fixed property: both photons give the same result.</p>
+    <p>The correlation $E$ says how often the two sides agree. It is the share of equal results minus the share of different results. The plot shows $E$ against the angle on the right side. The Bell test adds up four such numbers to the sum $S$.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="src=mix&al=0&be=0&bell=0&mode=fast">Mixture, both at 0°</button> Always the same result. In the H/V basis the mixture is perfectly correlated.</li>
-      <li><button data-set="src=mix&al=45&be=45&bell=0&mode=fast">Mixture, both at 45°</button> Now the results have nothing to do with each other. The correlation is gone.</li>
-      <li><button data-set="src=ent&phi=0&al=45&be=45&bell=0&mode=fast">Entangled, both at 45°</button> Still always the same result. This works for every common angle, although each side alone is a coin toss.</li>
-      <li><button data-set="src=ent&phi=0&bell=1&mode=fast">Run the Bell test</button> The experiment walks through four settings. The sum S ends near 2.83. Any model in which each photon carries its answers along stays at or below 2.</li>
-      <li><button data-set="src=mix&bell=1&mode=fast">Bell test with the mixture</button> S ends near 1.41, safely below 2.</li>
-      <li><button data-set="src=ent&phi=180&al=45&be=45&bell=0&mode=fast">Flip the phase</button> With φ = 180° the results at 45° are always different. The phase decides which Bell state you have.</li>
+      <li><button data-set="src=mix&al=0&be=0&bell=0&mode=fast">Mixture, both at 0°</button> Both sides always give the same result. For the directions H and V the mixture is perfectly correlated.</li>
+      <li><button data-set="src=mix&al=45&be=45&bell=0&mode=fast">Mixture, both at 45°</button> Now the two results have nothing to do with each other. The correlation is gone.</li>
+      <li><button data-set="src=ent&phi=0&al=45&be=45&bell=0&mode=fast">Entangled, both at 45°</button> Still always the same result on both sides. This works for every angle, as long as both sides use the same one. Yet each side alone is a coin toss.</li>
+      <li><button data-set="src=ent&phi=0&bell=1&mode=fast">Run the Bell test</button> The experiment goes through four pairs of angles. The sum $S$ ends near 2.83. Every model in which each photon carries its answers with it stays at or below 2.</li>
+      <li><button data-set="src=mix&bell=1&mode=fast">Bell test with the mixture</button> $S$ ends near 1.41, clearly below 2.</li>
+      <li><button data-set="src=ent&phi=180&al=45&be=45&bell=0&mode=fast">Flip the phase</button> With φ = 180° the results at 45° are always different. The phase decides which Bell state the pair is in.</li>
     </ul>
   </section>
   <section class="wide">

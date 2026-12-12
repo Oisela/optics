@@ -14,19 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>The field of one mode has two quadratures, $\hat X$ and $\hat Y$. They play the role of position and momentum of an oscillator and cannot both be sharp. A state is therefore not a point in the $X$-$Y$ plane but a smeared-out patch. The dashed circle marks one standard deviation.</p>
-    <p>The field at the phase angle $\chi$ is $\hat E(\chi)=\hat X\cos\chi+\hat Y\sin\chi$. In the picture this is the projection of the patch onto the teal axis. The upper right plot shows how the results of such a measurement are distributed.</p>
-    <p>In the lower plot the axis turns once around. The orange line is the mean field, the band its uncertainty, and every dot is one possible single measurement.</p>
+    <p>The field of one mode has two quadratures, $\hat X$ and $\hat Y$. They are the two coordinates of the field pointer. They behave like the position and the momentum of an oscillator: both cannot be sharp at the same time.</p>
+    <p>So a state is not a point in the $X$-$Y$ plane. It is a blurred spot. This plane is called phase space. The dashed circle marks one standard deviation.</p>
+    <p>The field at the phase angle $\chi$ is $\hat E(\chi)=\hat X\cos\chi+\hat Y\sin\chi$. In the picture this means: look at the spot along the teal axis. The upper right plot shows how the results of such a measurement are spread.</p>
+    <p>In the lower plot the axis turns once around. The orange line is the mean field. The band is its uncertainty. Every dot is one possible single measurement.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="st=vac">Vacuum</button> No photons and no mean field, but a noise of $(\Delta X)^2=\tfrac14$ in every direction. This is the smallest noise that the uncertainty relation allows.</li>
-      <li><button data-set="st=coh&a=2&ph=40">Coherent state</button> The same patch, moved away from the origin. The mean field is a clean cosine with the vacuum noise on top. This is the closest thing to a classical wave.</li>
-      <li><button data-set="st=coh&a=0.5&ph=40">Weak coherent state</button> The noise is as large as before, so the relative noise is now large.</li>
-      <li><button data-set="st=fock&n=1">One photon</button> A ring around the origin. No direction is preferred, so there is no phase and the mean field is zero. The measured values avoid zero. The blue region is a negative value of the distribution, something no classical field can have.</li>
-      <li><button data-set="st=fock&n=5">Five photons</button> The exact photon number is paid for with a larger noise of the field, $(2n+1)/4$.</li>
-      <li><button data-set="st=th&nb=2">Thermal state</button> Also centred and without phase, but a broad smooth hill. Much noisier than a coherent state with the same mean photon number.</li>
+      <li><button data-set="st=vac">Vacuum</button> There are no photons and no mean field. But there is a noise of $(\Delta X)^2=\tfrac14$ in every direction. This is the smallest noise that the uncertainty relation allows.</li>
+      <li><button data-set="st=coh&a=2&ph=40">Coherent state</button> The same spot, moved away from the origin. The mean field is a clean cosine, with the vacuum noise on top. Of all quantum states this one is the most similar to a classical wave.</li>
+      <li><button data-set="st=coh&a=0.5&ph=40">Weak coherent state</button> The noise is as large as before. Compared with the small field it is now large.</li>
+      <li><button data-set="st=fock&n=1">One photon</button> The spot is a ring around the origin. No direction is special, so the state has no phase and the mean field is zero. The measured values avoid zero. In the blue region the distribution is negative. No classical field can do this.</li>
+      <li><button data-set="st=fock&n=5">Five photons</button> The photon number is exact. The price is a larger noise of the field, $(2n+1)/4$.</li>
+      <li><button data-set="st=th&nb=2">Thermal state</button> Also centred and without a phase, but a broad smooth hill. It is much noisier than a coherent state with the same mean photon number.</li>
     </ul>
   </section>
   <section class="wide">

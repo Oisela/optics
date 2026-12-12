@@ -14,19 +14,21 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A beam hits the boundary between two media. Snell's law says where the reflected and the refracted beam go. The Fresnel coefficients say how much light goes each way. The brightness of the beams in the left panel follows these numbers.</p>
-    <p>The answer depends on the polarization. For s-polarized light the field points out of the picture, perpendicular to the plane of incidence (drawn as dots). For p-polarized light it lies in that plane (drawn as short strokes).</p>
-    <p>The upper right panel shows the reflected share of the power for both polarizations, the lower one the amplitude coefficients $r_s$ and $r_p$ with their signs.</p>
+    <p>A beam hits the boundary between two media. One part is reflected. The other part goes through and changes its direction: it is refracted. Snell's law gives the directions. The Fresnel coefficients give how much light goes each way. In the left panel the brightness of each beam shows its share.</p>
+    <p>The shares depend on the polarization, that is on the direction of the electric field. The plane of incidence is the plane of this picture. For s-polarized light the field points out of the picture, perpendicular to this plane. It is drawn as dots. For p-polarized light the field lies in the plane. It is drawn as short strokes.</p>
+    <p>Total internal reflection needs two things. First, the light must come from the medium with the larger index, $n_1&gt;n_2$. Second, the angle must be larger than the critical angle $\theta_c$, with $\sin\theta_c=n_2/n_1$. Beyond it the refracted beam would have to leave at more than 90°. That is not possible, so all the light is reflected. The red dashed line in the left picture and the red area in the plots mark $\theta_c$.</p>
+    <p>The upper right panel shows which share of the power is reflected, for both polarizations and for all angles. The lower right panel shows the amplitude coefficients $r_s$ and $r_p$: the reflected field divided by the incoming field, with its sign.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="n1=1&n2=1.5&th=0&pol=both">Straight on</button> Glass reflects 4 %, the same for both polarizations.</li>
-      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=p">Brewster's angle</button> The reflected p-beam vanishes. Reflected and refracted beam would be at right angles here.</li>
-      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=s">Same angle, s</button> The reflection is still there. Unpolarized light is reflected fully s-polarized at this angle, which is why polarizing sunglasses remove glare.</li>
-      <li><button data-set="n1=1&n2=1.5&th=85&pol=both">Grazing</button> At flat angles everything becomes a mirror.</li>
-      <li><button data-set="n1=1.5&n2=1&th=45&pol=both">Total internal reflection</button> From glass into air, beyond 41.8°, nothing gets out. Only a field that decays within a wavelength remains on the other side.</li>
-      <li><button data-set="n1=1.5&n2=1&th=33.7&pol=p">Brewster from inside</button> There is a Brewster angle on this side too.</li>
+      <li><button data-set="n1=1&n2=1.5&th=0&pol=both">Straight on</button> Glass reflects 4 % of the light. This is the same for both polarizations.</li>
+      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=p">Brewster's angle</button> The reflected p-beam disappears. At this angle the reflected and the refracted beam would be at 90° to each other.</li>
+      <li><button data-set="n1=1&n2=1.5&th=56.3&pol=s">Same angle, s</button> The s-light is still reflected. So unpolarized light is reflected fully s-polarized at this angle. Polarizing sunglasses use this to remove glare.</li>
+      <li><button data-set="n1=1&n2=1.5&th=85&pol=both">Grazing</button> At very flat angles almost everything is reflected, as from a mirror.</li>
+      <li><button data-set="n1=1.5&n2=1&th=40&pol=both">Just below the critical angle</button> From glass into air at 40°. The refracted beam leaves very flat, almost along the surface. A little further and it is gone.</li>
+      <li><button data-set="n1=1.5&n2=1&th=45&pol=both">Total internal reflection</button> From glass into air, beyond 41.8°, no light gets out. On the other side only a field remains that dies out within about one wavelength.</li>
+      <li><button data-set="n1=1.5&n2=1&th=33.7&pol=p">Brewster from inside</button> There is a Brewster angle from the glass side too.</li>
     </ul>
   </section>
   <section class="wide">

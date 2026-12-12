@@ -14,18 +14,18 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A plane wave arrives from the left and hits a mask with one or more slits. Every open point of the mask sends out its own circular wavelet. The picture behind the mask is nothing but the sum of all these wavelets: <span class="legend" style="background:var(--c-blue)"></span>crests and <span class="legend" style="background:var(--c-red)"></span>troughs of the field.</p>
-    <p>The <span class="legend" style="background:var(--c-orange)"></span>orange line is a screen. The panel on the right shows the intensity along it. The dashed curve is the Fraunhofer prediction, the Fourier transform of the aperture.</p>
+    <p>A plane wave comes from the left and hits a mask with one or more slits. Every open point of the mask sends out its own small circular wave. This is Huygens' principle. Behind the mask you see the sum of all these small waves: <span class="legend" style="background:var(--c-blue)"></span>crests and <span class="legend" style="background:var(--c-red)"></span>troughs of the field.</p>
+    <p>The <span class="legend" style="background:var(--c-orange)"></span>orange line is a screen. The right panel shows the intensity along this screen. The dashed curve is the Fraunhofer prediction. It is valid far away from the mask. Mathematically it is the Fourier transform of the slits.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="n=1&w=8&z=3&view=int">Near field</button> Close to a wide slit you see its shadow with ripples at the edges. The Fraunhofer curve is far off. Now drag the screen away: the pattern turns into one central peak with side lobes.</li>
-      <li><button data-set="n=1&w=1&z=30&view=wave">Narrow slit</button> A slit of one wavelength is almost a single wavelet. The light spreads into the whole half space.</li>
-      <li><button data-set="n=1&w=6&z=50&view=wave">Wide slit</button> The wider the slit, the narrower the beam: the first minimum lies at $\sin\theta=\lambda/w$.</li>
-      <li><button data-set="n=2&w=1.5&d=8&z=45&view=wave">Double slit</button> Two sources, straight bright and dark lines. The fringe angle is $\lambda/d$.</li>
-      <li><button data-set="n=5&w=1&d=2.5&z=55&view=wave">Grating</button> More slits make the bright orders sharper. They leave at $\sin\theta = m\lambda/d$.</li>
-      <li><button data-set="n=5&w=1.5&d=5&z=40&view=int">Close behind a grating</button> In the near field the Fraunhofer curve fails completely. The slits image themselves again and again in a woven pattern.</li>
+      <li><button data-set="n=1&w=8&z=3&view=int">Near field</button> The screen is close to a wide slit. You see the shadow of the slit with ripples at its edges. The Fraunhofer curve does not fit. Now drag the screen away: the pattern turns into one central peak with smaller peaks beside it.</li>
+      <li><button data-set="n=1&w=1&z=30&view=wave">Narrow slit</button> The slit is one wavelength wide. It acts almost like a single point source. The light spreads into the whole half space.</li>
+      <li><button data-set="n=1&w=6&z=50&view=wave">Wide slit</button> The wider the slit, the narrower the beam. The first dark direction is at $\sin\theta=\lambda/w$.</li>
+      <li><button data-set="n=2&w=1.5&d=8&z=45&view=wave">Double slit</button> Two sources give straight bright and dark lines. The angle between two bright lines is $\lambda/d$.</li>
+      <li><button data-set="n=5&w=1&d=2.5&z=55&view=wave">Grating</button> More slits make the bright directions sharper. They are at $\sin\theta = m\lambda/d$.</li>
+      <li><button data-set="n=5&w=1.5&d=5&z=40&view=int">Close behind a grating</button> Close to the mask the Fraunhofer curve fails completely. The slits form images of themselves again and again, in a woven pattern.</li>
     </ul>
   </section>
   <section class="wide">
