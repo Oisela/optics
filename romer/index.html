@@ -14,17 +14,22 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>Jupiter's moon Io is a clock. Every 42.5 hours it comes out of Jupiter's shadow, as regular as a pendulum. In the 1670s Ole Rømer noticed that this clock seems to run slow for half a year and fast for the other half.</p>
-    <p>The clock is fine. What changes is the distance its light has to travel. When Earth is on the far side of its orbit, the news of each eclipse arrives later. The left panel shows the orbits and the light path, the right one how late the eclipses are seen compared with the schedule made when Earth was closest.</p>
-    <p>The dots are the observations. The curve is what a given speed of light predicts. Move the slider until the curve fits.</p>
+    <p>Io is a moon of Jupiter. Once on every round, every 42.5 hours, it comes out of Jupiter's shadow. This happens as regularly as the ticking of a clock.</p>
+    <p>From Earth you can write a timetable for these moments. Ole Rømer did that in the 1670s. He noticed that Io does not keep to the timetable. For half a year it falls more and more behind. In the next half year it catches up again.</p>
+    <p>Io itself is always on time. But we only see it when its light has reached us. When Earth is far from Jupiter, the light has a longer way and arrives later.</p>
+    <p>Left panel: Sun, Earth and Jupiter from above. The dashed line is the way of the light. The <span class="legend" style="background:var(--c-red)"></span>thick red piece is the extra way, compared with the day when Earth was closest to Jupiter. The red bar below says how many minutes late the eclipse is seen because of it.</p>
+    <p>Right panel: the same delay for every eclipse over two years. The dots are the observations. The <span class="legend" style="background:var(--c-teal)"></span>curve is what you would expect for the speed of light set with the slider.</p>
+    <p>In reality the speed of light is fixed. The slider is only there to play Rømer: which speed fits the observations? If the curve is too flat, your light is too fast. If it is too high, your light is too slow.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="c=600">Light twice as fast</button> The curve is too flat: the eclipses are later than predicted.</li>
-      <li><button data-set="c=227">Rømer's own data</button> He found about 22 minutes for the full diameter of Earth's orbit, which gives roughly 227 000 km/s. Not bad for 1676.</li>
-      <li><button data-set="c=300">Today's value</button> The largest delay is 2 astronomical units divided by $c$, about 16.6 minutes.</li>
-      <li><button data-set="c=300&speed=120">Run faster</button> One loop of the curve takes about 13 months, the time until Earth has caught up with Jupiter again.</li>
+      <li><button data-set="c=300&speed=40">Watch one year</button> Follow the red piece of the light path. It grows while Earth moves away from Jupiter, up to about 16.6 minutes, and shrinks again when Earth comes back.</li>
+      <li><button data-set="c=600&speed=40">Light twice as fast</button> Your curve is too flat. With such fast light the eclipses would be only 8 minutes late, but they are observed 16 minutes late.</li>
+      <li><button data-set="c=150&speed=40">Light half as fast</button> Your curve is too high. The eclipses would have to be 33 minutes late.</li>
+      <li><button data-set="c=227&speed=40">Rømer's own result</button> He found about 22 minutes for the full width of Earth's orbit. That gives roughly 227 000 km/s. Not bad for 1676.</li>
+      <li><button data-set="c=300&speed=40">Today's value</button> The largest delay is the width of Earth's orbit, 2 astronomical units, divided by $c$. That is about 16.6 minutes.</li>
+      <li><button data-set="c=300&speed=120">Run faster</button> One hill of the curve takes about 13 months. That is the time until Earth has caught up with Jupiter again.</li>
     </ul>
   </section>
   <section class="wide">

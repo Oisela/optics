@@ -14,18 +14,20 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p>A light wave swings far too fast for any detector. What can be measured is its slow part: how strong it is and where its phase sits. Both together form one complex number $\alpha$, the pointer in the left panel.</p>
-    <p>The same wave can be written as a sum of a cosine and a sine wave with the same frequency. Their sizes are the two <b>quadratures</b> $X$ and $Y$, the two coordinates of the pointer. The upper right panel shows the two parts and their sum, the lower one shows $X$ and $Y$ over a much longer time.</p>
-    <p>With the pointer on the $X$ axis, a change of the amplitude moves $X$ and a small change of the phase moves $Y$. That is where the names amplitude and phase quadrature come from.</p>
+    <p>A light wave swings about $10^{15}$ times per second. No detector can follow that. So we split the wave into a fast part, which is always the same plain swinging, and a slow part, which says how strong the wave is and how it is shifted in time.</p>
+    <p>The slow part is the pointer $\alpha$ on the left. Its length is the amplitude $E_0$. Its angle is the phase $\varphi$. For a perfect wave the pointer stands still. It only moves when the wave gets stronger, weaker, earlier or later.</p>
+    <p>The word <b>quadrature</b> has nothing to do with a square. It means "a quarter of a turn apart", that is 90°. A cosine and a sine are in quadrature. Every wave can be built from a cosine wave of size $X$ and a sine wave of size $Y$. These two numbers are the quadratures. They are simply the two coordinates of the pointer.</p>
+    <p>Top right you see the real, fast wave for a few periods: the <span class="legend" style="background:var(--c-blue)"></span>cosine part, the <span class="legend" style="background:var(--c-red)"></span>sine part and their sum in white. Bottom right you see $X$ and $Y$ over a much longer time. These two lines are not waves. They show how the two coordinates of the pointer change. For a perfect wave they are flat.</p>
+    <p>Put the pointer on the $X$ axis. If the wave gets stronger, $X$ changes. If the wave is shifted a little in time, $Y$ changes. That is why $X$ is called the amplitude quadrature and $Y$ the phase quadrature.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="e0=1&phi=0&mod=none">Pure cosine</button> $Y=0$, the wave is the blue part alone.</li>
-      <li><button data-set="e0=1&phi=90&mod=none">Shift by 90°</button> Now everything sits in $Y$. The wave has not changed its strength, only its timing.</li>
-      <li><button data-set="e0=1&phi=0&mod=am&depth=0.3">Amplitude modulation</button> The tip of the pointer moves along its own direction. Only $X$ wiggles.</li>
-      <li><button data-set="e0=1&phi=0&mod=pm&depth=0.2">Phase modulation</button> The tip moves sideways. For a small depth only $Y$ wiggles.</li>
-      <li><button data-set="e0=1&phi=40&mod=noise&depth=0.25">Noise</button> Real light jitters in both quadratures. The cloud around the tip is the theme of the later chapters on quantum noise.</li>
+      <li><button data-set="e0=1&phi=0&mod=none">Pure cosine</button> The pointer lies on the $X$ axis. $Y$ is zero and the wave is the blue part alone.</li>
+      <li><button data-set="e0=1&phi=90&mod=none">Shift by 90°</button> Now the pointer stands on the $Y$ axis. The wave is as strong as before, it only comes a quarter period earlier.</li>
+      <li><button data-set="e0=1&phi=0&mod=am&depth=0.3">Amplitude modulation</button> The wave gets stronger and weaker. The tip of the pointer moves in and out along its own direction, and only $X$ wiggles.</li>
+      <li><button data-set="e0=1&phi=0&mod=pm&depth=0.2">Phase modulation</button> The wave comes a bit early, then a bit late. The tip moves sideways, and almost only $Y$ wiggles.</li>
+      <li><button data-set="e0=1&phi=40&mod=noise&depth=0.25">Noise</button> Real light jitters in both directions. The cloud around the tip comes back in the later chapters on quantum noise.</li>
     </ul>
   </section>
   <section class="wide">

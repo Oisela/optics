@@ -124,8 +124,8 @@ button.tool[aria-pressed="true"] { color: var(--accent); border-color: var(--acc
 :root[data-wide] .head .actions { margin: 0 0 0 auto; }
 :root[data-wide] .bar { padding: 8px 0; }
 /* On a big screen in wide mode the controls and the text grow with the picture. */
-@media (min-width: 1500px) { :root[data-wide] .stage-bar, :root[data-wide] .controls, :root[data-wide] .side.prose { zoom: 1.2; } }
-@media (min-width: 1800px) { :root[data-wide] .stage-bar, :root[data-wide] .controls, :root[data-wide] .side.prose { zoom: 1.35; } }
+@media (min-width: 1500px) { :root[data-wide] .stage-bar, :root[data-wide] .presets, :root[data-wide] .controls, :root[data-wide] .side.prose { zoom: 1.2; } }
+@media (min-width: 1800px) { :root[data-wide] .stage-bar, :root[data-wide] .presets, :root[data-wide] .controls, :root[data-wide] .side.prose { zoom: 1.35; } }
 
 /* ---------- animation and explanation side by side ---------- */
 .work { display: grid; grid-template-columns: minmax(0, 1fr) 14px var(--side-w, 340px); align-items: start; }
@@ -187,6 +187,13 @@ button.tool[aria-pressed="true"] { color: var(--accent); border-color: var(--acc
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 .controls:empty { display: none; }
+.presets { border-top: 1px solid var(--rule); padding: 9px 16px 10px; }
+.presets .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.presets .k { font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 650; margin-right: 4px; }
+.presets .chip { padding: 5px 11px; font-size: 13.5px; border-radius: 99px; border-color: var(--rule-strong); background: var(--sheet); }
+.presets .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.presets .note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink); max-width: 110ch; }
+body.embed .presets { display: none; }
 .ctl-group { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .ctl-group > h3 {
   margin: 0; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 650;

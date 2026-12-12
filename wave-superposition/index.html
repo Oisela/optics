@@ -14,19 +14,22 @@
 <div class="prose">
   <section>
     <h2>What you see</h2>
-    <p><span class="legend" style="background:var(--c-blue)"></span>Wave 1 and <span class="legend" style="background:var(--c-red)"></span>wave 2 travel to the right. The bottom trace is their sum, point by point. The dashed line is the envelope of the sum.</p>
-    <p>On the right, each wave is a rotating pointer (a phasor) at the position $x_0$. The pointers are added tip to tail. The height of the long pointer is the field of the sum at $x_0$, and its length is the envelope there.</p>
-    <p>The small diagram below shows $\omega(k)$ with one dot per wave. The slope of the line from the origin is the phase velocity, the slope between the two dots is the group velocity.</p>
-    <p>The <span class="legend" style="background:var(--c-green)"></span>green dot rides on one crest and moves with the phase velocity. The <span class="legend" style="background:var(--c-orange)"></span>orange marker sits on the maximum of the envelope and moves with the group velocity.</p>
+    <p><span class="legend" style="background:var(--c-blue)"></span>Wave 1 and <span class="legend" style="background:var(--c-red)"></span>wave 2 run to the right. The white trace at the bottom is their sum: at every point the two heights are added.</p>
+    <p>If the two waves have the same wavelength, they stay in step and the sum is one steady wave. If the wavelengths differ a little, they drift in and out of step. The sum then swells and shrinks. The dashed line around it is called the envelope.</p>
+    <p>Top right: at the point $x_0$ each wave is drawn as a turning pointer. The length of a pointer is the amplitude, its angle is the phase. Put the two pointers tip to tail and you get the white pointer of the sum.</p>
+    <p>Bottom right: every wave is one dot. To the right is $k$, which says how short the wavelength is. Upward is $\omega$, which says how fast the wave swings. The steepness of the green line is the speed of the crests, called the phase velocity. The steepness of the orange piece between the two dots is the speed of the envelope, called the group velocity.</p>
+    <p>In vacuum all dots lie on one straight line through the corner, so crests and envelope are equally fast. In glass or water the dots leave this line. This is what the word dispersion means. Then crests and envelope move at different speeds.</p>
+    <p>In the sum, the <span class="legend" style="background:var(--c-green)"></span>green dot sits on one crest and the <span class="legend" style="background:var(--c-orange)"></span>orange triangle sits on the top of the envelope. Watch whether they stay together.</p>
   </section>
   <section>
     <h2>Try this</h2>
     <ul>
-      <li><button data-set="ratio=1&phase=0&amp2=1&vg=1">In phase</button> Same wavelength, no phase shift: the amplitudes add, the intensity is four times that of one wave.</li>
-      <li><button data-set="ratio=1&phase=180&amp2=1&vg=1">Out of phase</button> A shift of 180° and the sum vanishes everywhere. Now lower the amplitude of wave 2: the cancellation is no longer complete.</li>
-      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=1">Beats</button> Slightly different wavelengths drift in and out of step. In vacuum the envelope and the crests move together.</li>
-      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=0.5">Dispersive medium</button> Group velocity at half the phase velocity: crests are born at the back of a packet, run through it and die at the front.</li>
-      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=-0.5">Backward envelope</button> A negative group velocity: crests go right, the envelope goes left.</li>
+      <li><button data-set="ratio=1&phase=0&amp2=1&vg=1">In phase</button> Same wavelength, no shift. Crest meets crest. The sum is twice as high, so the intensity is four times that of one wave.</li>
+      <li><button data-set="ratio=1&phase=180&amp2=1&vg=1">Out of phase</button> Wave 2 is shifted by half a wavelength. Crest meets trough and the sum is zero everywhere. Now make wave 2 smaller: a little wave is left over.</li>
+      <li><button data-set="ratio=1&phase=90&amp2=1&vg=1">A quarter apart</button> A shift of 90°. The sum is neither doubled nor gone. Look at the pointers: they stand at a right angle.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=1">Beats</button> The wavelengths differ by 10 %. The sum swells and shrinks. In vacuum the green dot and the orange triangle move together.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=0.5">Dispersive medium</button> The envelope is only half as fast as the crests. Crests appear at the back of a group, run through it and vanish at the front.</li>
+      <li><button data-set="ratio=1.1&phase=0&amp2=1&vg=-0.5">Backward envelope</button> The crests run to the right and the envelope runs to the left. This can really happen in special materials.</li>
     </ul>
   </section>
   <section class="wide">

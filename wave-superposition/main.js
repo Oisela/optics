@@ -5,11 +5,11 @@ const app = init({ slug: 'wave-superposition', aspect: 16 / 9, narrowAspect: 0.7
 const s = app.controls([
   { group: 'Wave 2', color: 'red', items: [
     { id: 'amp2', type: 'range', label: 'Amplitude A₂ / A₁', min: 0, max: 1, step: 0.05, value: 1 },
-    { id: 'phase', type: 'range', label: 'Phase shift φ', min: 0, max: 360, step: 5, value: 0, unit: '°' },
+    { id: 'phase', type: 'range', label: 'Phase shift φ of wave 2', min: 0, max: 360, step: 5, value: 0, unit: '°' },
     { id: 'ratio', type: 'range', label: 'Wavelength λ₂ / λ₁', min: 0.8, max: 1.25, step: 0.01, value: 1.1 },
   ] },
   { group: 'Medium', items: [
-    { id: 'vg', type: 'range', label: 'Group velocity v_g / v_ph', min: -1, max: 2, step: 0.05, value: 1 },
+    { id: 'vg', type: 'range', label: 'Speed of the envelope ÷ speed of the crests (v_g / v_ph)', min: -1, max: 2, step: 0.05, value: 1 },
     { id: 'env', type: 'check', label: 'Show envelope and markers', value: true },
   ] },
 ]);
@@ -103,15 +103,15 @@ app.draw((g, t) => {
   g.line(fx, cy - 2.2 * R, fx, cy + 2.2 * R, C.rule, 1.5);
   g.line(b[0], b[1], fx, b[1], fade(C.ink, 0.5), 1, [3, 3]);
   g.circle(fx, b[1], 4.5, C.ink, C.bg, 1.5);
-  g.text('height of the long pointer = sum', p.x + p.w / 2, p.y + p.h - 2, { size: 11, color: C.muted, align: 'center' });
+  g.text('height of the white pointer = the sum at x₀', p.x + p.w / 2, p.y + p.h - 2, { size: 11, color: C.muted, align: 'center' });
 
   // ---- dispersion relation ω(k): slopes are the two velocities ----
   if (!g.narrow) {
-    const q = g.panel(rBot, 'Dispersion ω(k)');
-    const ax = g.axes(q, { x: [0, 1.45], y: [0, 1.75], xl: 'k', yl: '', padL: 14, padB: 16, grid: false });
+    const q = g.panel(rBot, 'Each wave as a dot: ω against k (dispersion)');
+    const ax = g.axes(q, { x: [0, 1.45], y: [0, 1.75], xl: 'k = 2π / wavelength', yl: '', padL: 14, padB: 16, grid: false });
     const om = (k) => 1 + s.vg * (k - 1);            // in units of ω₁, k in units of k₁
     const kk2 = 1 / s.ratio, o2 = om(kk2);
-    g.text('ω', ax.p.x + 5, ax.p.y + 10, { size: 12, color: C.muted, italic: true });
+    g.text('ω = 2π / period', ax.p.x + 5, ax.p.y + 10, { size: 12, color: C.muted });
     g.curve(ax, (k) => k, 0, 1.45, fade(C.muted, 0.6), 1, { dash: [3, 4] });            // vacuum line
     g.curve(ax, om, 0.55, 1.45, C.ink, 1.6);
     const km = (1 + kk2) / 2, omid = (1 + o2) / 2;
@@ -122,8 +122,8 @@ app.draw((g, t) => {
     }
     g.circle(ax.X(1), ax.Y(1), 4.5, C.blue, C.bg, 1.5);
     g.circle(ax.X(kk2), ax.Y(o2), 4.5, C.red, C.bg, 1.5);
-    g.text('slope from 0: phase', ax.p.x + ax.p.w, ax.p.y + ax.p.h - 20, { size: 11, color: C.green, align: 'right', weight: 600 });
-    g.text('local slope: group', ax.p.x + ax.p.w, ax.p.y + ax.p.h - 6, { size: 11, color: C.orange, align: 'right', weight: 600 });
+    g.text('green: speed of the crests', ax.p.x + 5, ax.p.y + 28, { size: 11, color: C.green, weight: 600 });
+    g.text('orange: speed of the envelope', ax.p.x + 5, ax.p.y + 43, { size: 11, color: C.orange, weight: 600 });
   }
 
   const same = Math.abs(dk) < 0.004 * K1;

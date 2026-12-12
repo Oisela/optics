@@ -314,7 +314,7 @@ function buildChrome(item) {
     ${next ? `<a class="next" href="${root}${next.slug}/"><small>Next →</small><span>${next.title}</span></a>` : ''}`;
   const foot = document.createElement('footer');
   foot.className = 'foot';
-  foot.innerHTML = `<a href="${root}">All animations</a> · Made for a course on classical and quantum optics.`;
+  foot.innerHTML = `<a href="${root}">All animations</a> · Made for a course on classical and quantum optics. · Version ${SITE.version}`;
   main.append(pager, foot);
 
   const embedLink = document.createElement('div');
@@ -384,6 +384,7 @@ export function init(opts) {
   host.innerHTML = `<div class="canvas-wrap"><canvas role="img" aria-label="${item.title}: interactive animation"></canvas></div>
     <div class="stage-bar"><div class="readout" aria-live="off"></div>
     <div class="stage-tools"><button id="playBtn" title="Pause or play (space)" aria-label="Pause or play">${ICON.pause}</button><button id="resetBtn" title="Back to the starting values" aria-label="Reset">${ICON.reset}</button></div></div>
+    <div class="presets" hidden><div class="chips"><span class="k">Try</span></div><p class="note" hidden></p></div>
     <div class="controls"></div>`;
   const canvas = host.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -573,9 +574,20 @@ export function init(opts) {
     }
   }
 
-  // Preset buttons inside the explanation: <button data-set="angle=45&el=qwp">…</button>
+  // The presets of the explanation also sit right under the picture, so they are at hand when the explanation is folded away.
+  const presetsEl = host.querySelector('.presets'), chipsEl = presetsEl.querySelector('.chips'), noteEl = presetsEl.querySelector('.note');
+  const origs = [...document.querySelectorAll('.prose button[data-set]')];
+  origs.forEach((o, i) => { const c = document.createElement('button'); c.className = 'chip'; c.dataset.set = o.dataset.set; c.dataset.i = i; c.textContent = o.textContent; chipsEl.append(c); });
+  presetsEl.hidden = origs.length === 0;
+  // Preset buttons: <button data-set="angle=45&el=qwp">…</button>
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-set]'); if (!b) return;
+    const i = b.classList.contains('chip') ? +b.dataset.i : origs.indexOf(b);
+    if (i >= 0) {   // show what this preset is about, in the words of the explanation
+      const li = origs[i].closest('li')?.cloneNode(true); li?.querySelector('button')?.remove();
+      noteEl.innerHTML = li ? `<b>${origs[i].textContent}.</b> ${li.innerHTML}` : ''; noteEl.hidden = !li;
+      chipsEl.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.i === i)));
+    }
     const patch = {};
     for (const [k, v] of new URLSearchParams(b.dataset.set)) {
       const d = defs[k]; if (!d) continue;

@@ -33,7 +33,7 @@ app.draw((g, t) => {
   const [fastR, slowR] = g.rows(right, [0.5, 0.5], 10);
 
   // ---------- pointer diagram ----------
-  const p = g.panel(left, 'The slow part of the wave as a pointer α');
+  const p = g.panel(left, 'The pointer α: its length is the amplitude, its angle the phase');
   const cx = p.x + p.w / 2, cy = p.y + p.h / 2, R = Math.min(p.w, p.h) * 0.44, u = R / 1.75;
   g.line(cx - R, cy, cx + R, cy, C.rule, 1.2); g.line(cx, cy - R, cx, cy + R, C.rule, 1.2);
   for (const r of [0.5, 1, 1.5]) g.circle(cx, cy, r * u, null, fade(C.ruleStrong, 0.35), 1);
@@ -51,7 +51,7 @@ app.draw((g, t) => {
   g.text('α', tx + 9 * Math.sign(X || 1), ty - 8 * Math.sign(Y || 1) + 4, { size: 14, weight: 650, align: 'center', halo: true });
 
   // ---------- the fast oscillation ----------
-  const fp = g.panel(fastR, 'The wave itself, a few periods');
+  const fp = g.panel(fastR, 'The real, fast wave for a few periods');
   const ax = g.axes(fp, { x: [0, 3], y: [-1.6, 1.6], padL: 6, padB: 18, grid: false });
   const w = TAU, ph0 = t * 2.2;
   g.curve(ax, (x) => X * Math.cos(w * x + ph0), 0, 3, fade(C.blue, 0.9), 1.6);
@@ -60,7 +60,7 @@ app.draw((g, t) => {
   g.legend(ax.p.x + 4, ax.p.y + ax.p.h + 11, g.narrow ? [[C.blue, 'X cos ωt'], [C.red, '−Y sin ωt'], [C.ink, 'E']] : [[C.blue, 'X cos ωt'], [C.red, '−Y sin ωt'], [C.ink, 'sum E(t)']], { size: 11.5 });
 
   // ---------- the slow quadratures ----------
-  const sp = g.panel(slowR, 'The quadratures over a long time');
+  const sp = g.panel(slowR, 'X and Y over a long time (not waves: the two coordinates of α)');
   const T = 12, a2 = g.axes(sp, { x: [-T, 0], y: [-1.75, 1.75], yt: [-1, 0, 1], padL: 26, padB: 18 });
   g.curve(a2, (x) => alpha(t + x)[0], -T, 0, C.blue, 2.2, { n: 260 });
   g.curve(a2, (x) => alpha(t + x)[1], -T, 0, C.red, 2.2, { n: 260 });

@@ -1,5 +1,5 @@
 // Overview page: chapters and cards are built from the catalog.
-import { CHAPTERS, ITEMS } from './catalog.js';
+import { CHAPTERS, ITEMS, SITE } from './catalog.js';
 import { copyText, toggleTheme, pageURL, feedbackURL } from './kit.js';
 
 const toc = document.getElementById('toc');
@@ -34,3 +34,4 @@ const swap = () => document.querySelectorAll('img[data-slug]').forEach((img) => 
 window.addEventListener('themechange', swap);
 document.getElementById('themeBtn').onclick = toggleTheme;
 document.getElementById('fbBtn').onclick = () => window.open(feedbackURL('overview', location.href), '_blank', 'noopener');
+const ver = document.getElementById('ver'); if (ver) ver.textContent = `Version ${SITE.version}`;

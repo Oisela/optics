@@ -4,11 +4,11 @@ const app = init({ slug: 'polarization-ellipse', aspect: 16 / 9, narrowAspect: 0
 
 const s = app.controls([
   { group: 'Components', color: 'blue', items: [
-    { id: 'mix', type: 'range', label: 'Share of E_y (0° = only x, 90° = only y)', min: 0, max: 90, step: 1, value: 45, unit: '°' },
-    { id: 'phi', type: 'range', label: 'Phase φ of E_y against E_x', min: -180, max: 180, step: 5, value: 60, unit: '°' },
+    { id: 'mix', type: 'range', label: 'How much of the field is in y (0° = only x, 90° = only y)', min: 0, max: 90, step: 1, value: 45, unit: '°' },
+    { id: 'phi', type: 'range', label: 'Phase φ: shift between the x part and the y part', min: -180, max: 180, step: 5, value: 60, unit: '°' },
   ] },
   { group: 'View', color: 'orange', items: [
-    { id: 'comp', type: 'check', label: 'Show the two component waves', value: true },
+    { id: 'comp', type: 'check', label: 'Show the x part and the y part', value: true },
   ] },
 ]);
 
@@ -20,8 +20,8 @@ app.draw((g, t) => {
   const [left, right] = g.split(full, [0.6, 0.4], 12, [0.5, 0.5]);
 
   // ---------- the wave in space (oblique view) ----------
-  const p = g.panel(left, 'The wave in space');
-  const A = Math.min(p.h * 0.3, p.w * 0.16), z0 = p.x + A * 0.9 + 8, z1 = p.x + p.w - A * 0.75 - 6, cy = p.y + p.h * 0.52;
+  const p = g.panel(left, g.narrow ? 'The electric field: two parts and their sum' : 'The electric field in space: first its two parts, then their sum');
+  const A = Math.min(p.h * 0.33, p.w * 0.165), z0 = p.x + A * 0.9 + 8, z1 = p.x + p.w - A * 0.75 - 6, cy = p.y + p.h * 0.52;
   const turns = g.narrow ? 2 : 2.6, K = (turns * TAU) / (z1 - z0);
   // x points up, y points out of the page toward the lower left, z to the right.
   const yx = -0.62, yy = 0.5;
@@ -34,9 +34,20 @@ app.draw((g, t) => {
     cx.push(P(z, Ex(u), 0)); cyv.push(P(z, 0, Ey(u))); sum.push(P(z, Ex(u), Ey(u)));
   }
   // thin field arrows from the axis to the sum curve
-  for (let i = 0; i <= N; i += 5) g.line(...P(z0 + ((z1 - z0) * i) / N, 0, 0), ...sum[i], fade(C.ink, 0.22), 1);
-  if (s.comp) { g.poly(cyv, C.red, 1.8); g.poly(cx, C.blue, 1.8); }
-  g.poly(sum, C.ink, 2.6);
+  // With the parts shown, the picture reads from left to right: two parts go in, their sum comes out.
+  const iS = s.comp ? Math.round(N * 0.4) : 0;
+  for (let i = iS; i <= N; i += 5) g.line(...P(z0 + ((z1 - z0) * i) / N, 0, 0), ...sum[i], fade(C.ink, 0.22), 1);
+  if (s.comp) {
+    g.poly(cyv.slice(0, iS + 1), C.red, 2.2); g.poly(cx.slice(0, iS + 1), C.blue, 2.2);
+    g.poly(cyv.slice(iS), fade(C.red, 0.55), 1.2, { dash: [4, 4] }); g.poly(cx.slice(iS), fade(C.blue, 0.55), 1.2, { dash: [4, 4] });
+    const zs = z0 + (z1 - z0) * 0.4;
+    g.line(zs, cy - A * 1.5, zs, cy + A * 1.25, fade(C.muted, 0.5), 1, [2, 5]);
+    g.text('x part', z0, cy - A * 1.5 + 4, { size: 12, color: C.blue, weight: 700 });
+    g.text('y part', z0 + 52, cy - A * 1.5 + 4, { size: 12, color: C.red, weight: 700 });
+    g.text('the two added: the field E', zs + 8, cy - A * 1.5 + 4, { size: 12, color: C.ink, weight: 700 });
+  }
+  g.poly(sum.slice(iS), C.ink, 2.6);
+  if (!g.narrow) g.text('Both parts belong to the electric field. The magnetic field is not drawn.', p.x + 2, p.y + p.h - 2, { size: 11, color: C.muted });
   // the observation plane at the right end, where the ellipse is drawn
   const u1 = K * (z1 - z0) - wt, ell = [];
   for (let i = 0; i <= 80; i++) { const u = (i / 80) * TAU; ell.push(P(z1, Ex(u), Ey(u))); }
@@ -45,7 +56,9 @@ app.draw((g, t) => {
   g.text('x', P(z1, 1.15, 0)[0] + 5, P(z1, 1.15, 0)[1] + 4, { size: 12, color: C.blue, weight: 650 });
   g.text('y', P(z1, 0, 1.15)[0] - 12, P(z1, 0, 1.15)[1] + 10, { size: 12, color: C.red, weight: 650 });
   g.poly(ell, fade(C.orange, 0.9), 1.6);
-  g.arrow(...P(z1, 0, 0), ...P(z1, Ex(u1), Ey(u1)), C.orange, 2.6, 9);
+  // on the plane: x part, then y part, tip to tail, and the field they make together
+  g.arrow(...P(z1, 0, 0), ...P(z1, Ex(u1), 0), C.blue, 3, 7); g.arrow(...P(z1, Ex(u1), 0), ...P(z1, Ex(u1), Ey(u1)), C.red, 3, 7);
+  g.arrow(...P(z1, 0, 0), ...P(z1, Ex(u1), Ey(u1)), C.ink, 3.4, 10);
 
   // ---------- looking into the beam ----------
   const q = g.panel(right, 'Looking into the beam (light comes toward you)');
@@ -59,7 +72,8 @@ app.draw((g, t) => {
   // The field at a fixed place runs through u = −ωt.
   const u = -wt, tx = ox + Ex(u) * R, ty = oy - Ey(u) * R;
   for (let i = 1; i < 40; i++) { const v = u + i * 0.05; g.circle(ox + Ex(v) * R, oy - Ey(v) * R, 2.2, fade(C.ink, 0.5 * (1 - i / 40))); }
-  g.line(tx, ty, tx, oy, fade(C.blue, 0.7), 1, [3, 3]); g.line(tx, ty, ox, ty, fade(C.red, 0.7), 1, [3, 3]);
+  g.line(tx, ty, ox, ty, fade(C.red, 0.7), 1, [3, 3]);
+  g.arrow(ox, oy, tx, oy, C.blue, 3, 8); g.arrow(tx, oy, tx, ty, C.red, 3, 8);
   g.arrow(ox, oy, tx, ty, C.ink, 2.6, 10);
   const s3 = 2 * a * b * Math.sin(phi);
   const psi = 0.5 * Math.atan2(2 * a * b * Math.cos(phi), a * a - b * b), chi = 0.5 * Math.asin(Math.max(-1, Math.min(1, s3)));
